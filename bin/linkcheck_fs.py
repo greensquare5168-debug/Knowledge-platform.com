@@ -12,7 +12,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = [a for a in sys.argv[1:] if not a.startswith('--')]
 ROOT = os.path.join(BASE, ARGS[0]) if ARGS else BASE
 VERBOSE = '--verbose' in sys.argv
-SKIP_DIRS = {'bin', '網站自動生成', 'assets', '.git', 'node_modules'}
+SKIP_DIRS = {'bin', '網站自動生成', 'assets', '.git', 'node_modules', '.editor-backups'}
 
 def check(href, page_dir, page_path):
     if not href or href.startswith(('http://', 'https://', 'mailto:', 'tel:', '#', 'javascript:', 'data:')):
