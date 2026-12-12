@@ -3789,7 +3789,6 @@ html body:not(.x) .album-card .blankline[style]:has(+ .unit){
   line-height:27.2px !important;
   font-size:16px !important;
 }
-n
 /* ---- ⑥ 框下第一列貼齊框（inline style 由同步器寫 pt0） ---- */
 html body .album-card li.u4-after-unit,
 html body .album-card li.u4-before-unit{
@@ -3910,6 +3909,11 @@ html body:not(.x) .album-card > .entries + .blankline + .entries{
   margin-top:-21.1px !important;
 }
 
+html body:not(.x) main.wrap .album-card .blankline + ul.entries .unit:first-of-type,
+html body:not(.x) main.wrap .album-card .blankline + .entries .unit:first-of-type,
+html body:not(.x) main.wrap .album-card > ul.entries:has(+ .blankline) .unit:last-of-type{
+  margin-top:-21.1px !important;
+}
 /* 片頭／片尾框的第一個框（框直接是 li 的第一個子節點）不需要額外上外距 */
 html body .album-card li.r-intro > .unit:first-child,
 html body .album-card li.r-outro > .unit:first-child{margin-top:0 !important}
