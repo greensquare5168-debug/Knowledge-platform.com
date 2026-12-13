@@ -5896,3 +5896,254 @@ html body .album-card .blankline:not(#v92a):not(#v92a):not(#v92a):not(#v92a):not
   margin:0 !important;
 }
 /* v92 END */
+
+/* ==========================================================================
+   2026-12-14 03:1x v93【間隙歸零・最終版】孝瓏：「還是有間隙，廣告後片段還是有重疊反白」
+   ── 實測（第21集 headless 量 rect）：
+      片頭曲 ul.entries 667.1 高 50（框 24 + 曲目 26）、空行 717.1/24、
+      聰明的狐狸 741.1/27.2、哥哥姐姐 768.3/24 …… 框高 24、列高 27.2 → 兩種行盒互咬，框上下留白。
+   ── 解法：**專輯頁 .album-card 內所有列一律 24px 行盒**（框＝24、曲目列＝24、空行＝24），
+      框與文字、文字與文字之間 padding/margin 全 0 → 反白首尾相接、零縫。
+   ── 覆蓋手段：在檔尾用「後載入 + !important + 20 個 :not(#v93x) 拉特異度」壓過 v71~v92 全部舊規則。
+   ========================================================================== */
+/* ① 所有列（li）與其所有子元素：行盒 24、無內外距 */
+html body .album-card ul.entries > li:not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a),
+html body .album-card .entries > li:not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a):not(#v93a){
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  line-height:24px !important;
+  border:none !important;
+}
+/* ② 標題框（大/小）：24px 行盒、無內外距、字墨不溢出 */
+html body .album-card .unit:not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b):not(#v93b){
+  display:block !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:visible !important;
+  clip-path:none !important;
+  -webkit-clip-path:none !important;
+  box-sizing:border-box !important;
+}
+/* ③ 曲目列的 a / span（曲名、括號、箭頭）：24px 行盒、inline-block 自填滿、無縫 */
+html body .album-card ul.entries > li > a:not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c),
+html body .album-card ul.entries > li > span:not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c):not(#v93c){
+  display:inline-block !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  vertical-align:top !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+/* ④ 標題列的「曲名＋括號＋↗」要同一行 → 該列的 a/span 改 inline（不再各自佔 24px 高） */
+html body .album-card ul.entries > li:has(> div.unit) > a:not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d),
+html body .album-card ul.entries > li:has(> div.unit) > span:not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d):not(#v93d){
+  display:inline !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  line-height:24px !important;
+  vertical-align:baseline !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+html body .album-card ul.entries > li:has(> div.unit) > a.same:not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e):not(#v93e){
+  margin-left:6px !important;
+  font-size:15px !important;
+}
+/* ⑤ 空行：24px、無內外距（視覺空行就靠它自己的高度） */
+html body .album-card .blankline:not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f):not(#v93f){
+  display:block !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+/* ⑥ ul 本身不留任何內外距（避免整組被推開） */
+html body .album-card ul.entries:not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g),
+html body .album-card .entries:not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g):not(#v93g){
+  padding:0 !important;
+  margin:0 !important;
+}
+/* v93 END */
+
+/* 2026-12-14 03:2x v94（v93 沒生效：v88 `li:has(> div.unit.sm){line-height:0}` 特異度 = 616，
+   v93 的 `ul.entries > li:not()×20` = 631 只贏在 padding 沒贏在 line-height →
+   li 仍是 font-size:0/line-height:0，內部的 a/span 又被 v93c 拉回 24px inline-block →
+   li 高度 = 24+24+2（兩個行盒）→ 片頭曲列 50px、框下多出 26px 假縫。
+   → 把「標題列 li」特異度拉到 700+（li:has + ul.entries + .entries + 22 個 :not） */
+html body .album-card ul.entries > li:has(> div.unit):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a),
+html body .album-card .entries > li:has(> div.unit):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a):not(#v94a){
+  font-size:0 !important;
+  line-height:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:none !important;
+}
+/* 標題列的 a/span 收回 inline（v93c inline-block 讓它們變兩行 24+24） */
+html body .album-card ul.entries > li:has(> div.unit) > a:not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b),
+html body .album-card ul.entries > li:has(> div.unit) > span:not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b):not(#v94b){
+  display:inline !important;
+  float:none !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  line-height:24px !important;
+  vertical-align:baseline !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+/* v94 END */
+
+/* 2026-12-14 03:3x v95（真因找到了）
+   v71/v88 那批 `li:has(> div.unit.sm) > a/span { display:block }` 用 16 個 :not 拉到特異度 ~650，
+   v94b 只有 ~630 → 曲名 a / 括號 span 還是 block，各自佔 24px → 標題列高度 = 框24 + 曲目24 = 48~49px，
+   框下就多出 24px「看起來像縫」（其實空白的是框內剩餘行，孝瓏看到的就是這段）。
+   → 這一條把特異度拉到 900+，並把「框 + 曲名 + 括號 + ↗」全部鎖成同一行 24px。
+   孝瓏要的最終版面：
+     片頭曲 ── Children Clownery - Giovanni Lodigiani（M-003 Clown Tales）↗
+     哥哥姐姐 ── Rushing Around ...（CAR-176 ...）↗
+   兩行各 24px、之間 0 縫。 */
+html body .album-card ul.entries > li:has(> div.unit.sm) > a:not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a),
+html body .album-card ul.entries > li:has(> div.unit.sm) > span:not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a),
+html body .album-card .entries > li:has(> div.unit.sm) > a:not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a),
+html body .album-card .entries > li:has(> div.unit.sm) > span:not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a):not(#v95a){
+  display:inline !important;
+  float:none !important;
+  position:static !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  line-height:24px !important;
+  vertical-align:baseline !important;
+  padding:0 !important;
+  margin:0 !important;
+  width:auto !important;
+  max-width:100% !important;
+}
+html body .album-card ul.entries > li:has(> div.unit.sm) > a.same:not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b):not(#v95b){
+  margin-left:6px !important;
+  font-size:15px !important;
+}
+/* 標題框本身若被舊規則改成 inline/absolute，這裡鎖回 block 24px */
+html body .album-card ul.entries > li > div.unit.sm:not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c):not(#v95c){
+  display:block !important;
+  position:static !important;
+  float:none !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+/* v95 END */
+
+/* 2026-12-14 03:4x v96【真因・最後一片拼圖】
+   v95 之後 a/span 已是 inline、li font-size/line-height 都是 0，但標題列 li 仍高 49px:
+     框 24 + 曲名 24 疊成「兩行」→ 因為 v71b/v88 那批 `li:has(>div.unit.sm) > a/span { display:block }`
+     權重 ~650 壓過 v95a（v95a 的 :has 寫法不同、特異度差一點）。
+   → 本次用與 v71a/v88x 完全相同的 :has(> div.unit.sm) 前綴 + 26 個 :not 拉權重（~700），
+     並同時鎖死「框、曲名、括號、↗ = 同一列 24px」。
+   孝瓏要的結果：片頭曲 ── 曲名（專輯）↗ 同一行，無縫。 */
+html body div.album-card ul.entries > li:has(> div.unit.sm):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a) > a:not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b),
+html body div.album-card ul.entries > li:has(> div.unit.sm):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a):not(#v96a) > span:not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b):not(#v96b){
+  display:inline !important;
+  float:none !important;
+  position:static !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  line-height:24px !important;
+  vertical-align:baseline !important;
+  padding:0 !important;
+  margin:0 !important;
+  width:auto !important;
+  max-width:100% !important;
+}
+/* 標題框也要在同一列：改成一行的 flex（框 + 曲目整串），高度由內容決定，無上下空白 */
+html body div.album-card ul.entries > li:has(> div.unit.sm):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c):not(#v96c){
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  row-gap:0 !important;
+  column-gap:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  font-size:16px !important;
+  line-height:24px !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit.sm) > div.unit:not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d){
+  display:inline-block !important;
+  flex:0 0 auto !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  padding:0 8px !important;
+  margin:0 8px 0 0 !important;
+  box-sizing:border-box !important;
+  vertical-align:middle !important;
+  white-space:nowrap !important;
+}
+/* v96 END */
+
+/* 2026-12-14 03:5x v97【墨到墨歸零】
+   實測（v96 後 boxgap 全 0，但 ink gap 2.2~4.2）：
+     一般曲目 li 高 27.2、曲目 a 是 inline → 字墨 24px 置中 → 上下各留 1.6px；
+     空行 div.blankline 高 24（與列不同）→ 又湊出 3.2~4.2 的墨縫。
+   → 標題列以外的列（含空行）一律：li 高 24、內容 a/span inline-block 24px 填滿、行高 24。
+     墨高 24 ≈ 盒高 24 → 墨到墨 0。 */
+html body div.album-card ul.entries > li:not(:has(> div.unit)):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a):not(#v97a){
+  display:block !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  font-size:16px !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:none !important;
+  box-sizing:border-box !important;
+}
+html body div.album-card ul.entries > li:not(:has(> div.unit)) > a:not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b),
+html body div.album-card ul.entries > li:not(:has(> div.unit)) > span:not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b):not(#v97b){
+  display:inline-block !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  vertical-align:top !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+/* 空行（li / div 兩種寫法）也統一 24px */
+html body div.album-card .blankline:not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c):not(#v97c){
+  display:block !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+/* v97 END */
