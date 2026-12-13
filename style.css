@@ -3917,21 +3917,4 @@ html body:not(.x) main.wrap .album-card > ul.entries:has(+ .blankline) .unit:las
 /* 片頭／片尾框的第一個框（框直接是 li 的第一個子節點）不需要額外上外距 */
 html body .album-card li.r-intro > .unit:first-child,
 html body .album-card li.r-outro > .unit:first-child{margin-top:0 !important}
-
-/* ---- ⑧ 兩個 .adsec 段落框相接時的間距（孝瓏 2026-12-12，Playwright 實測校正）----
-   問題：健康即時通／大頭小狀元 有兩個 .adsec（例：強哥小叮嚀pre + 廣告後片段），
-   第二個 .adsec 被 `.entries + .entries{margin-top:16px}` 推到 16px（其他間距都是 13.4/7px），
-   而且前一個 adsec 的底內距(12px)沒被扣 → 兩個段落框接起來特別空一大塊。
-   做法：第二個 adsec 的「段落框上緣 → 前一段文字 ink 底」對齊一般框的 13.4px
-        （li padding 5.1 + 字上留白 2 → margin-top 6.3px）。只影響兩個 adsec 相接的情形。 */
-html body:not(.x) .album-card > .adsec + .adsec,
-html body:not(.x) main.wrap .album-card > .adsec + .adsec,
-html body:not(.x) .album-card .adsec + .adsec,
-html body:not(.x)[data-show] main.wrap .album-card .adsec + .adsec,
-html body:not(.x)[data-show][data-season] main.wrap .album-card .adsec + .adsec{
-  margin-top:-9.1px !important;
-  margin-bottom:0 !important;
-  padding-top:0 !important;
-  padding-bottom:0 !important;
-}
 /* ==== UNIT-SIZE-SYNC END ==== */
