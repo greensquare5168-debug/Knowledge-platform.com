@@ -4421,6 +4421,10 @@ html body[data-show] main.wrap .album-card > ul.entries:not(.zz) + div.blankline
 html body main.wrap .album-card > ul.entries + div.blankline{margin-top:6.4px !important}
 html body main.wrap .album-card > ul.entries + div.blankline:not([style]){margin-top:6.4px !important}
 html body main.wrap .album-card > ul.entries ~ div.blankline:first-of-type{margin-top:6.4px !important}
+/* 2026-12-13 15:5x 孝瓏實測：上面那條被「.blankline:not(#u4gapfix)」的 margin-top:0 蓋掉（特異度不夠）
+   → 用 :not(#u4gapfix) 拉高，框前空行也要 6.4px（空行反白↔上列反白 13.4px） */
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ .unit){margin-top:6.4px !important}
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit){margin-top:6.4px !important}
 /* 片頭曲 UL → 空行（第一個空行）：需要 7.6 + 5.8 = 13.4 才對 → 但 u4-before-unit 列 pb=0，補回 */
 html body[data-show] main.wrap .album-card > ul.entries:not(.zz) + div.blankline{margin-top:6.4px !important}
 html body[data-show] main.wrap .album-card > ul.entries:not(.zz):has(> li.r-intro) + div.blankline{margin-top:13.4px !important}
