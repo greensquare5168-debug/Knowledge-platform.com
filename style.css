@@ -4448,10 +4448,11 @@ html body[data-show] main.wrap .album-card > ul.entries:not(.zz) + div.blankline
 /* ===== 收尾 v2（2026-12-13 15:1x 孝瓏定案）：文字反白下緣 → 下一列框的上緣 = 10.2px（＝文字↔文字）
    實測（童話世界第21集 @1400px）：文字列 ink 底→li box 底 7.6；
    框 box 上→border 上緣：大框 8.0、小框 4.0。
-   做法：把「框前那個空行」塌成 0，UL 下緣留 2.6px，框的上 padding 補到 7.6（大框）／3.6（小框）→ 合計 10.2。 */
+   做法：把「框前那個空行」塌成 0，UL 下緣留 2.6px，框的上 padding 補到 7.6（大框）／3.6（小框）→ 合計 10.2。
+   ⚠️ 2026-12-13 15:3x 撤除：UL 下 margin 2.6px 已取消（空行由下面規則保留完整 27.2px 可見） */
 html body main.wrap .album-card > ul.entries:has(+ div.blankline + .unit),
 html body main.wrap .album-card > ul.entries:has(+ div.blankline + div.unit){
-  margin-bottom:2.6px !important;
+  margin-bottom:0 !important;
 }
 /* 「文字反白下緣 → 下一列框的上緣」= 10.2px（2026-12-13 15:1x 孝瓏定案）
    目標：文字列 ink 底（= li box 底 − 7.6）= li box 底 − 7.6
@@ -4467,12 +4468,9 @@ html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit){
   margin-top:0 !important; margin-bottom:0 !important;
   padding:0 !important;
 }
-/* 大框：文字 ink 底 →(7.6)→ 空行 27.2 →(?)→ 框 border 上緣；要 10.2 → 空行與框必須「重疊」吃掉 24.6
-   用框自身負上外距解決，padding 不動（字不會消失） */
-html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ .unit) + .unit:not(#u4gapfix),
-html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit) + div.unit:not(#u4gapfix){
-  margin-top:-26.9px !important;
-}
+/* ⚠️ 2026-12-13 15:2x 撤除：原本用「框負上外距 -26.9px」把空行吃掉 → 空行雖有 27.2px 高，
+   但框往上壓住它，選取反白整條被框覆蓋＝**看起來空行不見了**（孝瓏：「空行沒加回去」）
+   正確做法：空行保持 27.2px 完整可見，框不重疊、正常往下排（空行底 → 框上緣由 ⑤b/⑥ 給 13.4px） */
 /* ===== 收尾：框前那一列（u4-before-unit）被壓成 padding 0 → 補回一般列 5.1px（2026-12-13 15:0x 孝瓏：「Bunny Hop 和 The Whizz 間距比別人大」）
    u4-before-unit 是「框前最後一列」，⑥ 把 min-height 歸 0 但沒補 padding，
    加上後面那段進場淡入範圍只有 li 的 box（padding 撐大就不會被裁到），
