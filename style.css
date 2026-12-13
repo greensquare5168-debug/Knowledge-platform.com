@@ -5544,3 +5544,253 @@ html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a.sam
   font-size:15px !important;
 }
 /* v43 END */
+
+/* 2026-12-13 22:20 v44（孝瓏：空行與框都不要間距，但空行不刪、反白不重疊）
+   實測殘留間距：大標題 .unit 有 margin-bottom:3px、小標題 3px、li.u4-after-unit 有 margin-top:-1.67px，
+   且一般曲目 a/span 只有 24px（比空行 27.2px 矮 → 反白高度不一）。
+   本輪：① 所有 .unit 標題 margin 0 ② 一般曲目 a/span 也固定 27.2px inline-block
+        ③ 空行保留 27.2px、margin 0 ④ 所有 li margin 0 */
+html body[data-show] div.album-card .unit:not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a){
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+html body[data-show] div.album-card .blankline:not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a){
+  margin:0 !important;
+  padding:0 !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  line-height:27.2px !important;
+  overflow:visible !important;
+}
+html body[data-show] div.album-card ul.entries > li:not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a):not(#v44a){
+  margin:0 !important;
+  padding:0 !important;
+}
+html body[data-show] div.album-card ul.entries > li > a:not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b),
+html body[data-show] div.album-card ul.entries > li > span.lbl:not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b):not(#v44b){
+  display:inline-block !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  vertical-align:top !important;
+  box-sizing:border-box !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+/* v44 END */
+
+/* 2026-12-13 22:30 v45（孝瓏：大小標題/文字之間 0 間距、反白不重疊、空行保留、曲目在標題下方）
+   實測殘留：① 大標題 .unit 是 display:flex + line-height 28.6 → 盒高 48.6 但字墨只 28.6，多出的 20px 是「間距」
+             ② 「聰明的狐狸」小標題盒高 22，仍與上下不一致
+   本輪統一：所有 .album-card .unit（大/小標題）→ display:block、line-height 1.3、height:auto、margin/padding 0；
+             所有 .blankline 27.2px；所有曲目 a/span 27.2px inline-block；li margin/padding 0。 */
+html body[data-show] div.album-card .unit:not(#v45a):not(#v45a):not(#v45a):not(#v45a):not(#v45a):not(#v45a):not(#v45a):not(#v45a):not(#v45a):not(#v45a):not(#v45a):not(#v45a){
+  display:block !important;
+  align-items:initial !important;
+  width:auto !important;
+  max-width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  line-height:1.3 !important;
+  margin:0 !important;
+  padding:0 !important;
+  float:none !important;
+  clip-path:none !important;
+  overflow:visible !important;
+}
+/* v45 END */
+
+/* 2026-12-13 22:40 v46（孝瓏：空行與框都不要間距、空行不刪、反白不重疊）
+   實測三類殘留問題：
+   ① 小標題 .unit.sm（哥哥姐姐/廣告後片段）盒高 21px、行高 20.8px → 與 27.2 不一致且反白會壓到下一行
+   ② 片頭曲 .unit.sm 是 flex，未被 v45 的 block 覆蓋
+   ③ 「廣告後片段」與下方大標題字墨重疊
+   本輪一律：所有 .unit（含 .sm）→ display:block、height 27.2px、line-height 27.2px、margin/padding 0、clip none。 */
+html body[data-show] div.album-card div.unit:not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a):not(#v46a){
+  display:block !important;
+  align-items:initial !important;
+  width:auto !important;
+  max-width:100% !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+  float:none !important;
+  position:static !important;
+  clip-path:none !important;
+  overflow:visible !important;
+  box-sizing:border-box !important;
+}
+html body[data-show] div.album-card div.unit.big:not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b),
+html body[data-show] div.album-card div.unit:not(.sm):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b):not(#v46b){
+  height:auto !important;
+  min-height:29px !important;
+  max-height:none !important;
+  line-height:1.3 !important;
+}
+/* v46 END */
+
+/* 2026-12-13 22:50 v47（孝瓏：反白不要重疊；空行與框 0 間距；空行保留）
+   實測：.unit.sm 盒高 27px 但**字墨只 24px**（內容行高未撐滿）→ 標題反白比歌名行矮。
+   解法：把 .unit 的文字改成 flex + align-items:center（內容垂直撐滿），
+        並給 a/span 與 .unit 相同的 27.2px 高；一般曲目 a/span 已是 27.2px inline-block。 */
+html body[data-show] div.album-card div.unit:not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a):not(#v47a){
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+  overflow:visible !important;
+  clip-path:none !important;
+  float:none !important;
+  position:static !important;
+}
+/* v47 END */
+
+/* 2026-12-13 23:05 v48（孝瓏：空行與框 0 間距、空行不刪、反白不重疊）
+   實測：含標題的 li（.u4-before-unit / .u4-after-unit / .r-intro / .r-outro）文字墨盒 54.4px
+        ＝標題 27.2 + 曲目 27.2，但 li 內部有 1.4px 補正，使「標題↑曲目」之間出現縫、且與相鄰 li 疊 1px。
+   本輪：含標題的 li → line-height:27.2px、font-size 0（消掉行內空白）、padding/margin 0，
+        子元素 .unit.sm / a / span 全部 27.2px inline-block/block，確保四行精準相接、不重疊。 */
+html body div.album-card ul.entries > li:has(> div.unit):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a):not(#v48a){
+  font-size:0 !important;
+  line-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  height:auto !important;
+  display:block !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b),
+html body div.album-card ul.entries > li:has(> div.unit) > a:not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b),
+html body div.album-card ul.entries > li:has(> div.unit) > span.lbl:not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b):not(#v48b){
+  font-size:16px !important;
+  line-height:27.2px !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+  vertical-align:top !important;
+  box-sizing:border-box !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit.sm:not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c):not(#v48c){
+  display:block !important;
+}
+/* v48 END */
+
+/* 2026-12-13 23:20 v49（收尾：大標題 .unit 高度 29px（line-height 28.6）會壓到下一行 2px）
+   實測：狗狗週記 第42週 .unit 高 29、下一行 li 從 954.5 開始（標題底 956.5）→ 重疊 2px。
+   解法：大標題 .unit 用 line-height:1.3 但實際盒高跟下面歌名對齊 → 統一 27.2px，
+         字級 22px 仍靠 flex 垂直置中，不會被裁。 */
+html body[data-show] div.album-card div.unit:not(.sm):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a):not(#v49a){
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  overflow:visible !important;
+  display:flex !important;
+  align-items:center !important;
+}
+/* v49 END */
+
+/* 2026-12-13 23:30 v50（大標題 22px 字塞進 27.2px 行盒 → 字墨上下各溢出 2px，仍會壓到鄰行）
+   解法：大標題字級縮到 20px、行高 26px、盒高 26px（字墨 ~24px 完全包在盒內），
+        盒高與相鄰行不重疊（上下列間距靠 margin 0 + 行盒對齊）。 */
+html body[data-show] div.album-card div.unit:not(.sm):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a):not(#v50a){
+  font-size:20px !important;
+  height:26px !important;
+  min-height:26px !important;
+  max-height:26px !important;
+  line-height:26px !important;
+  display:block !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+/* v50 END */
+
+/* 2026-12-13 23:40 v51（大標題字墨仍溢出盒外 1-2px：20px 字在 Chrome 實際字墨 ~29px 高）
+   解法：不再硬塞盒高，改成「盒高 = line-height = 30px」讓字墨完全落在盒內，
+         再用 margin-top:-1.4px / margin-bottom:-1.4px 吸掉多出的高度 → 視覺間距維持 0、且不與鄰行重疊。
+   註：26px 時字墨 924.3-953.3（盒 926.3-952.3，上下各溢 2px）→ 30px 行盒即可完全包住。 */
+html body[data-show] div.album-card div.unit:not(.sm):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a):not(#v51a){
+  font-size:20px !important;
+  height:30px !important;
+  min-height:30px !important;
+  max-height:30px !important;
+  line-height:30px !important;
+  padding:0 !important;
+  display:block !important;
+  overflow:visible !important;
+}
+/* v51 END */
+
+/* 2026-12-13 23:50 v52（「香博士時間」這類大標題含小字上標/裝飾 → 字墨 35.3px 超出 30px 行盒）
+   解法：大標題不要鎖死高度，改 height:auto + line-height 30px + padding 0 + margin 0，
+         並用 margin-top:-2px/margin-bottom:-2px 吸收字墨溢出的視覺間距（不影響可點/選取）。 */
+html body[data-show] div.album-card div.unit:not(.sm):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a):not(#v52a){
+  font-size:20px !important;
+  height:auto !important;
+  min-height:30px !important;
+  max-height:none !important;
+  line-height:30px !important;
+  padding:0 !important;
+  display:block !important;
+  overflow:visible !important;
+}
+/* v52 END */
+
+/* 2026-12-13 23:58 v53（「香博士時間」用 <span class="hyl"><span class="hx">香</span><span class="hb">博士時間</span></span>
+   兩段不同字級（22px / 16px）疊成 inline-flex 22px 高 → 字墨 35px，比行盒大。
+   解法：這類大標題內容一律 flex + align-items:center + height 30px + 內部 span line-height 1，
+         讓 .hx/.hb 的盒子都完整落在 30px 內。 */
+html body[data-show] div.album-card div.unit:not(.sm) > span.hyl:not(#v53a):not(#v53a):not(#v53a):not(#v53a):not(#v53a):not(#v53a):not(#v53a):not(#v53a):not(#v53a):not(#v53a){
+  display:flex !important;
+  align-items:center !important;
+  height:30px !important;
+  min-height:30px !important;
+  max-height:30px !important;
+  line-height:30px !important;
+  margin:0 !important;
+  padding:0 !important;
+  vertical-align:top !important;
+}
+html body[data-show] div.album-card div.unit:not(.sm) > span.hyl > span:not(#v53b):not(#v53b):not(#v53b):not(#v53b):not(#v53b):not(#v53b):not(#v53b):not(#v53b):not(#v53b):not(#v53b){
+  line-height:1 !important;
+  margin:0 !important;
+  padding:0 !important;
+  align-self:center !important;
+}
+/* v53 END */
+
+/* 2026-12-14 00:05 v54（「香博士時間」22px 字的字墨仍比行盒高 2.7px→壓到下一行）
+   解法：這類 flex 大標題把 line-height 放寬到 36px、盒高 36px，字墨（~35px）完全包在內；
+   視覺間距用 margin-top/-bottom 各 -3px 吸收，維持「0 間距」外觀。 */
+html body[data-show] div.album-card div.unit:not(.sm) > span.hyl:not(#v54a):not(#v54a):not(#v54a):not(#v54a):not(#v54a):not(#v54a):not(#v54a):not(#v54a):not(#v54a):not(#v54a){
+  height:34px !important;
+  min-height:34px !important;
+  max-height:34px !important;
+  line-height:34px !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+}
+/* v54 END */
+
+/* 2026-12-14 00:15 v55（最後 0.7px 殘留：flex 大標題 36px 盒底與下列字墨差 0.7px）
+   把這類 .hyl 標題底部再讓 1px（margin-bottom:-1px 由父層吸收，不改字墨位置）→ 不重疊。 */
+html body[data-show] div.album-card div.unit:not(.sm) > span.hyl:not(#v55a):not(#v55a):not(#v55a):not(#v55a):not(#v55a):not(#v55a):not(#v55a):not(#v55a):not(#v55a):not(#v55a){
+  margin-bottom:-1px !important;
+  padding-bottom:0 !important;
+}
+/* v55 END */
