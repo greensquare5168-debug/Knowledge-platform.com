@@ -3698,7 +3698,7 @@ html body:not(.x) .album-card .blankline[style]{
   display:block !important;
   padding:0 !important;
   margin:0 !important;
-  /* 2026-12-13：空行盒高歸 0（原本 &nbsp; 撐 27.2px，13.4 節奏全被吃掉） */
+  /* 2026-12-13 孝瓏定案：空行盒高歸 0（原本 &nbsp; 撐 27.2px） */
   height:0 !important;
   min-height:0 !important;
   max-height:0 !important;
@@ -3864,7 +3864,7 @@ html body[data-show][data-season] main.wrap .album-card .entries + .blankline + 
 html body[data-show][data-season] main.wrap .album-card > .blankline + .unit,
 html body:not(.x) .album-card .blankline:has(+ .unit) + .unit,
 html body:not(.x) .album-card .blankline:has(+ div.unit) + div.unit{
-  margin-top:-21.1px !important;
+  margin-top:0 !important;
 }
 
 /* ⑥c 空行後接一般列 li（非框）→ 讓「空行底 → 該列文字上緣」也等於 13.4px：
@@ -3887,7 +3887,7 @@ html body:not(.x) .album-card .blankline + .r-outro,
 html body:not(.x) main.wrap .album-card .blankline + .r-outro,
 html body:not(.x) .album-card .blankline + .r-intro,
 html body:not(.x) main.wrap .album-card .blankline + .r-intro{
-  margin-top:-21.1px !important;
+  margin-top:0 !important;
 }
 
 
@@ -3905,13 +3905,13 @@ html body:not(.x) .album-card .entries + .blankline + .entries > li:first-child 
 /* ⑥g 空行夾在兩個 ul 之間：空行後面若還有 ul，該 ul 與「其上一個 ul(含空行)」
      的節奏須為 13.4px（不能用 ⑥b 的 13.4，因為空行已佔一行）。 */
 html body:not(.x) .album-card > .entries + .blankline + .entries{
-  margin-top:-21.1px !important;
+  margin-top:0 !important;
 }
 
 html body:not(.x) main.wrap .album-card .blankline + ul.entries .unit:first-of-type,
 html body:not(.x) main.wrap .album-card .blankline + .entries .unit:first-of-type,
 html body:not(.x) main.wrap .album-card > ul.entries:has(+ .blankline) .unit:last-of-type{
-  margin-top:-21.1px !important;
+  margin-top:0 !important;
 }
 /* 片頭／片尾框的第一個框（框直接是 li 的第一個子節點）不需要額外上外距 */
 html body .album-card li.r-intro > .unit:first-child,
