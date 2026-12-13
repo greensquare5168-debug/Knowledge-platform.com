@@ -4856,3 +4856,14 @@ html body[data-show] main.wrap .album-card li.blankline[style]:not(#u4gapfix):no
 
 html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child > div.unit[data-label="片尾曲"]:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:0 !important}
 /* v14 END */
+
+/* ===== 間距 v15（2026-12-13 18:2x 最後兩處，改用「實測回饋」直接壓值）
+   ① blank→text 20.1（Bright Background 前一列）：blankline 帶 inline height:1.7em
+      → 量到空行盒 27.2 但下一列被推太遠 = 該 blankline 的 margin-bottom 或 UL 間距殘留
+      直接：對「空行之後的 UL 首列 li」給 margin-top:0，並讓空行高度主導（13.4 目標）
+   ② blank→片尾曲框 5.2（差 8.2）：框 margin-top 從 0 → 8.2 ===== */
+html body[data-show] main.wrap .album-card div.blankline[style] + ul.entries > li:first-child:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card div.blankline[style] + .entries > li:first-child:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:0 !important}
+
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child > div.unit[data-label="片尾曲"]:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:8.2px !important}
+/* v15 END */
