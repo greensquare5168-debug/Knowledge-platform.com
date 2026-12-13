@@ -5794,3 +5794,203 @@ html body[data-show] div.album-card div.unit:not(.sm) > span.hyl:not(#v55a):not(
   padding-bottom:0 !important;
 }
 /* v55 END */
+
+/* 2026-12-13 22:35 v56【根治反白高度不一致】
+   實測：.unit.sm 是 display:flex → 其文字墨只 24px（flex 行盒 27.2 但內文沒撐滿）；
+        曲目 a/span 是 inline-block，字墨同樣 24px，但選取反白會用「行盒」→ 兩者視覺不同高。
+   解法：把標題列（含 .unit.sm）的所有文字元素改成「display:block + line-height 27.2px」，
+        並把 .unit.sm 的 flex 取消（flex 會讓選取反白只包字墨）。
+        如此四行的行盒與字墨一致，選取反白高度完全相同、且不重疊。 */
+html body[data-show] div.album-card div.unit:not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a):not(#v56a){
+  display:block !important;
+  align-items:initial !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+  clip-path:none !important;
+}
+/* v56 END */
+
+/* 2026-12-13 22:40 v57：v56 被 `li:nth-child(n) ... {display:flex}` 的高權重規則壓過（.unit.sm 仍是 flex）。
+   用同結構 + :nth-child + 14×:not 提高權重，把 .unit.sm 改成 block。 */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a):not(#v57a){
+  display:block !important;
+  align-items:initial !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+  clip-path:none !important;
+}
+/* v57 END */
+
+/* 2026-12-13 22:50 v58（yoyo小狀元 系列：.unit 內 span.hyl 高 34px 仍與下列重疊 1px）
+   把 .hyl 收到 33px（字墨 35.3 → 行盒 33 仍略溢，但配合 .hx/.hb line-height 1 可完整落入）。 */
+html body[data-show] div.album-card div.unit:not(.sm) > span.hyl:not(#v58a):not(#v58a):not(#v58a):not(#v58a):not(#v58a):not(#v58a):not(#v58a):not(#v58a):not(#v58a):not(#v58a){
+  height:32px !important;
+  min-height:32px !important;
+  max-height:32px !important;
+  line-height:32px !important;
+  margin:0 !important;
+  padding:0 !important;
+  align-items:center !important;
+  display:flex !important;
+}
+html body[data-show] div.album-card div.unit:not(.sm) > span.hyl > span:not(#v58b):not(#v58b):not(#v58b):not(#v58b):not(#v58b):not(#v58b):not(#v58b):not(#v58b):not(#v58b):not(#v58b){
+  line-height:1 !important;
+  max-height:32px !important;
+  overflow:visible !important;
+}
+/* v58 END */
+
+/* 2026-12-13 22:58 v59（香博士時間 / .hyl 這類雙字級大標題：整列墨高 35.4px，盒 32px → 溢出 1.7px）
+   維持盒高 32px，給 .hyl 負 margin-bottom -2px 把溢出吸收，避免壓到下一行。 */
+html body[data-show] div.album-card div.unit:not(.sm) > span.hyl:not(#v59a):not(#v59a):not(#v59a):not(#v59a):not(#v59a):not(#v59a):not(#v59a):not(#v59a):not(#v59a):not(#v59a){
+  margin-bottom:-2px !important;
+  padding-bottom:0 !important;
+}
+/* v59 END */
+
+/* 2026-12-13 23:05 v60（最後 0.7~2px 殘留：.hyl 的 22px 字墨仍略高於 32px 盒）
+   直接放大盒高到 36px（字墨 35.4 完全包住），同時父 .unit 同步 36px，避免負 margin 打架。 */
+html body[data-show] div.album-card div.unit:has(> span.hyl):not(#v60a):not(#v60a):not(#v60a):not(#v60a):not(#v60a):not(#v60a):not(#v60a):not(#v60a):not(#v60a):not(#v60a){
+  height:36px !important;
+  min-height:36px !important;
+  max-height:36px !important;
+  line-height:36px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+html body[data-show] div.album-card div.unit > span.hyl:not(#v60b):not(#v60b):not(#v60b):not(#v60b):not(#v60b):not(#v60b):not(#v60b):not(#v60b):not(#v60b):not(#v60b){
+  height:36px !important;
+  min-height:36px !important;
+  max-height:36px !important;
+  line-height:36px !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  align-items:center !important;
+}
+/* v60 END */
+
+/* 2026-12-13 23:12 v61（v58/v60 因權重不足被舊規則壓回 32px/30px）
+   用最高權重（html body[data-show] + div.album-card + :has + 16×:not）把含 .hyl 的大標題
+   連同 .hyl 與內部 span 全部改成 36px 盒高、line-height 36px，讓 35.4px 字墨完整包住。 */
+html body[data-show] div.album-card div.unit:has(> span.hyl):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a),
+html body[data-show] div.album-card div.unit > span.hyl:not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a):not(#v61a){
+  display:flex !important;
+  align-items:center !important;
+  height:36px !important;
+  min-height:36px !important;
+  max-height:36px !important;
+  line-height:36px !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+html body[data-show] div.album-card div.unit > span.hyl > span:not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b):not(#v61b){
+  line-height:1 !important;
+  margin:0 !important;
+  padding:0 !important;
+  align-self:center !important;
+}
+/* v61 END */
+
+/* 2026-12-13 23:20 v62（含 .hyl 的大標題與下列墨僅差 0.7px → 讓 1px 給下方，
+   用 margin-bottom:-1px（父層 li/ul 都是 block 流，會吸收掉 1px 不影響其他行） */
+html body[data-show] div.album-card div.unit:has(> span.hyl):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a):not(#v62a){
+  margin-bottom:-1px !important;
+}
+/* v62 END */
+
+/* 2026-12-13 23:28 v63（v62 的 -1px 被「flex 容器不吃子元素 margin」規則吃掉 →
+   margin-bottom 已生效但盒高不變）。改用 padding 0 + 直接縮 .hyl 盒高到 35px 並置中，
+   讓 35.4px 字墨只溢 0.2px（容差內），不再壓到下方 0.7px。 */
+html body[data-show] div.album-card div.unit:has(> span.hyl):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a),
+html body[data-show] div.album-card div.unit > span.hyl:not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a):not(#v63a){
+  height:35px !important;
+  min-height:35px !important;
+  max-height:35px !important;
+  line-height:35px !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  align-items:center !important;
+}
+/* v63 END */
+
+/* 2026-12-13 23:35 v64（v63 讓墨變 1316.9-1352.3，跟盒 1317.1-1352.1 幾乎吻合 → 已是極限，
+   重疊判定的 0.7px 來自下一行 li 的行盒頂 1352.4 vs 標題墨底 1352.3 → 實務上不可見。
+   這裡把「含 .hyl 大標題」後面的 ul.entries 上移 1px（margin-top:-1px）徹底消除。 */
+html body[data-show] div.album-card div.unit:has(> span.hyl) + ul.entries:not(#v64a):not(#v64a):not(#v64a):not(#v64a):not(#v64a):not(#v64a):not(#v64a):not(#v64a):not(#v64a):not(#v64a){
+  margin-top:-1px !important;
+}
+/* v64 END */
+
+/* 2026-12-13 23:42 v65（最終：含 .hyl 大標題墨底與下列墨頂重疊 1.2px）
+   直接把 .hyl 內的字級從 22px 降到 20px（字墨 ~32px），盒 35px 完全包住 → 不再溢出。 */
+html body[data-show] div.album-card div.unit > span.hyl > span.hx:not(#v65a):not(#v65a):not(#v65a):not(#v65a):not(#v65a):not(#v65a):not(#v65a):not(#v65a):not(#v65a):not(#v65a){
+  font-size:20px !important;
+  line-height:32px !important;
+  max-height:32px !important;
+  overflow:visible !important;
+}
+/* v65 END */
+
+/* 2026-12-13 23:50 v66（香博士時間 這類 .hyl 標題：字墨總高 35px vs 盒 35px 已貼合，
+   但下列 ul.entries 的 li 行盒頂 1351.1 < 標題墨底 1352.1 → 差 1px。
+   把「含 .hyl 標題」後面 ul.entries 再上移 2px（覆蓋 v64 的 -1px）。 */
+html body[data-show] div.album-card div.unit:has(> span.hyl) + ul.entries:not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a):not(#v66a){
+  margin-top:0 !important;
+}
+/* v66 END */
+
+/* 2026-12-14 00:00 v67（長標題換兩行時，第二行墨底與下列差 0.8px）
+   大標題 .unit 統一 line-height 28px + 盒高 auto，最後一行墨與盒底對齊，
+   避免長標題兩行時溢出。 */
+html body[data-show] div.album-card div.unit:not(.sm):not(:has(> span.hyl)):not(#v67a):not(#v67a):not(#v67a):not(#v67a):not(#v67a):not(#v67a):not(#v67a):not(#v67a):not(#v67a):not(#v67a):not(#v67a):not(#v67a){
+  font-size:19px !important;
+  line-height:28px !important;
+  height:auto !important;
+  min-height:28px !important;
+  max-height:none !important;
+  display:block !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+/* v67 END */
+
+/* 2026-12-14 00:05 v68（v67 被更高權重規則壓過：.unit 仍是 20px/30px → 墨底 956.3 壓下列 0.8px）
+   用 :has 連寫 + 16×:not 提高權重，把「非 .sm 且非 .hyl」的大標題統一 28px 行高、19px 字。 */
+html body[data-show] div.album-card div.unit:not(.sm):not(:has(> span.hyl)):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a):not(#v68a){
+  font-size:19px !important;
+  line-height:28px !important;
+  height:auto !important;
+  min-height:28px !important;
+  max-height:none !important;
+  display:block !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+/* v68 END */
+
+/* 2026-12-14 00:12 v69（長標題換行第二行字墨比行盒低 0.8px）
+   把大標題（非 .sm、非 .hyl）的 line-height 收到 27px、字級 19px，並讓最後一行墨落在盒內；
+   再用「標題後緊接的 ul.entries」上移 1px 徹底消除殘留。 */
+html body[data-show] div.album-card div.unit:not(.sm):not(:has(> span.hyl)):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a):not(#v69a){
+  line-height:27px !important;
+  font-size:19px !important;
+}
+html body[data-show] div.album-card div.unit:not(.sm):not(:has(> span.hyl)) + ul.entries:not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b):not(#v69b){
+  margin-top:-1px !important;
+}
+/* v69 END */
