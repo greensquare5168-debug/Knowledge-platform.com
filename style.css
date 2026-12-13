@@ -4699,3 +4699,24 @@ html body[data-show] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4ga
 /* ⑥ 大框 → 小框：-1.0 → 13.4 */
 html body[data-show] main.wrap .album-card div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:0.39px !important}
 /* ===== 統一間距 v5 END ===== */
+
+/* v5 補丁（2026-12-13 17:0x）：實測後修正
+   ① 文字→空行 13.9（多 0.5）→ 7.2 改 6.7
+   ② 空行→大框仍 12.2 → 舊規則 blankline+marg 影響，改 6.56
+   ③ 小框後第一列 li 只選到「純文字 li」漏 u4-after-unit → 補選，並改負 margin -5.2 倍強化
+   ④ 空行→小框 有一處仍 5.2（blankline 在 UL 內、後面接 li>div.unit.sm）→ 補強 */
+html body[data-show] main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card > .blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:6.7px !important}
+
+html body[data-show] main.wrap .album-card div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit:not(.sm):not(#u4gapfix),
+html body[data-show] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li > div.unit:not(.sm):not(#u4gapfix){margin-top:6.56px !important}
+
+html body[data-show] main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + ul.entries > li.u4-after-unit,
+html body[data-show] main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .entries > li.u4-after-unit,
+html body[data-show] main.wrap .album-card li:has(> div.unit.sm):not(#u4gapfix) + li.u4-after-unit{margin-top:-1.94px !important}
+
+html body[data-show] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li > div.unit.sm:not(#u4gapfix),
+html body[data-show] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li.r-intro > div.unit.sm:not(#u4gapfix),
+html body[data-show] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li.r-outro > div.unit.sm:not(#u4gapfix){margin-top:8.18px !important}
+/* v5 補丁 END */
