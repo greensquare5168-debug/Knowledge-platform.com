@@ -6147,3 +6147,64 @@ html body div.album-card .blankline:not(#v97c):not(#v97c):not(#v97c):not(#v97c):
   margin:0 !important;
 }
 /* v97 END */
+
+/* ==========================================================================
+   2026-12-13 23:5x v98（孝瓏：「片頭曲和片尾曲左邊要對齊其它行字左邊，曲目也要獨立一行」）
+   ── 之前 v96 把「框 + 曲名」硬塞成同一列（flex）→ 框起點縮到文字左邊界、曲名跟框同列，
+      孝瓏要的是：**框與其他行左緣同線（反白整條從左邊界開始），曲名另起一行在框下面**。
+   ── 本版：標題列（片頭曲/片尾曲/廣告後片段…）回到 block 兩行結構
+        · li 高度自動、padding 0、line-height 24 → 框 24 + 曲名 24 = 48，無縫
+        · 框本身 width 100%（反白橫條整條）+ 內距 4px 讓字不貼邊
+        · 框內文字左緣 = 曲名左緣 = 其他行文字左緣（同一條線）
+   ========================================================================== */
+/* 覆蓋 v96 的 flex（同前綴、更多 :not，權重更高） */
+html body div.album-card ul.entries > li:has(> div.unit.sm):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a):not(#v98a){
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  font-size:0 !important;
+  line-height:0 !important;
+  border:none !important;
+}
+/* 標題框：整條橫幅、左緣與內容左緣同線 */
+html body div.album-card ul.entries > li:has(> div.unit.sm) > div.unit:not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b){
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  flex:none !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  padding:0 4px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  vertical-align:top !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+}
+/* 曲名／括號／↗：獨立一行、從左邊界開始 */
+html body div.album-card ul.entries > li:has(> div.unit.sm) > a:not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c),
+html body div.album-card ul.entries > li:has(> div.unit.sm) > span:not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c):not(#v98c){
+  display:inline !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  line-height:24px !important;
+  vertical-align:baseline !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit.sm) > a:not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d):not(#v98d){
+  display:block !important;
+  line-height:24px !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit.sm) > a.same:not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e):not(#v98e){
+  display:inline !important;
+  margin-left:6px !important;
+  font-size:15px !important;
+}
+/* v98 END */
