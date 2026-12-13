@@ -4877,6 +4877,56 @@ html body[data-show] main.wrap .album-card li.r-intro > div.unit:not(#g):not(#g)
 }
 html body[data-show] main.wrap .album-card li.r-outro > a:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g),
 html body[data-show] main.wrap .album-card li.r-intro > a:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g){
-  padding-top:0 !important; margin-top:0 !important;
+  padding-top:0 !important; margin-top:-1px !important;
+}
+html body[data-show] main.wrap .album-card li.r-outro > a:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g),
+html body[data-show] main.wrap .album-card li.r-intro > a:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g){
+  padding-top:0 !important;
+}
+html body[data-show] main.wrap .album-card li.r-outro:not(#g):not(#g):not(#g):not(#g),
+html body[data-show] main.wrap .album-card li.r-intro:not(#g):not(#g):not(#g):not(#g){
+  line-height:0 !important;
+}
+html body[data-show] main.wrap .album-card li.r-outro:not(#g):not(#g):not(#g):not(#g) > a,
+html body[data-show] main.wrap .album-card li.r-intro:not(#g):not(#g):not(#g):not(#g) > a{
+  line-height:normal !important;
 }
 /* v18d END */
+
+/* ===== 間距 v19（2026-12-13 20:4x 孝瓏定案）=====
+   片頭曲／片尾曲／哥哥姐姐／廣告後片段 等小框：框底 ↔ 下方文字 = 0px（全部統一）
+   實測（改前）：片頭/片尾 5.89、哥哥姐姐 -0.94（框壓進字裡）、廣告後片段 8.39
+   做法：① 片頭/片尾框 mb 4.9 → 0；② 同框下方 a 的 padding-top 歸 0（原本 1px 撐出 0.99）
+        ③ 哥哥姐姐等 sm 框下方的 UL 首列：給 padding-top 1px 讓框底與字距 0（原 -0.94）
+        ④ 廣告後片段 sm 框 → 大框：8.39 → 0（margin-top -8.4） */
+html body[data-show] main.wrap .album-card li.r-outro > div.unit:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g),
+html body[data-show] main.wrap .album-card li.r-intro > div.unit:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g){
+  margin-bottom:0 !important;
+}
+html body[data-show] main.wrap .album-card li.r-outro > a:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g),
+html body[data-show] main.wrap .album-card li.r-intro > a:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g){
+  padding-top:1px !important; margin-top:0 !important;
+}
+html body[data-show] main.wrap .album-card li.r-outro:not(#g):not(#g):not(#g):not(#g),
+html body[data-show] main.wrap .album-card li.r-intro:not(#g):not(#g):not(#g):not(#g){
+  line-height:0 !important;
+}
+html body[data-show] main.wrap .album-card li.r-outro:not(#g):not(#g):not(#g):not(#g) > a,
+html body[data-show] main.wrap .album-card li.r-intro:not(#g):not(#g):not(#g):not(#g) > a{
+  line-height:normal !important;
+}
+/* 哥哥姐姐等 sm 框 → 下面 UL.entries 首列：框底與字距 0 */
+html body[data-show] main.wrap .album-card div.unit.sm:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g) + ul.entries > li:first-child,
+html body[data-show] main.wrap .album-card div.unit.sm:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g) + .entries > li:first-child{
+  padding-top:1px !important;
+}
+html body[data-show] main.wrap .album-card div.unit.sm:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g) + ul.entries,
+html body[data-show] main.wrap .album-card div.unit.sm:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g) + .entries{
+  margin-top:0 !important;
+}
+/* sm 框（廣告後片段等）→ 大框：框底與字距 0（原 8.39） */
+html body[data-show] main.wrap .album-card div.unit.sm:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g) + div.unit:not(#g):not(#g):not(#g):not(#g),
+html body[data-show] main.wrap .album-card div.unit.sm:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g) + .unit:not(#g):not(#g):not(#g):not(#g){
+  margin-top:-8px !important;
+}
+/* v19 END */
