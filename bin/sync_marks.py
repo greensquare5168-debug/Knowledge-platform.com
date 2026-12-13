@@ -116,13 +116,19 @@ def main():
         except Exception:
             continue
 
+    # 2026-12-13：使用公司分支（品牌/節目/集數頁）不加勾叉 → 這裡就不收進 lists
+    BRANDS_EARLY = ('yoyotv', '巧連智', '公視', 'momo親子台', '古古食')
+    def _is_brand_branch(path):
+        rel = path.replace(os.sep, '/')
+        return any(('罐頭音樂研究所/%s/' % b) in rel for b in BRANDS_EARLY)
+
     tracks, albums, lists = {}, [], []
     for p, h in pages.items():
         if 'albumhero' in h:
             albums.append(p)
         elif 'class="albumartist"' in h:
             tracks[p] = track_has_usage(h)
-        elif 'albumlist' in h:
+        elif 'albumlist' in h and not _is_brand_branch(p):
             lists.append(p)
 
     # ---- 2. 專輯是否「有使用」＝任一曲目頁有使用 ----
@@ -135,10 +141,16 @@ def main():
 
     # ---- 3. 逐頁算期望值 ----
     plans = []          # (page, want, note)
+    # 2026-12-13 孝瓏定案：勾叉只在「音樂圖書館」（有專輯曲目的部分）。
+    # 「使用公司」分支（品牌／節目／集數頁）一律不加標記 → 同步器不得補回。
+    BRANDS = ('yoyotv', '巧連智', '公視', 'momo親子台', '古古食')
     for p in lists:
-        # 這兩頁是入口頁，本來就沒有勾叉
         rel = p.replace(os.sep, '/')
+        # 入口頁本來就沒有勾叉
         if rel.endswith('使用公司/index.html') or rel.endswith('罐頭音樂研究所/index.html'):
+            continue
+        # 使用公司分支（品牌/節目/集數頁）→ 跳過，不加任何標記
+        if any(('罐頭音樂研究所/%s/' % b) in rel for b in BRANDS):
             continue
         h = pages[p]
         rows = [norm_track(os.path.join(os.path.dirname(p), x)) for x in ROW_A.findall(h)]
