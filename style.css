@@ -4757,3 +4757,24 @@ html body[data-show] main.wrap .album-card li.r-intro + li.u4-after-unit,
 html body[data-show] main.wrap .album-card ul.entries > li.r-outro + li,
 html body[data-show] main.wrap .album-card ul.entries > li.r-intro + li{margin-top:-6.7px !important}
 /* v7 END */
+
+/* ===== 間距 v8（2026-12-13 17:2x 最後收尾，用 [data-label] 精準打）
+   實測（v229）：
+     ① 空行→大框 13.2（差 -0.2）→ 5.56
+     ② 空行→哥哥姐姐小框 13.2（差 -0.2）→ 8.16
+     ③ 空行→片尾曲框 18.6（該 13.4）→ 框 margin 13.4 改成 8.2
+     ④ 片尾曲框→文字 11.6（該 4.9）→ li.r-outro + li 需 -6.7
+   v7 沒生效原因：③④ 的選擇器特異度不足／HTML 結構是 <li class="r-outro"><div.unit><li.u4-after-unit>（li 直接嵌 li）
+   ===== */
+html body[data-show] main.wrap .album-card div.blankline + div.unit:not(.sm):not(#a):not(#b):not(#c):not(#d):not(#e),
+html body[data-show] main.wrap .album-card li.blankline + li > div.unit:not(.sm):not(#a):not(#b):not(#c):not(#d):not(#e){margin-top:5.56px !important}
+
+html body[data-show] main.wrap .album-card div.blankline + div.unit.sm:not([data-label="片尾曲"]):not([data-label="片頭曲"]):not(#a):not(#b):not(#c):not(#d):not(#e),
+html body[data-show] main.wrap .album-card li.blankline + li > div.unit.sm:not([data-label="片尾曲"]):not([data-label="片頭曲"]):not(#a):not(#b):not(#c):not(#d):not(#e){margin-top:8.16px !important}
+
+html body[data-show] main.wrap .album-card li > div.unit[data-label="片尾曲"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j),
+html body[data-show] main.wrap .album-card li > div.unit[data-label="片頭曲"]:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j){margin-top:8.2px !important}
+
+html body[data-show] main.wrap .album-card li.r-outro + li:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j),
+html body[data-show] main.wrap .album-card li.r-intro + li:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j){margin-top:-6.7px !important}
+/* v8 END */
