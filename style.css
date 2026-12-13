@@ -3918,3 +3918,100 @@ html body:not(.x) main.wrap .album-card > ul.entries:has(+ .blankline) .unit:las
 html body .album-card li.r-intro > .unit:first-child,
 html body .album-card li.r-outro > .unit:first-child{margin-top:0 !important}
 /* ==== UNIT-SIZE-SYNC END ==== */
+
+/* ==== U4-FLOW-FIX 2026-12-13 BEGIN ====
+   孝瓏 2026-12-13：「空行上下的間距，應該也要一般文字與文字的間距」
+   實測基線（Playwright 量 ink）：文字↔文字 = 13.4px
+   目標：文字↔空行 = 13.4、空行↔框 = 13.4、空行↔文字 = 13.4
+
+   為什麼要用 @layer：本檔前面「空行 + .unit → margin-top:-21.1px」那批規則，
+   在 Chrome 會被另一批 :has() 規則的優先度異常蓋成無效（實測 -21.1 反而勝出，
+   框被往上壓 21px 蓋住空行 = 孝瓏看到的「空行跑到框前」）。
+   @layer 內的 !important 優先於任何未分層規則 → 結果穩定可預期。
+
+   缺口實測（原狀態）與補償：
+     a) <ul> → 空行          ：缺口 7.3 → 空行 margin-top 6.1
+     b) <li> → 空行（ul 內） ：缺口 2.2 → 空行 margin-top 11.2
+     c) 空行 → 框            ：補 margin-top 13.4
+     d) 空行 → <ul.entries>  ：13.4 - 5.1(li 上內距) = 8.3
+   空行自身：padding-top 6.1 / padding-bottom 0（原本 5/5，改為讓 margin 統一控制） */
+@layer u4flow{
+  .album-card .blankline,
+  .album-card li.blankline,
+  .album-card div.blankline,
+  .album-card .blankline[style]{
+    padding-top:0 !important;
+    padding-bottom:0 !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+    margin-top:6.1px !important;
+    margin-bottom:0 !important;
+  }
+  /* b) 空行是 ul 內最末那一列（框前空行）→ 上方只差 2.2，補 11.2
+        ⚠️ 但上一列若是 u4-after-unit（pb 5.1）→ 缺口 7.3，只需 6.1（否則 18.5） */
+  .album-card ul.entries > li.blankline,
+  .album-card ul.entries > li.u4-before-unit{
+    margin-top:11.2px !important;
+  }
+  /* 前面那列 pb 已是 5.1（u4-after-unit / 一般列有 padding-bottom）→ 6.1；
+     只有「pb 被歸零」的列（u4-before-unit）才需 11.2 */
+  .album-card ul.entries > li.blankline,
+  .album-card ul.entries > li.u4-before-unit{
+    margin-top:11.2px !important;
+  }
+  .album-card ul.entries > li.u4-after-unit + li.blankline,
+  .album-card ul.entries > li.u4-after-unit + li.u4-before-unit,
+  .album-card ul.entries > li:not(.u4-before-unit):not(.blankline) + li.blankline,
+  .album-card ul.entries > li:not(.u4-before-unit):not(.blankline) + li.u4-before-unit{
+    margin-top:6.1px !important;
+  }
+  /* b3) 空行前是「已補 8.3 的 ul」時，11.2 會變成 18.5 → 統一 :has 判斷用 6.1 */
+  .album-card ul:has(> li:first-child > .unit) + .blankline,
+  .album-card ul:has(> li:first-child > div.unit) + .blankline{
+    margin-top:6.1px !important;
+  }
+  /* b2) 空行緊接 <ul.entries> 之後：最後一列可能是 u4-after-unit（pb 5.1，缺口 7.3）
+        或一般列（既有 padding-bottom 5.1 但行高 0 → 缺口 5.1）。用 :has 精準分流。 */
+  .album-card ul.entries + .blankline:not(:has(+ .unit)),
+  .album-card .entries + .blankline:not(:has(+ .unit)){
+    margin-top:6.1px !important;
+  }
+  .album-card ul.entries:has(> li:last-child:not(.u4-after-unit):not(.u4-before-unit):not([class*="blankline"])) + .blankline,
+  .album-card .entries:has(> li:last-child:not(.u4-after-unit):not(.u4-before-unit):not([class*="blankline"])) + .blankline{
+    margin-top:8.3px !important;
+  }
+  /* c00) 空行後那個 ul 裡「第一個框」也被舊規則塞了 -21.1 → 一律歸零，
+         否則空行→框距離會被吃掉 21px 或反而變 18.5 */
+  .album-card .blankline + ul.entries .unit:first-of-type,
+  .album-card .blankline + .entries .unit:first-of-type,
+  .album-card .blankline + ul.entries > li:first-child > .unit,
+  .album-card .blankline + .entries > li:first-child > .unit{
+    margin-top:0 !important;
+  }
+  /* c0) 空行 → 片尾曲列（r-outro/r-intro）：原本有 -21.1 負邊距，統一給 13.4 */
+  .album-card .blankline + li.r-outro,
+  .album-card .blankline + li.r-intro{
+    margin-top:13.4px !important;
+  }
+  /* c) 空行 → 框 */
+  .album-card .blankline + .unit,
+  .album-card .blankline + div.unit{
+    margin-top:13.4px !important;
+  }
+  /* d) 空行 → 下一段清單（第一列 ink 需距空行 13.4）
+        a) 首列是一般文字（li pt 5.1）→ 8.3
+        b) 首列內含 .unit（框在 li 裡）：框本身就會被 li 的 5.1 內距往下推，
+           所以 ul 的 margin 需 13.4-5.1 = 8.3 再扣框前的 …實測直接 8.3 即可 */
+  .album-card .blankline + ul.entries:not(:has(> li:first-child > .unit)):not(:has(> li:first-child > div.unit)),
+  .album-card .blankline + .entries:not(:has(> li:first-child > .unit)):not(:has(> li:first-child > div.unit)){
+    margin-top:8.3px !important;
+  }
+  /* b2) 首列內含框：框本身無上外距、li 上內距 5.1 不算在「空行底→框上緣」→
+         實測給 13.4 會變 18.5（多 5.1），故給 8.3 */
+  .album-card .blankline + ul.entries:has(> li:first-child > .unit),
+  .album-card .blankline + .entries:has(> li:first-child > .unit),
+  .album-card .blankline + ul.entries:has(> li:first-child > div.unit),
+  .album-card .blankline + .entries:has(> li:first-child > div.unit){
+    margin-top:8.3px !important;
+  }
+
