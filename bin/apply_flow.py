@@ -99,6 +99,17 @@ BLOCK = r'''/* ==== U4-FLOW-FIX 2026-12-13 BEGIN ====
     margin-top:0 !important;
   }
 
+
+  /* ---- ⑨ 大框（一般文字）→ 小框：13.4px（2026-12-13 孝瓏：上方是一般文字就要有間距，不准貼死） ----
+     原本這裡給 -0.2px，導致「聰明的狐狸」與「哥哥姐姐」兩行貼死。 */
+  html body main.wrap .album-card > .unit:not(.sm) + .unit.sm,
+  html body main.wrap .album-card > div.unit:not(.sm) + div.unit.sm,
+  html body .album-card > .unit:not(.sm) + .unit.sm,
+  html body .album-card > div.unit:not(.sm) + div.unit.sm,
+  html body[data-show] main.wrap .album-card > .unit:not(.sm) + .unit.sm,
+  html body[data-show] main.wrap .album-card > div.unit:not(.sm) + div.unit.sm{
+    margin-top:13.4px !important;
+  }
   /* ---- ⑥ 清掉舊的負邊距殘留 ---- */
   html body .album-card .blankline + .unit,
   html body .album-card .blankline + div.unit,
