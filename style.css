@@ -3756,12 +3756,15 @@ html body .album-card .unit:has(img){line-height:1 !important}
 /* 框的上外距預設 0（避免全站舊規則打架），只有「空行後接框」才給 13.4px（見 ⑤） */
 html body .album-card .unit{margin-top:0 !important}
 /* 框與下一列（含框內文字列）預設間距：13.4 - 5.1(li 上內距) - 2(字上留白) = 6.3px */
+/* ⚠️ 2026-12-13 16:5x 孝瓏：「文字→空行、空行→小框、空行→大框、空行→文字 全部要 13.4」
+   這條舊規則（小框→下一列 margin 6.3px）在實際頁面會把「小框→文字」壓成 7.28px、大框→文字也錯
+   → 註銷，改由檔案末端「統一間距 v2」區塊處理 */
 html body:not(.x) .album-card .unit + .entries,
 html body:not(.x) .album-card .unit + ul.entries,
 html body:not(.x) .album-card .unit + .unit,
 html body:not(.x) .album-card .unit + div.unit,
 html body:not(.x) .album-card .unit + li{
-  margin-top:6.3px !important;
+  margin-top:0 !important;
 }
 
 /* ---- ⑤ 框前空行：上下內距歸 0 → 空行框高度＝行高 27.2px，空行底→框上緣再由 ⑤b 給 13.4px ---- */
@@ -4512,3 +4515,150 @@ html body main.wrap .album-card ul.entries > li.u4-before-unit > span::after{
   clip-path:none !important;
   -webkit-clip-path:none !important;
 }
+
+
+/* ==========================================================================
+   統一間距 v2（2026-12-13 17:0x 孝瓏定案）
+   目標：相鄰兩元素的「反白下緣 → 反白上緣」一律 = 13.4px（＝文字↔文字）
+   適用：文字→空行、空行→文字、空行→小框、空行→大框、小框→文字、大框→文字
+   量測基準（@1400px）：
+     文字列 li：pt/pb 5.1、字 ink 高 24 → ink 底 = box 底 − 7.1
+     空行：高 27.2，內含 &nbsp;（ink 高 24，位於中央）
+     小框 sm：高 34.4（padding 4/4，ink 高 24）→ ink 上 = box 上 + 4
+     大框：高 48.6（padding 8/8，ink 高 32）→ ink 上 = box 上 + 8
+   故 margin-top 公式：
+     文字→空行  = 13.39 − 6.14 = 7.25   (空行 ink 上 = box 上 + 1.03；上列 ink 底 = box 底 − 7.1)
+     空行→文字  = 13.39 − (5.1+1.03) = 7.26 → 用 li 自己的 padding 撐，空行後接 li 免加
+     空行→小框  = 13.39 − (4 − 1.03) = 10.42
+     空行→大框  = 13.39 − (8 − 1.03) = 6.42
+     小框→文字  = 13.39 − (4 + 7.1) = 2.29
+     大框→文字  = 13.39 − (8 + 7.1) = −1.71
+   ⚠️ 一律 :not(#u4gapfix) 拉高特異度，並放在檔案最末確保勝出
+   ========================================================================== */
+
+/* ① 文字 → 空行 = 13.4 */
+html body main.wrap .album-card > ul.entries + div.blankline{margin-top:7.25px !important}
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ .unit){margin-top:7.25px !important}
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit){margin-top:7.25px !important}
+html body main.wrap .album-card ul.entries > li.blankline{margin-top:7.25px !important}
+html body main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix){margin-top:7.25px !important}
+
+/* ② 空行 → 小框 = 13.4 */
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit.sm){margin-top:7.25px !important}
+html body main.wrap .album-card > div.blankline:not(#u4gapfix) + div.unit.sm{margin-top:10.42px !important}
+html body main.wrap .album-card ul.entries > li.blankline + div.unit.sm{margin-top:10.42px !important}
+
+/* ③ 空行 → 大框 = 13.4 */
+html body main.wrap .album-card > div.blankline:not(#u4gapfix) + div.unit:not(.sm){margin-top:6.42px !important}
+html body main.wrap .album-card ul.entries > li.blankline + div.unit:not(.sm){margin-top:6.42px !important}
+
+/* ④ 小框 → 文字 / 大框 → 文字 = 13.4（框的下一列不另加上外距，靠框的 margin 下推） */
+html body main.wrap .album-card div.unit.sm + ul.entries,
+html body main.wrap .album-card div.unit.sm + .entries{margin-top:2.29px !important}
+html body main.wrap .album-card div.unit:not(.sm) + ul.entries,
+html body main.wrap .album-card div.unit:not(.sm) + .entries{margin-top:-1.71px !important}
+html body main.wrap .album-card div.unit.sm + li{margin-top:2.29px !important}
+html body main.wrap .album-card div.unit:not(.sm) + li{margin-top:-1.71px !important}
+
+/* ⑤ 空行 → 文字 = 13.4（空行後直接接文字列） */
+html body main.wrap .album-card div.blankline + ul.entries{margin-top:7.26px !important}
+html body main.wrap .album-card div.blankline + .entries{margin-top:7.26px !important}
+/* ===== 統一間距 v2 END ===== */
+
+/* ===== 統一間距 v2-FINAL（2026-12-13 17:1x 覆蓋：舊規則用 ul.entries > li.blankline / hl 類群 412 特異度勝出）
+   一律用「html body main.wrap .album-card」+ 類群 + :not(#u4gapfix) 拉高到 > 520 ===== */
+/* 空行本身的位置：文字→空行 = 13.4（空行 ink 上 = box 上+1.03；上列 ink 底 = box 底−7.1） */
+html body main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix),
+html body main.wrap .album-card ul.entries > li.blankline[style]:not(#u4gapfix),
+html body main.wrap .album-card > div.blankline:not(#u4gapfix),
+html body main.wrap .album-card > div.blankline[style]:not(#u4gapfix){margin-top:7.25px !important}
+
+/* 空行 → 大框：大框 ink 上 = box 上 + 8 → margin = 13.39 − (8 − 1.03) = 6.42 */
+html body main.wrap .album-card > div.blankline:not(#u4gapfix) + div.unit:not(.sm),
+html body main.wrap .album-card > div.blankline:not(#u4gapfix) + .unit:not(.sm){margin-top:6.42px !important}
+
+/* 空行 → 小框：小框 ink 上 = box 上 + 4 → margin = 13.39 − (4 − 1.03) = 10.42 */
+html body main.wrap .album-card > div.blankline:not(#u4gapfix) + div.unit.sm,
+html body main.wrap .album-card > div.blankline:not(#u4gapfix) + .unit.sm{margin-top:10.42px !important}
+
+/* 小框 → 文字 = 13.4（小框 ink 底 = box 底 − 4；文字 ink 上 = box 上 + 6.13 → margin 2.29） */
+html body main.wrap .album-card div.unit.sm + ul.entries,
+html body main.wrap .album-card div.unit.sm + .entries,
+html body main.wrap .album-card div.unit.sm + li{margin-top:2.29px !important}
+/* 大框 → 文字 = 13.4（大框 ink 底 = box 底 − 8 → margin = −1.71） */
+html body main.wrap .album-card div.unit:not(.sm) + ul.entries,
+html body main.wrap .album-card div.unit:not(.sm) + .entries,
+html body main.wrap .album-card div.unit:not(.sm) + li{margin-top:-1.71px !important}
+
+/* 空行 → 文字 = 13.4（空行 ink 底 = box 底 − 1.03；文字 ink 上 = box 上 + 6.13 → margin 6.23） */
+html body main.wrap .album-card div.blankline:not(#u4gapfix) + ul.entries,
+html body main.wrap .album-card div.blankline:not(#u4gapfix) + .entries,
+html body main.wrap .album-card li.blankline:not(#u4gapfix) + li:not(:has(.unit)){margin-top:6.23px !important}
+/* ===== 統一間距 v2-FINAL END ===== */
+
+/* ===== 統一間距 v3（2026-12-13 17:2x 最終版：用 div.blankline / div.unit 專屬寫法，特異度 > 1638）
+   孝瓏定案：文字→空行、空行→文字、空行→小框、空行→大框、小框→文字、大框→文字 全部 13.4px
+   基準量測（@1400px）：
+     文字列 li  ink 上 = box 上 + 6.13 ；ink 底 = box 底 − 7.1
+     空行        ink 上 = box 上 + 1.03 ；ink 底 = box 底 − 1.03
+     小框 sm     ink 上 = box 上 + 4    ；ink 底 = box 底 − 4    (高 34.4)
+     大框        ink 上 = box 上 + 8    ；ink 底 = box 底 − 8    (高 48.6)
+   ⇒ margin-top：
+     文字 → 空行  = 13.39 − 7.1 − 1.03 = 5.26
+     空行 → 文字  = 13.39 − 1.03 − 6.13 = 6.23
+     空行 → 小框  = 13.39 − 1.03 − 4    = 8.36
+     空行 → 大框  = 13.39 − 1.03 − 8    = 4.36
+     小框 → 文字  = 13.39 − 4 − 6.13    = 3.26
+     大框 → 文字  = 13.39 − 8 − 6.13    = −0.74
+   ⚠️ 用 :not(#u4gapfix)(+100)² 疊加確保勝過 1638 特異度的舊規則
+   ===== */
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body main.wrap .album-card > div.blankline[style]:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:5.26px !important}
+
+html body main.wrap .album-card div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + ul.entries,
+html body main.wrap .album-card div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .entries,
+html body main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li:not(:has(.unit)),
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li:not(:has(.unit)){margin-top:6.23px !important}
+/* ⚠️ 空行後接「含框的 li」時，margin 要放在框上 */
+html body main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li > div.unit.sm{margin-top:8.36px !important}
+html body main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li > div.unit:not(.sm){margin-top:4.36px !important}
+
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit.sm:not(#u4gapfix),
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .unit.sm:not(#u4gapfix){margin-top:8.36px !important}
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit:not(.sm):not(#u4gapfix),
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .unit:not(.sm):not(#u4gapfix){margin-top:4.36px !important}
+
+html body main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + ul.entries,
+html body main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .entries,
+html body main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li{margin-top:3.26px !important}
+html body main.wrap .album-card div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + ul.entries,
+html body main.wrap .album-card div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .entries,
+html body main.wrap .album-card div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li{margin-top:-0.74px !important}
+
+/* 大框緊接小框（同一個 li 內、或相鄰 div.unit）→ 讓可見間距回到 13.4 */
+html body main.wrap .album-card div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit.sm{margin-top:3.36px !important}
+/* ===== 統一間距 v3 END ===== */
+
+/* ===== 統一間距 v4（2026-12-13 17:3x 最後補：壓過 1638 特異度舊規則）===== */
+/* 大框 → 小框（相鄰框）= 13.4：大框 ink 底 = box 底 −8；小框 ink 上 = box 上 +4 → margin 1.39 */
+html body[data-show][data-season] main.wrap .album-card div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:1.39px !important}
+/* 小框 → 文字 = 13.4：小框 ink 底 = box 底 −4；文字 ink 上 = box 上 +6.13 → margin 2.29 */
+html body[data-show][data-season] main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + ul.entries,
+html body[data-show][data-season] main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .entries,
+html body[data-show][data-season] main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li{margin-top:3.26px !important}
+/* 空行 → 文字（ul.entries 段）= 13.4：空行 ink 底 = box 底 −1.03；文字 ink 上 = box 上 +6.13 → margin 6.23 */
+html body[data-show][data-season] main.wrap .album-card div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + ul.entries,
+html body[data-show][data-season] main.wrap .album-card div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .entries,
+html body[data-show][data-season] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li{margin-top:6.23px !important}
+/* 空行 → 小框 = 13.4：小框 ink 上 = box 上 +4 → margin 8.36 */
+html body[data-show][data-season] main.wrap .album-card div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:8.36px !important}
+html body[data-show][data-season] main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:4.36px !important}
+/* 文字 → 空行 = 13.4：margin 5.26（壓 515 特異度） */
+html body[data-show][data-season] main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show][data-season] main.wrap .album-card > div.blankline[style]:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show][data-season] main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:5.26px !important}
+/* ===== 統一間距 v4 END ===== */
+
+
+
