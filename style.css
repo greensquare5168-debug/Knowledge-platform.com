@@ -3917,18 +3917,6 @@ html body:not(.x) main.wrap .album-card > ul.entries:has(+ .blankline) .unit:las
 /* 片頭／片尾框的第一個框（框直接是 li 的第一個子節點）不需要額外上外距 */
 html body .album-card li.r-intro > .unit:first-child,
 html body .album-card li.r-outro > .unit:first-child{margin-top:0 !important}
-/* 2026-12-13 21:2x 孝瓏：「片尾曲框與 Coconut Island 間距 0 但要一致」→ 巢狀列（r-outro 內的 u4-after-unit）貼齊 */
-html body .album-card li.r-outro > li.u4-after-unit:not(#v20c),
-html body .album-card li.r-intro > li.u4-after-unit:not(#v20c),
-html body .album-card li.r-outro > li:not(.blankline):not(#v20c),
-html body .album-card li.r-intro > li:not(.blankline):not(#v20c){
-  padding-top:0 !important; padding-bottom:0 !important;
-}
-html body .album-card li.r-outro > li.u4-after-unit > a:not(#v20c),
-html body .album-card li.r-intro > li.u4-after-unit > a:not(#v20c){
-  padding-top:0 !important; line-height:24px !important;
-}
-
 /* ==== UNIT-SIZE-SYNC END ==== */
 
 /* ==== U4-FLOW-FIX 2026-12-13 BEGIN ====
