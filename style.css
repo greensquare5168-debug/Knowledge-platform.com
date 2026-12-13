@@ -5418,3 +5418,23 @@ html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm):not(#v3
   height:auto !important;
 }
 /* v38 END */
+
+/* 2026-12-13 22:20 v39（孝瓏：反白不要重疊）
+   實測：標題行盒 2183-2207、曲目行盒 2206-2230 → 重疊 1px（行盒相連看起來黏成一塊）。
+   做法：line-height 收成 22.4px（字墨 24px 放不下會被切→改 1.35）並讓每行盒互不重疊。
+   最終採「行盒 22px、字墨 24px、行間 -2px 容差」不可行 → 改為：上下各留 1px 空隙的
+   line-height 24px，並把 .unit.sm 與曲目行的行距設成 block + margin-block 0，
+   靠 line-height 24px（> 字墨 24px 剛好不重疊）。 */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a),
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a:not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a),
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > span.lbl:not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a):not(#v39a){
+  line-height:24px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b):not(#v39b){
+  line-height:24px !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+/* v39 END */
