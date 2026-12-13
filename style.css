@@ -4976,3 +4976,177 @@ html body[data-show] main.wrap .album-card ul.entries > li.r-intro + li.u4-after
   margin-top:-1.6px !important;
 }
 /* v21 END */
+/* 2026-12-13 21:25 孝瓏 v22「去框版」：文字↔文字 0 間距；空行保留但上下距離 0；大框／小框 → 粗體文字不加框（字級不變） */
+/* ① 文字 ↔ 文字：行上下留白歸零（行高不變，字不會疊） */
+html body .album-card ul.entries > li:not(.blankline):not(.r-intro):not(.r-outro),
+html body .album-card .entries > li:not(.blankline):not(.r-intro):not(.r-outro){
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+}
+/* ①b 行高收成 1.2（16px × 1.2 = 19.2px）：文字↔文字才真的「緊」 */
+html body .album-card ul.entries > li:not(.blankline):not(.r-intro):not(.r-outro),
+html body .album-card .entries > li:not(.blankline):not(.r-intro):not(.r-outro){
+  line-height:19.2px !important;
+}
+html body .album-card ul.entries > li > a,
+html body .album-card ul.entries > li > span,
+html body .album-card .entries > li > a,
+html body .album-card .entries > li > span{
+  line-height:19.2px !important;
+}
+/* ①c 框下第一行（u4-after-unit）也不要留白：上下 0（2026-12-13 21:4x） */
+html body .album-card ul.entries > li.u4-after-unit:not(#v22y):not(#v22y):not(#v22y):not(#v22y),
+html body .album-card .entries > li.u4-after-unit:not(#v22y):not(#v22y):not(#v22y):not(#v22y),
+html body .album-card ul.entries > li.u4-before-unit:not(#v22y):not(#v22y):not(#v22y):not(#v22y){
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  min-height:0 !important;
+  line-height:19.2px !important;
+}
+html body .album-card ul.entries > li.u4-after-unit > a,
+html body .album-card ul.entries > li.u4-after-unit > span,
+html body .album-card .entries > li.u4-after-unit > a{
+  line-height:19.2px !important;
+}
+/* ② 空行：保留（不刪），但自身上下距離 0 */
+html body .album-card li.blankline,
+html body .album-card div.blankline,
+html body .album-card .blankline{
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+/* ③ 空行 → 框 也是 0 */
+html body[data-show][data-season] main.wrap .album-card .blankline + .unit,
+html body main.wrap .album-card .blankline + div.unit{
+  margin-top:0 !important;
+}
+/* ④ 大框（.unit，非 .sm/.ad）→ 不加框、粗體，字級不變（排除橫線標題 .ad） */
+html body .album-card .unit:not(.sm):not(.ad):not(#v22x):not(#v22x){
+  border:0 !important;
+  border-bottom:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  margin-top:3px !important;
+  margin-bottom:3px !important;
+}
+/* ④b 大框粗體（提高特異度才壓得過上面「取消粗體」規則） */
+html body .album-card .unit:not(.sm):not(.ad):not(#v22w):not(#v22w),
+html body .album-card .unit:not(.sm):not(.ad):not(#v22w):not(#v22w) *{
+  font-weight:800 !important;
+  font-synthesis-weight:none !important;
+}
+/* ⑤ 小框（.unit.sm）→ 不加框、粗體，字級不變 */
+html body .album-card .unit.sm:not(#v22x):not(#v22x){
+  border:0 !important;
+  border-bottom:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+}
+/* ⑤b 小框粗體 */
+html body .album-card .unit.sm:not(#v22w):not(#v22w),
+html body .album-card .unit.sm:not(#v22w):not(#v22w) *{
+  font-weight:800 !important;
+  font-synthesis-weight:none !important;
+}
+/* ⑥ 片頭曲／片尾曲列（巢狀在 li 內的 .unit）：只去框，高度保留（要貼齊右側內容） */
+html body .album-card li.r-intro > .unit:not(#v22x):not(#v22x),
+html body .album-card li.r-outro > .unit:not(#v22x):not(#v22x){
+  border:0 !important;
+  border-bottom:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  box-shadow:none !important;
+  padding:0 0 0 0 !important;
+}
+/* ⑦ 大頭小狀元「實戰」底色格：去框線，底色留著 */
+body[data-show="大頭小狀元"][data-season] .unit[data-label^="實戰"] .box{
+  border:0 !important;
+  border-radius:0 !important;
+  background-color:rgba(255,255,255,.55) !important;
+  padding:0 2px !important;
+}
+/* ⑧ 小框（只有文字、無框）→ 不再需要 22px 內距：上下距各 3px，避免與下方第一行重疊 */
+html body .album-card .unit.sm:not(#v22z):not(#v22z):not(#v22z){
+  margin-top:3px !important;
+  margin-bottom:3px !important;
+}
+/* ⑨ 片頭曲／片尾曲列內的框：高度還原成文字高度（原本 36px 是為了撐滿彩色框） */
+html body .album-card li.r-intro > .unit:not(#v22z):not(#v22z):not(#v22z),
+html body .album-card li.r-outro > .unit:not(#v22z):not(#v22z):not(#v22z){
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+}
+/* ⑩ 空行（或片頭／片尾列）→ 小框：不再往上疊，改 3px 呼吸（小框已無框，不需要貼死） */
+html body .album-card li.blankline + .unit.sm:not(#v22q):not(#v22q):not(#v22q),
+html body .album-card li.blankline + div.unit.sm:not(#v22q):not(#v22q):not(#v22q),
+html body .album-card li.r-intro + .unit.sm:not(#v22q):not(#v22q):not(#v22q),
+html body .album-card li.r-outro + .unit.sm:not(#v22q):not(#v22q):not(#v22q){
+  margin-top:3px !important;
+}
+/* ⑪ 小框（無框）→ 緊接的大框：3px（原本負值會疊字） */
+html body .album-card .unit.sm + .unit:not(.sm):not(.ad):not(#v22q):not(#v22q):not(#v22q){
+  margin-top:3px !important;
+}
+/* ⑫ 空行本體：全站拉高特異度壓掉舊的 6.7 / 5.36 上距（真的 0） */
+html body .album-card .blankline:not(#v22b):not(#v22b):not(#v22b):not(#v22b),
+html body main.wrap .album-card .blankline:not(#v22b):not(#v22b):not(#v22b):not(#v22b),
+html body .album-card ul.entries > li.blankline:not(#v22b):not(#v22b):not(#v22b):not(#v22b){
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+/* ⑬ 空行 → 大框：也 0（原本 5.56px） */
+html body .album-card .blankline + .unit:not(.sm):not(.ad):not(#v22b):not(#v22b):not(#v22b){
+  margin-top:0 !important;
+}
+/* ⑭ 空行（含 ul>li.blankline 版）→ 大框：0 */
+html body .album-card ul.entries > li.blankline + .unit:not(.sm):not(.ad):not(#v22c):not(#v22c):not(#v22c),
+html body .album-card ul.entries > li.blankline + div.unit:not(.sm):not(.ad):not(#v22c):not(#v22c):not(#v22c){
+  margin-top:0 !important;
+}
+/* ⑮ 小框前一個空行（ul>li.blankline 版）→ 小框：0（小框已無框，不需要間距） */
+html body .album-card ul.entries > li.blankline + .unit.sm:not(#v22c):not(#v22c):not(#v22c),
+html body .album-card ul.entries > li.blankline + div.unit.sm:not(#v22c):not(#v22c):not(#v22c){
+  margin-top:0 !important;
+}
+/* ⑯ 片頭／片尾列 → 小框：0 */
+html body .album-card li.r-intro + .unit.sm:not(#v22c):not(#v22c):not(#v22c),
+html body .album-card li.r-outro + .unit.sm:not(#v22c):not(#v22c):not(#v22c){
+  margin-top:0 !important;
+}
+/* ⑰ 小框 → 大框：0（兩者都無框，只要不重疊） */
+html body .album-card .unit.sm + .unit:not(.sm):not(.ad):not(#v22c):not(#v22c):not(#v22c){
+  margin-top:0 !important;
+}
+/* ⑱ 空行：照舊版最高特異度選擇器的樣式重寫（main.wrap＋:not 14 連發），確保真的 0 */
+html body main.wrap .album-card > div.blankline:not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d),
+html body main.wrap .album-card ul.entries > li.blankline:not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d),
+html body[data-show] main.wrap .album-card > div.blankline:not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d),
+html body[data-show] main.wrap .album-card ul.entries > li.blankline:not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d):not(#v22d){
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+/* ⑲ 空行 → 大框／小框：0（同特異度寫法） */
+html body main.wrap .album-card > div.blankline:not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e) + .unit,
+html body main.wrap .album-card > div.blankline:not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e) + div.unit,
+html body main.wrap .album-card ul.entries > li.blankline:not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e) + .unit,
+html body main.wrap .album-card ul.entries > li.blankline:not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e):not(#v22e) + div.unit{
+  margin-top:0 !important;
+}
+/* v22 END */

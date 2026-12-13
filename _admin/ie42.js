@@ -351,8 +351,9 @@
   /* ---------- 字級調節器（2026-12-01 孝瓏：大標題／小標題／一般文字） ---------- */
   /* 2026-12-01 孝瓏：她說的「大小標題」＝框的大小（大框／小框），不是字級 */
   var BOX_PRESETS = {
-    lg: { name: '大框', styles: { padding: '10px 18px', 'border-radius': '10px', 'font-size': '22px', 'line-height': '1.35' } },
-    sm: { name: '小框', styles: { padding: '4px 12px', 'border-radius': '9px', 'font-size': '16px', 'line-height': '24px' } }
+    /* 2026-12-13 21:25 孝瓏 v22：大框／小框 → 粗體文字、不加框，字級不變 */
+    lg: { name: '大框', styles: { border: '0', 'border-radius': '0', background: 'none', 'background-color': 'transparent', 'box-shadow': 'none', padding: '0', 'font-weight': '700', 'margin-top': '3px', 'margin-bottom': '3px' } },
+    sm: { name: '小框', styles: { border: '0', 'border-radius': '0', background: 'none', 'background-color': 'transparent', 'box-shadow': 'none', padding: '0', 'font-weight': '700', 'margin-top': '0', 'margin-bottom': '0' } }
   };
 
   function pickSel(elx) {
