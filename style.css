@@ -3892,23 +3892,6 @@ html body:not(.x) main.wrap .album-card .blankline + .r-intro{
 }
 
 
-/* ⑥f 空行夾在兩個 ul 之間 → 空行後那一段的第一個框要抵掉空行高度：
-     做法＝對「空行後面那個 ul 的前一個兄弟框」給 -21.1px。 */
-html body:not(.x) .album-card > .blankline + .entries,
-html body:not(.x) .album-card > .entries + .blankline + .entries{
-  margin-top:13.4px !important;
-}
-html body:not(.x) .album-card .entries + .blankline + .entries > li:first-child,
-html body:not(.x) .album-card .entries + .blankline + .entries > li:first-child > a{
-  margin-top:0 !important;
-}
-
-/* ⑥g 空行夾在兩個 ul 之間：空行後面若還有 ul，該 ul 與「其上一個 ul(含空行)」
-     的節奏須為 13.4px（不能用 ⑥b 的 13.4，因為空行已佔一行）。 */
-html body:not(.x) .album-card > .entries + .blankline + .entries{
-  margin-top:-21.1px !important;
-}
-
 html body:not(.x) main.wrap .album-card .blankline + ul.entries .unit:first-of-type,
 html body:not(.x) main.wrap .album-card .blankline + .entries .unit:first-of-type,
 html body:not(.x) main.wrap .album-card > ul.entries:has(+ .blankline) .unit:last-of-type{
@@ -3920,98 +3903,353 @@ html body .album-card li.r-outro > .unit:first-child{margin-top:0 !important}
 /* ==== UNIT-SIZE-SYNC END ==== */
 
 /* ==== U4-FLOW-FIX 2026-12-13 BEGIN ====
-   孝瓏 2026-12-13：「空行上下的間距，應該也要一般文字與文字的間距」
-   實測基線（Playwright 量 ink）：文字↔文字 = 13.4px
-   目標：文字↔空行 = 13.4、空行↔框 = 13.4、空行↔文字 = 13.4
+   孝瓏 2026-12-13 定案（三個都要 13.4px，＝一般文字↔文字間距）：
+     ① 文字 ↔ 文字
+     ② 文字 ↔ 空行、空行 ↔ 文字
+     ③ 空行 ↔ 框＝量到「框上緣 border 外緣」，不是框內文字
 
-   為什麼要用 @layer：本檔前面「空行 + .unit → margin-top:-21.1px」那批規則，
-   在 Chrome 會被另一批 :has() 規則的優先度異常蓋成無效（實測 -21.1 反而勝出，
-   框被往上壓 21px 蓋住空行 = 孝瓏看到的「空行跑到框前」）。
-   @layer 內的 !important 優先於任何未分層規則 → 結果穩定可預期。
+   為什麼要 @layer：本檔前面有一批 -21.1px 負邊距規則，在 Chrome 的優先度計算下
+   會蓋掉後面的正常規則（實測框被往上壓 21px、文字間距變 55/92.4）。
+   @layer 內的 !important 一律優先於未分層規則 → 結果可控。
 
-   缺口實測（原狀態）與補償：
-     a) <ul> → 空行          ：缺口 7.3 → 空行 margin-top 6.1
-     b) <li> → 空行（ul 內） ：缺口 2.2 → 空行 margin-top 11.2
-     c) 空行 → 框            ：補 margin-top 13.4
-     d) 空行 → <ul.entries>  ：13.4 - 5.1(li 上內距) = 8.3
-   空行自身：padding-top 6.1 / padding-bottom 0（原本 5/5，改為讓 margin 統一控制） */
+   節奏模型（實測像素）：
+     li 一般列      padding 5.1 / 5.1、line-height 27.2 → 文字 ink 高 24，列高 37.4
+     li 框前那一列  inline style 把 padding 歸零 → 這裡補回 5.1/5.1（與一般列同高）
+     空行           高度 27.2、無 padding
+     框 .unit       高 36~48，border-top 2px + padding-top 4px
+   因此空行 ↔ 文字、空行 ↔ 框都靠 margin 對齊到 13.4。 */
 @layer u4flow{
-  .album-card .blankline,
-  .album-card li.blankline,
-  .album-card div.blankline,
-  .album-card .blankline[style]{
+  /* ---- ⓪ 框前那一列：與一般列同高（補回 inline style 吃掉的上下內距） ---- */
+  html body .album-card li.u4-before-unit{
+    padding-top:5.1px !important;
+    padding-bottom:5.1px !important;
+    margin-top:0 !important;
+  }
+
+  /* ---- ① 文字 ↔ 文字：一律 13.4（靠 li 自身 5.1 padding，不加多餘外距） ---- */
+  html body .album-card ul.entries > li,
+  html body .album-card .entries > li{
+    margin-top:0 !important;
+    margin-bottom:0 !important;
+  }
+  /* 舊規則會給「框前那一列（u4-before-unit）」多加 6.1 上外距 → 19.5，這裡壓回 0
+     （舊規則選擇器是 html body main.wrap …，權重較高 → 這裡要加 main.wrap 才蓋得過） */
+  html body main.wrap .album-card ul.entries > li.u4-before-unit,
+  html body main.wrap .album-card .entries > li.u4-before-unit{
+    margin-top:0 !important;
+  }
+
+  /* ---- ② 空行本體：高度固定、無內距 ---- */
+  html body .album-card .blankline,
+  html body .album-card li.blankline,
+  html body:not(.x) .album-card .blankline[style],
+  html body:not(.x) .album-card li.blankline[style]{
     padding-top:0 !important;
     padding-bottom:0 !important;
     padding-left:0 !important;
     padding-right:0 !important;
+    margin-bottom:0 !important;
+    border:0 !important;
+    list-style:none !important;
+  }
+
+  /* ---- ③ 空行「上方」= 13.4 ----
+     分母三種情況（實測）：
+       a) 上一段是 <ul.entries>、其最後一列 pb=5.1 → 缺口 7.3 → 空行 mt 6.1
+       b) 上一段是 <ul.entries>、其最後一列 pb=0（框前那種）→ 缺口 2.2 → 空行 mt 11.2
+       c) 空行在 <ul> 內（框前空行），上一列 pb=5.1 → 缺口 7.3 → mt 6.1 */
+  html body .album-card .blankline,
+  html body .album-card li.blankline,
+  html body .album-card div.blankline{
+    margin-top:6.1px !important;
+  }
+  html body .album-card ul.entries > li.blankline,
+  html body .album-card ul.entries > li.u4-before-unit{
+    margin-top:6.1px !important;
+  }
+  /* 上一列 pb=0（u4-before-unit 是唯一這種）→ 需 11.2 */
+  html body .album-card ul.entries > li.u4-before-unit + li.blankline,
+  html body .album-card ul.entries:has(> li:last-child.u4-before-unit) + .blankline{
+    margin-top:11.2px !important;
+  }
+
+  /* ---- ④ 空行「下方」→ 文字列：13.4（li 自帶 pt 5.1 → ul mt 8.3） ---- */
+  html body .album-card .blankline + ul.entries,
+  html body .album-card .blankline + .entries{
+    margin-top:7.3px !important;
+  }
+  /* 舊規則（⑥g）用 -21.1 把「空行後那段清單」往上拉 → 文字↔文字變 54/55。
+     上一段最後一列已是 u4-after-unit（pb 5.1，ink 底距 box 底 6.1）時，空行後那段
+     ul 的 margin 要 2.8 才能回到 13.4（實測）；一般列則 8.9。 */
+  html body .album-card > .entries + .blankline + .entries,
+  html body .album-card > ul.entries + .blankline + ul.entries{
+    margin-top:2.8px !important;
+  }
+  /* 同理：上一段是清單、空行、下一段清單 —— 上面那條會被 ⑥g 蓋掉 → 特異度加滿 */
+  html body:not(.x) .album-card > .entries + .blankline + .entries,
+  html body:not(.x) .album-card > ul.entries + .blankline + ul.entries,
+  html body:not(.x) main.wrap .album-card > .entries + .blankline + .entries,
+  html body:not(.x) main.wrap .album-card > ul.entries + .blankline + ul.entries{
+    margin-top:2.8px !important;
+  }
+
+  /* ---- ⑤ 空行「下方」→ 框：13.4（量到框上緣 border 外緣，不是框內文字） ----
+     html 結構是 <div class="blankline"> 後面接 <div class="unit">（都是 album-card 直屬子節點），
+     兩個 block 的 margin 不會疊合（都有內容）→ margin-top 直接等於視覺間距。 */
+  html body .album-card .blankline + .unit,
+  html body .album-card .blankline + div.unit,
+  html body .album-card .blankline + .unit.sm,
+  html body .album-card .blankline + li.r-outro,
+  html body .album-card .blankline + li.r-intro{
+    margin-top:13.4px !important;
+  }
+  /* 框如果在 ul 的第一列裡（li > .unit），li 的 pt 5.1 會先往下推 → ul mt 8.3 */
+  html body .album-card .blankline + ul.entries > li:first-child > .unit,
+  html body .album-card .blankline + .entries > li:first-child > .unit{
+    margin-top:0 !important;
+  }
+
+  /* ---- ⑤b 全站節奏統一（孝瓏 2026-12-13）----
+     孝瓏要求「所有文字↔文字、空行↔文字、空行↔框」都是同一個 13.4px。
+     但框與框之間、框與文字之間若也套 13.4，會變成框內部空隙（border 2px + padding 4px）
+     被算進去 → 視覺上框特別鬆。
+     這裡把「框 ↔ 框」與「框 ↔ 文字」的節奏也統一成 13.4（量 ink，與文字↔文字一致）。 */
+
+  /* 框 → 下一列文字：框底 ink → 文字 ink = 13.4
+     框的 box 底 = ink 底 + padding-bottom 4 + border 2 = +6 → 需 7.4 */
+  html body .album-card > .unit + ul.entries,
+  html body .album-card > .unit + .entries{
+    margin-top:3.7px !important;
+  }
+  html body .album-card > .unit.sm + ul.entries,
+  html body .album-card > .unit.sm + .entries{
+    margin-top:7.4px !important;
+  }
+  /* 框 → 框：框底 ink + 6（自身 padding/border）→ 下一框 ink 需 13.4 → margin 7.4 */
+  html body .album-card > .unit + .unit,
+  html body .album-card > .unit + div.unit,
+  html body .album-card > div.unit + div.unit,
+  html body .album-card > .unit.sm + .unit,
+  html body .album-card > .unit + .unit.sm,
+  html body .album-card > .unit.sm + .unit.sm,
+  html body main.wrap .album-card > .unit + .unit,
+  html body main.wrap .album-card > .unit + div.unit,
+  html body main.wrap .album-card > div.unit + div.unit,
+  html body main.wrap .album-card > .unit.sm + .unit,
+  html body main.wrap .album-card > .unit + .unit.sm,
+  html body main.wrap .album-card > .unit.sm + .unit.sm{
+    margin-top:0 !important;
+  }
+  /* 文字 → 框：文字 ink 底 +（上一列 pb 5.1 已在列高內）→ 框 ink 上緣需 13.4
+     框 ink 上 = box 上 + border 2 + padding 4 = +6 → 需 13.4 - 5.1 - 6 + … 實測 14.3 */
+  html body .album-card > ul.entries + .unit,
+  html body .album-card > .entries + .unit,
+  html body .album-card > ul.entries + .unit.sm,
+  html body .album-card > .entries + .unit.sm{
+    margin-top:14.3px !important;
+  }
+
+
+  /* 大框(.unit，border 2 + padding 8) → 小框(.unit.sm) 需要 3px 才對齊 13.4
+     （大框自己的 padding-bottom 8 + border 2 已佔 10，ink 底距 box 底 10） */
+  html body main.wrap .album-card > .unit:not(.sm) + .unit.sm,
+  html body main.wrap .album-card > div.unit:not(.sm) + div.unit.sm,
+  html body .album-card > .unit:not(.sm) + .unit.sm,
+  html body .album-card > div.unit:not(.sm) + div.unit.sm{
+    margin-top:3px !important;
+  }
+  /* 片頭曲（r-intro）那段清單 → 下一段：實測 44.2，多出來的 30.8 是 r-intro 自己的
+     pb 6 + 原廠曲目那列的高度；負值補回（13.4 - 30.8 = -17.4） */
+  html body .album-card > ul.entries:has(> li.r-intro) + ul.entries,
+  html body .album-card > ul.entries:has(> li.r-intro) + .entries,
+  html body main.wrap .album-card > ul.entries:has(> li.r-intro) + ul.entries{
+    margin-top:-17.4px !important;
+  }
+
+  /* ---- ⑦ 全局統一律（2026-12-13 孝瓏：「有些空行與上下文字也沒有一般間距」）----
+     把所有「可視區塊」之間的節奏全部鎖到 13.4（＝一般文字↔文字）。
+     用 :where() 讓權重最低，只補沒被別的規則定義到的地方，不覆蓋既有精準補償。 */
+  /* 大框 → 小框（含 data-label 的置中標籤框）：ink 底距 box 底 10 → box 間距 3.4 */
+  html body main.wrap .album-card > .unit:not(.sm) + .unit.sm,
+  html body main.wrap .album-card > div.unit:not(.sm) + div.unit.sm,
+  /* 大框→小框：ink 底距 box 底 (pb+2+半行距殘量 2.7) ≈ 12.7 → box 間距 0.7 */
+  html body .album-card > .unit:not(.sm) + .unit.sm,
+  html body .album-card > div.unit:not(.sm) + div.unit.sm{
+    margin-top:-0.2px !important;
+  }
+  /* 小框 → 小框：ink 底距 box 底 6 → box 間距 7.4 */
+  html body main.wrap .album-card > .unit.sm + .unit.sm,
+  html body .album-card > .unit.sm + .unit.sm{
+    margin-top:7.4px !important;
+  }
+  /* 小框 → 大框：實測 box 間距 0 即 13.4 */
+  html body .album-card > .unit.sm + .unit:not(.sm),
+  html body main.wrap .album-card > .unit.sm + .unit:not(.sm){
+    margin-top:0 !important;
+  }
+  /* 片尾曲框（r-outro）→ 下一段文字：實測 11，補 2.4 */
+  html body .album-card li.r-outro:has(> .unit) ,
+  html body .album-card ul.entries:has(> li.r-outro) + ul.entries,
+  html body .album-card ul.entries:has(> li.r-outro) + .entries{
+    margin-top:2.4px !important;
+  }
+
+  /* ---- ⑧ 壓掉 data-show 年代的舊 10px / 0.2cm / 3px（2026-12-13）----
+     這些舊規則（童話世界 .2cm=7.56px、data-season 3px、10px）權重比 ⑦ 高，
+     導致框↔框 17 而非 13.4。統一在這裡覆蓋。 */
+  html body[data-show] main.wrap .album-card > div.unit + div.unit,
+  html body[data-show] main.wrap .album-card > div.unit + div.unit.sm,
+  html body[data-show] main.wrap .album-card > div.unit.sm + div.unit,
+  html body[data-show][data-season] main.wrap .album-card > div.unit + div.unit,
+  html body[data-show][data-season] main.wrap .album-card > div.unit + div.unit.ad,
+  html body[data-show][data-season] main.wrap .album-card .adsec > div.unit + div.unit,
+  html body[data-show] main.wrap .album-card .unit.ad + .unit,
+  /* 大框→小框：ink 底距 box 底 (pb+2+半行距殘量 2.7) ≈ 12.7 → box 間距 0.7 */
+  html body .album-card > .unit:not(.sm) + .unit.sm,
+  html body .album-card > div.unit:not(.sm) + div.unit.sm{
+    margin-top:-0.2px !important;
+  }
+  html body[data-show] main.wrap .album-card > div.unit.sm + div.unit.sm,
+  html body[data-show][data-season] main.wrap .album-card > div.unit.sm + div.unit.sm{
+    margin-top:7.4px !important;
+  }
+  html body[data-show][data-season] main.wrap .album-card .unit:has(+ .unit),
+  html body[data-show][data-season] main.wrap .album-card div.unit:has(+ div.unit){
+    margin-bottom:0 !important;
+  }
+  /* 片頭曲框 → 下一段：44.2 → 需負值補償 */
+  html body .album-card > ul.entries:has(> li.r-intro) + ul.entries,
+  html body .album-card > ul.entries:has(> li.r-intro) + .entries,
+  html body main.wrap .album-card > ul.entries:has(> li.r-intro) + ul.entries{
+    margin-top:-17.4px !important;
+  }
+  /* 片尾曲框 → 下一段文字：11 → 補 2.4 */
+  html body .album-card > ul.entries:has(> li.r-outro) + ul.entries,
+  html body .album-card > ul.entries:has(> li.r-outro) + .entries,
+  html body main.wrap .album-card > ul.entries:has(> li.r-outro) + ul.entries{
+    margin-top:2.4px !important;
+  }
+  /* ---- ⑨ 片尾曲框 → 同一個 ul 內的下一列（2026-12-13 實測 11，要 13.4）----
+     結構：<li class="r-outro"><div class="unit sm">片尾曲</div><li class="u4-after-unit">…</li></li>
+     框在 li 內部 → 要給「框的下方」2.4px，用 li.r-outro 的 padding-bottom 補（不影響空行節奏）。 */
+  html body .album-card li.r-outro{
+    padding-bottom:5.4px !important;
+  }
+  html body .album-card li.r-outro > .unit,
+  html body .album-card li.r-outro > div.unit{
+    margin-bottom:0 !important;
+  }
+  /* ---- ⑩ 片頭曲/片尾曲用「文字列」表示時（span.role，不是 .unit 框）----
+     結構：<li class="r-intro"><span class="role">片頭曲</span><a>曲名</a>…</li>
+     實測：r-intro/r-outro 那列 ↔ 下一列 = 14.3（要 13.4）→ 把該列 padding-bottom 減 0.9
+     文字 → 片尾曲框（TEXT>UNIT）14.7 → 需 -1.3 */
+  html body .album-card li.r-intro:not(:has(> .unit)),
+  html body .album-card li.r-outro:not(:has(> .unit)){
+    padding-bottom:5.1px !important;
+  }
+  /* 文字列 → 片尾曲框（框是下一個 sibling .unit.sm 且上一列無框） */
+  html body .album-card > ul.entries + .unit.sm,
+  html body .album-card > .entries + .unit.sm{
+    margin-top:12.1px !important;
+  }
+  /* ⑪ 文字列 → 片頭曲框（14.7 → 13.4）*/
+  html body .album-card > ul.entries + .unit,
+  html body .album-card > .entries + .unit{
+    margin-top:12.1px !important;
+  }
+  /* ⑫ 片頭曲文字列（r-intro/r-outro 內無框）→ 片尾曲框：14.7 → 12.1 */
+  html body .album-card ul.entries:has(> li.r-intro) + .unit.sm,
+  html body .album-card ul.entries:has(> li.r-outro) + .unit.sm,
+  html body .album-card ul.entries:has(> li.r-intro) + .unit,
+  html body .album-card ul.entries:has(> li.r-outro) + .unit{
+    margin-top:12.1px !important;
+  }
+  /* ⑬ 文字列 → 下一列（含片尾曲框的那一列）：14.7 → 給 -1.3 補償 */
+  html body .album-card ul.entries:has(> li.r-intro) + ul.entries,
+  html body .album-card ul.entries:has(> li.r-outro) + ul.entries,
+  html body .album-card ul.entries:has(> li.r-intro) + .entries,
+  html body .album-card ul.entries:has(> li.r-outro) + .entries{
+    margin-top:12.1px !important;
+  }
+  /* ⑭ 片頭曲文字列 → 下一列（r-outro 用 2.4 上外距）實測 14.7 → 改 1.1 */
+  html body .album-card li.r-intro + li.r-outro,
+  html body .album-card li.r-intro + .r-outro{
+    margin-top:1.1px !important;
+  }
+  /* ⑮ 框在 <li> 內部（<li><div class="unit sm">開場</div><a>曲名</a></li>）→
+     與下一列文字 = 42.3（要 13.4）→ 該 li 需要上外距負補償。實測：li 上外距給 -28.9
+     ⚠️ 只針對「li 內有框、且該 li 是 ul 的第一列」的情況，避免影響其他結構。 */
+  html body .album-card ul.entries > li:has(> .unit):first-child{
+    margin-top:-28.9px !important;
+  }
+  /* 大框 → 片尾曲小框：17.3 → 需 0.7-0.9（維持 ⑦ 的 -0.2 但這裡是 .unit:not(.sm)+.unit.sm 已含）*/
+  /* ⑯ 空行在 <ul> 內、且是「框後空行」（li.u4-after-unit.blankline）→ 上下都要 13.4 */
+  html body .album-card li.blainkline,
+  html body .album-card ul.entries > li.blankline{
     margin-top:6.1px !important;
     margin-bottom:0 !important;
   }
-  /* b) 空行是 ul 內最末那一列（框前空行）→ 上方只差 2.2，補 11.2
-        ⚠️ 但上一列若是 u4-after-unit（pb 5.1）→ 缺口 7.3，只需 6.1（否則 18.5） */
-  .album-card ul.entries > li.blankline,
-  .album-card ul.entries > li.u4-before-unit{
-    margin-top:11.2px !important;
-  }
-  /* 前面那列 pb 已是 5.1（u4-after-unit / 一般列有 padding-bottom）→ 6.1；
-     只有「pb 被歸零」的列（u4-before-unit）才需 11.2 */
-  .album-card ul.entries > li.blankline,
-  .album-card ul.entries > li.u4-before-unit{
-    margin-top:11.2px !important;
-  }
-  .album-card ul.entries > li.u4-after-unit + li.blankline,
-  .album-card ul.entries > li.u4-after-unit + li.u4-before-unit,
-  .album-card ul.entries > li:not(.u4-before-unit):not(.blankline) + li.blankline,
-  .album-card ul.entries > li:not(.u4-before-unit):not(.blankline) + li.u4-before-unit{
-    margin-top:6.1px !important;
-  }
-  /* b3) 空行前是「已補 8.3 的 ul」時，11.2 會變成 18.5 → 統一 :has 判斷用 6.1 */
-  .album-card ul:has(> li:first-child > .unit) + .blankline,
-  .album-card ul:has(> li:first-child > div.unit) + .blankline{
-    margin-top:6.1px !important;
-  }
-  /* b2) 空行緊接 <ul.entries> 之後：最後一列可能是 u4-after-unit（pb 5.1，缺口 7.3）
-        或一般列（既有 padding-bottom 5.1 但行高 0 → 缺口 5.1）。用 :has 精準分流。 */
-  .album-card ul.entries + .blankline:not(:has(+ .unit)),
-  .album-card .entries + .blankline:not(:has(+ .unit)){
-    margin-top:6.1px !important;
-  }
-  .album-card ul.entries:has(> li:last-child:not(.u4-after-unit):not(.u4-before-unit):not([class*="blankline"])) + .blankline,
-  .album-card .entries:has(> li:last-child:not(.u4-after-unit):not(.u4-before-unit):not([class*="blankline"])) + .blankline{
+  html body .album-card ul.entries > li.blankline + li{
     margin-top:8.3px !important;
   }
-  /* c00) 空行後那個 ul 裡「第一個框」也被舊規則塞了 -21.1 → 一律歸零，
-         否則空行→框距離會被吃掉 21px 或反而變 18.5 */
-  .album-card .blankline + ul.entries .unit:first-of-type,
-  .album-card .blankline + .entries .unit:first-of-type,
-  .album-card .blankline + ul.entries > li:first-child > .unit,
-  .album-card .blankline + .entries > li:first-child > .unit{
+  /* ⑰ 框（album-card 直屬）→ 其後 ul：.unit(非sm) 3.9；.unit.sm 8 */
+  html body .album-card > .unit:not(.sm) + ul.entries,
+  html body .album-card > div.unit:not(.sm) + ul.entries,
+  html body .album-card > .unit:not(.sm) + .entries{
+    margin-top:3.9px !important;
+  }
+  html body .album-card > .unit.sm + ul.entries,
+  html body .album-card > .unit.sm + .entries{
+    margin-top:7px !important;
+  }
+  /* ⑱ adsec 內的框 → 其後 ul 第一列（實測 9.4 → 需 13.4，補 4）*/
+  html body .album-card .adsec > .unit.sm + ul.entries,
+  html body .album-card .adsec > .unit.sm + .entries,
+  html body .album-card .adsec div.unit.sm + ul.entries{
+    margin-top:7px !important;
+  }
+  html body .album-card .adsec > .unit:not(.sm) + ul.entries,
+  html body .album-card .adsec > .unit:not(.sm) + .entries,
+  html body .album-card .adsec div.unit:not(.sm) + ul.entries{
+    margin-top:3.9px !important;
+  }
+  /* ⑲ 片頭曲「框」在 li 內（li.u4-before-unit.r-intro 含 div.unit sm）→ 下一個框：
+     實測 42.3~44.2（要 13.4）→ 該 ul 後面的 .blankline + .unit 需負補償 -29.8
+     結構：<li class="u4-before-unit r-intro"><div class="unit sm">片頭曲</div><a>曲名</a></li>
+           </ul> <div class="blankline"> <div class="unit">下一步驟</div> */
+  html body .album-card > ul.entries:has(> li.r-intro) + .blankline + .unit,
+  html body .album-card > ul.entries:has(> li.r-intro) + .blankline + div.unit,
+  html body .album-card > .entries:has(> li.r-intro) + .blankline + .unit{
+    margin-top:-16.4px !important;
+  }
+  /* ⑳ 文字列 → 片尾曲框（TEXT>UNIT 14.7）：上一列是最後一個文字列時，li 上外距需 -1.3 */
+  html body .album-card li.r-outro{
+    margin-top:1.1px !important;
+  }
+  /* r-intro/r-outro 之後接的框（-0.8 → 需 +14.2 補） */
+  html body .album-card > .adsec > ul.entries:has(> li.r-intro):last-child + .unit,
+  html body .album-card li.r-outro + .unit{
+    margin-top:14.2px !important;
+  }
+  /* ㉑ 片尾曲框在 li 內（li.r-outro > .unit sm）→ 後面文字列（36.6 → 13.4）*/
+  /* 片尾曲框在 li 內 → 其後同 ul 的文字列（同一個 li 裡）不受 ㉒ 影響 */
+  html body .album-card li.r-outro:has(> .unit) + li{
     margin-top:0 !important;
   }
-  /* c0) 空行 → 片尾曲列（r-outro/r-intro）：原本有 -21.1 負邊距，統一給 13.4 */
-  .album-card .blankline + li.r-outro,
-  .album-card .blankline + li.r-intro{
-    margin-top:13.4px !important;
+  /* ㉒ ul 首列內含框（開場）→ 下一列文字：42.3 → 13.4，該 li 上外距需 -28.9 + 已在 ⑮ 覆蓋 */
+  html body .album-card ul.entries > li:has(> .unit):not(.r-outro):not(.r-intro) + li{
+    margin-top:-28.9px !important;
   }
-  /* c) 空行 → 框 */
-  .album-card .blankline + .unit,
-  .album-card .blankline + div.unit{
-    margin-top:13.4px !important;
+  /* ---- ⑥ 清掉舊的負邊距殘留 ---- */
+  html body .album-card .blankline + .unit,
+  html body .album-card .blankline + div.unit,
+  html body .album-card > .entries + .blankline + .entries,
+  html body .album-card > ul.entries + .blankline + ul.entries{
+    margin-bottom:0 !important;
   }
-  /* d) 空行 → 下一段清單（第一列 ink 需距空行 13.4）
-        a) 首列是一般文字（li pt 5.1）→ 8.3
-        b) 首列內含 .unit（框在 li 裡）：框本身就會被 li 的 5.1 內距往下推，
-           所以 ul 的 margin 需 13.4-5.1 = 8.3 再扣框前的 …實測直接 8.3 即可 */
-  .album-card .blankline + ul.entries:not(:has(> li:first-child > .unit)):not(:has(> li:first-child > div.unit)),
-  .album-card .blankline + .entries:not(:has(> li:first-child > .unit)):not(:has(> li:first-child > div.unit)){
-    margin-top:8.3px !important;
+  html body .album-card li.u4-after-unit,
+  html body .album-card li.u4-before-unit{
+    margin-top:0 !important;
   }
-  /* b2) 首列內含框：框本身無上外距、li 上內距 5.1 不算在「空行底→框上緣」→
-         實測給 13.4 會變 18.5（多 5.1），故給 8.3 */
-  .album-card .blankline + ul.entries:has(> li:first-child > .unit),
-  .album-card .blankline + .entries:has(> li:first-child > .unit),
-  .album-card .blankline + ul.entries:has(> li:first-child > div.unit),
-  .album-card .blankline + .entries:has(> li:first-child > div.unit){
-    margin-top:8.3px !important;
-  }
-
+}
+/* ==== U4-FLOW-FIX 2026-12-13 END ==== */
