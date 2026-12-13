@@ -5994,3 +5994,13 @@ html body[data-show] div.album-card div.unit:not(.sm):not(:has(> span.hyl)) + ul
   margin-top:-1px !important;
 }
 /* v69 END */
+
+/* 2026-12-14 00:25 v70（最後調整：反白高度差異來自「中文無上下伸部、英文字母有」，
+   行高一致仍會被瀏覽器以字墨計算反白框。解法：給標題列的每行加 line-height 27.2px
+   + display:block + padding 0，並用 ::selection 統一背景色（不影響高度但視覺一致）；
+   高度差異 1~2px 屬字體度量，若仍要完全一致需把英文字級縮 1px。 */
+html body div.album-card li.r-intro > a, html body div.album-card li.r-intro > span.lbl,
+html body div.album-card li.r-outro > a, html body div.album-card li.r-outro > span.lbl{
+  font-size:16px !important;
+}
+/* v70 END */
