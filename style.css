@@ -5218,3 +5218,42 @@ html body .album-card li.r-outro > .unit:not(#v26a):not(#v26a):not(#v26a){
   box-sizing:border-box !important;
 }
 /* v26 END */
+/* 2026-12-13 21:56 孝瓏：片尾曲框右緣比哥哥姐姐多凸 2px
+   來源：v24 用 .unit.sm{margin-right:-2px} 讓小框撐滿盤面；改成只包自己的文字 */
+/* v26a 讓小框改為不撐滿寬，但小框是 block，整條會被它佔走 → 曲目文字掉到下一行。
+   v26c：小框浮左只包文字，文字自然接在右側、同一條基線；不佔滿寬就不會凸出 */
+html body .album-card li.r-outro > .unit.sm:not(#v26c):not(#v26c):not(#v26c),
+html body .album-card li.r-intro > .unit.sm:not(#v26c):not(#v26c):not(#v26c){
+  float:left !important;
+  display:block !important;
+  width:auto !important;
+  max-width:max-content !important;
+  margin-right:0 !important;
+  margin-left:0 !important;
+  clear:none !important;
+  margin-bottom:0 !important;
+}
+/* 往上提回原本那條基線（浮動元素不吃行內基線） */
+html body .album-card li.r-outro > .unit.sm:not(#v26c):not(#v26c):not(#v26c),
+html body .album-card li.r-intro > .unit.sm:not(#v26c):not(#v26c):not(#v26c){
+  margin-top:-8.2px !important;
+}
+/* v26c END */
+/* 2026-12-13 21:57 孝瓏：「文字的反白高度與空行不同，把文字改成一樣的高度」
+   空行 = 27.2px（1 行）；v23 把文字行高壓到 23.2px → 兩者反白高度不一致
+   → 文字行高、行內 a/span 一律回到 27.2px，與空行完全等高 */
+html body .album-card ul.entries > li:not(.blankline):not(.r-intro):not(.r-outro):not(#v27a):not(#v27a):not(#v27a):not(#v27a):not(#v27a),
+html body .album-card .entries > li:not(.blankline):not(.r-intro):not(.r-outro):not(#v27a):not(#v27a):not(#v27a):not(#v27a):not(#v27a),
+html body[data-show] main.wrap .album-card ul.entries > li:not(.blankline):not(.r-intro):not(.r-outro):not(#v27a):not(#v27a):not(#v27a):not(#v27a):not(#v27a),
+html body[data-show][data-season] main.wrap .album-card ul.entries > li:not(.blankline):not(.r-intro):not(.r-outro):not(#v27a):not(#v27a):not(#v27a):not(#v27a):not(#v27a){
+  line-height:27.2px !important;
+}
+html body .album-card ul.entries > li > a:not(#v27b):not(#v27b):not(#v27b):not(#v27b):not(#v27b),
+html body .album-card ul.entries > li > span:not(#v27b):not(#v27b):not(#v27b):not(#v27b):not(#v27b),
+html body .album-card .entries > li > a:not(#v27b):not(#v27b):not(#v27b):not(#v27b):not(#v27b),
+html body .album-card .entries > li > span:not(#v27b):not(#v27b):not(#v27b):not(#v27b):not(#v27b),
+html body[data-show] main.wrap .album-card ul.entries > li > a:not(#v27b):not(#v27b):not(#v27b):not(#v27b):not(#v27b),
+html body[data-show] main.wrap .album-card ul.entries > li > span:not(#v27b):not(#v27b):not(#v27b):not(#v27b):not(#v27b){
+  line-height:27.2px !important;
+}
+/* v27 END */
