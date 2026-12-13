@@ -4659,3 +4659,43 @@ html body[data-show][data-season] main.wrap .album-card ul.entries > li.blanklin
 
 
 
+
+/* ===== 統一間距 v5（2026-12-13 16:5x 孝瓏定案）
+   規則（量法：文字字形 ink 對 ink；框 = 框盒下緣對下一段文字 ink 上緣）：
+     文字↔文字 / 文字→空行 / 空行→文字 = 13.4px
+     小框 → 文字 = 4.9px
+   現況偏差（童話世界第21集實測 v224）：
+     文字→空行 12.0（+1.4）｜空行→文字 12.9（+0.5，另有 6.7 異常）
+     空行→小框 13.6（-0.2，另有 5.2 異常）｜空行→大框 12.2（+1.2）
+     大框→小框 14.4（-1.0）｜小框→文字 10.1（要 4.9 → -5.2）
+   ===== */
+
+/* ① 文字 → 空行：+1.4 → 13.4 */
+html body[data-show] main.wrap .album-card ul.entries > li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card > div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card > .blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:7.2px !important}
+
+/* ② 空行 → 文字：+0.5 → 13.4（含異常值一併拉到目標） */
+html body[data-show] main.wrap .album-card .blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + ul.entries,
+html body[data-show] main.wrap .album-card .blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .entries,
+html body[data-show] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li:not(:has(.unit)){margin-top:6.73px !important}
+
+/* ③ 小框 → 文字：改成 4.9（現 10.1 → margin 減 5.2） */
+html body[data-show] main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + ul.entries,
+html body[data-show] main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + .entries,
+html body[data-show] main.wrap .album-card div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li,
+html body[data-show] main.wrap .album-card li:has(> div.unit.sm):not(#u4gapfix) + li:not(:has(.unit)){margin-top:-1.94px !important}
+
+/* ④ 空行 → 小框：-0.2 → 13.4（含 5.2 異常） */
+html body[data-show] main.wrap .album-card div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit.sm:not(#u4gapfix),
+html body[data-show] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li > div.unit.sm:not(#u4gapfix),
+html body[data-show] main.wrap .album-card .blankline + li.r-intro > div.unit.sm,
+html body[data-show] main.wrap .album-card .blankline + li.r-outro > div.unit.sm{margin-top:8.18px !important}
+
+/* ⑤ 空行 → 大框：+1.2 → 13.4 */
+html body[data-show] main.wrap .album-card div.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit:not(.sm):not(#u4gapfix),
+html body[data-show] main.wrap .album-card li.blankline:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + li > div.unit:not(.sm):not(#u4gapfix){margin-top:5.56px !important}
+
+/* ⑥ 大框 → 小框：-1.0 → 13.4 */
+html body[data-show] main.wrap .album-card div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix) + div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:0.39px !important}
+/* ===== 統一間距 v5 END ===== */
