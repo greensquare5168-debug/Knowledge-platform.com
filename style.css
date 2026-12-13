@@ -4794,10 +4794,23 @@ html body[data-show] main.wrap .album-card ul.entries > li.blankline + li > div.
    ③ sm→big 13.0（1 處）：空行→小框再→大框，補 +0.4
    ④ sm→text 6.8（片尾曲）：overshoot 1.9 → -1.9
    ===== */
-html body[data-show] main.wrap .album-card > div.blankline + ul.entries > li:not(.blankline):not(:has(.unit)):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
-html body[data-show] main.wrap .album-card ul.entries > li.blankline + li:not(.blankline):not(:has(.unit)):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:13.4px !important}
+/* v10 修正：上一條把 6.7 變成 20.1（原本 li 已有 6.73）→ 應為 +0（已對）移除 */
 
 html body[data-show] main.wrap .album-card > div.blankline + div.unit.sm + div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:0.4px !important}
 
 html body[data-show] main.wrap .album-card li.r-outro + li:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:-8.6px !important}
 /* v10 END */
+
+/* ===== 間距 v11：真正收尾（v10 誤把 6.7→20.1 撤掉）
+   剩下 3 類：
+     A) blank→text 6.7 ×2：空行在 <div.album-card> 底下、後接 UL（該 UL 第一列 li 沒有 u4-after-unit）
+        → 這條 UL 的 margin-top 要 13.4（現 6.23）
+     B) text→text 26.8 ×2：那是 r-outro 的 li 內嵌 li 造成的重複（片尾曲那組），已由 ④ 處理
+     C) text→text 7.7：頁首 H1，不算 ===== */
+html body[data-show] main.wrap .album-card > div.blankline + ul.entries:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card > div.blankline + .entries:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:13.4px !important}
+
+/* r-outro 內嵌 li 不要吃列間距 */
+html body[data-show] main.wrap .album-card li.r-outro > li,
+html body[data-show] main.wrap .album-card li.r-intro > li{margin-top:0 !important; padding-top:0 !important}
+/* v11 END */
