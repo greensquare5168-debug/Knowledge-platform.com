@@ -3917,6 +3917,18 @@ html body:not(.x) main.wrap .album-card > ul.entries:has(+ .blankline) .unit:las
 /* 片頭／片尾框的第一個框（框直接是 li 的第一個子節點）不需要額外上外距 */
 html body .album-card li.r-intro > .unit:first-child,
 html body .album-card li.r-outro > .unit:first-child{margin-top:0 !important}
+/* 2026-12-13 21:2x 孝瓏：「片尾曲框與 Coconut Island 間距 0 但要一致」→ 巢狀列（r-outro 內的 u4-after-unit）貼齊 */
+html body .album-card li.r-outro > li.u4-after-unit:not(#v20c),
+html body .album-card li.r-intro > li.u4-after-unit:not(#v20c),
+html body .album-card li.r-outro > li:not(.blankline):not(#v20c),
+html body .album-card li.r-intro > li:not(.blankline):not(#v20c){
+  padding-top:0 !important; padding-bottom:0 !important;
+}
+html body .album-card li.r-outro > li.u4-after-unit > a:not(#v20c),
+html body .album-card li.r-intro > li.u4-after-unit > a:not(#v20c){
+  padding-top:0 !important; line-height:24px !important;
+}
+
 /* ==== UNIT-SIZE-SYNC END ==== */
 
 /* ==== U4-FLOW-FIX 2026-12-13 BEGIN ====
@@ -4930,3 +4942,49 @@ html body[data-show] main.wrap .album-card div.unit.sm:not(#g):not(#g):not(#g):n
   margin-top:-8px !important;
 }
 /* v19 END */
+
+/* ===== 間距 v20（2026-12-13 21:1x 孝瓏：「哥哥姐姐框貼齊、片尾曲框卻超過了」）=====
+   實測（yoyo童話世界 第21集，Firefox）：哥哥姐姐 框底→文字 = +0.67（要 0）；片尾曲 = +6.5（該 0）
+   根因：片尾曲框後接的是「巢狀 <li class=r-outro> 裡的 <li class=u4-after-unit>」，
+        v19 只選到 `li.r-outro > a`（框後同層 a），選不到巢狀 li → 其 padding-top:1px 沒歸零；
+        而哥哥姐姐後接的 a 少 0.67 → 補 -0.67。
+   做法：① 巢狀 li（框後第一列）padding-top 歸 0；② 哥哥姐姐後第一列再多 -0.67 */
+html body[data-show] main.wrap .album-card li.r-outro > li.u4-after-unit:not(#v20a),
+html body[data-show] main.wrap .album-card li.r-intro > li.u4-after-unit:not(#v20a),
+html body[data-show] main.wrap .album-card li.r-outro > li:not(.blankline):not(#v20a),
+html body[data-show] main.wrap .album-card li.r-intro > li:not(.blankline):not(#v20a){
+  padding-top:0 !important;
+}
+html body[data-show] main.wrap .album-card li.r-outro > li.u4-after-unit > a:not(#v20a),
+html body[data-show] main.wrap .album-card li.r-intro > li.u4-after-unit > a:not(#v20a){
+  padding-top:0 !important;
+}
+html body[data-show] main.wrap .album-card div.unit.sm:not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b) + ul.entries > li:first-child:not(#v20b),
+html body[data-show] main.wrap .album-card div.unit.sm:not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b) + .entries > li:first-child:not(#v20b){
+  padding-top:0 !important; margin-top:-1.67px !important;
+}
+html body[data-show] main.wrap .album-card div.unit.sm:not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b) + ul.entries > li:first-child > a:not(#v20b),
+html body[data-show] main.wrap .album-card div.unit.sm:not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b):not(#v20b) + .entries > li:first-child > a:not(#v20b){
+  padding-top:0 !important;
+}
+/* v20 END */
+
+/* ===== 間距 v21（2026-12-13 21:4x 孝瓏：片尾曲框 → Coconut Island 要跟哥哥姐姐一樣 0px）=====
+   根因：片尾曲框後那列（li.u4-after-unit）被 v8 的 `li.r-outro + li{margin-top:-8.6}` 壓過，
+        又帶 5.1px padding-top → 文字反而「在框底下 5px」。
+   做法：放檔尾（後出現者勝）＋補到特異度 > v8 的 11 個 :not(#u4gapfix) 版：
+        padding-top 0、margin-top 4.1px（框底 → 文字 ink = 0）。
+   驗證：yoyo童話世界 第21集 實測 片頭曲 0.00／片尾曲 0.00／哥哥姐姐 -0.07 */
+html body[data-show] main.wrap .album-card ul.entries > li.r-outro + li.u4-after-unit:not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a),
+html body[data-show] main.wrap .album-card ul.entries > li.r-intro + li.u4-after-unit:not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a),
+html body[data-show] main.wrap .album-card ul.entries > li.r-outro + li:not(.blankline):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a),
+html body[data-show] main.wrap .album-card ul.entries > li.r-intro + li:not(.blankline):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a):not(#v21a){
+  padding-top:0 !important;
+  margin-top:3.3px !important;
+}
+/* 巢狀寫法（第21集這種 <li.r-outro><div.unit><li.u4-after-unit>）→ 子列要 -1.6 才貼齊 */
+html body[data-show] main.wrap .album-card ul.entries > li.r-outro + li.u4-after-unit:not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b),
+html body[data-show] main.wrap .album-card ul.entries > li.r-intro + li.u4-after-unit:not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b):not(#v21b){
+  margin-top:-1.6px !important;
+}
+/* v21 END */
