@@ -4443,6 +4443,17 @@ html body[data-show] main.wrap .album-card > div.unit:not(.sm) + div.unit.sm{mar
 
 /* 收尾微調 V（2026-12-13 16:4x） */
 html body[data-show] main.wrap .album-card > div.blankline:not(.zz) + div.unit:not(.sm){margin-top:5.4px !important}
+/* 收尾微調 VI（2026-12-13 16:5x 孝瓏實測）：空行反白上緣↔上列反白下緣要 13.4px
+   → 空行 mt 需 6.4（框自身再讓 5.4 會讓 ink 距變 6.1，實測抓到 6.09）
+   這條放最後壓掉上面的 5.4px（同特異度後者勝） */
+html body[data-show] main.wrap .album-card > div.blankline:not(.zz) + div.unit:not(.sm){margin-top:6.4px !important}
+html body[data-show][data-season] main.wrap .album-card > div.blankline:not(.zz) + div.unit:not(.sm){margin-top:6.4px !important}
+html body[data-show] main.wrap .album-card > div.blankline:not(.zz):has(+ div.unit:not(.sm)){margin-top:6.4px !important}
+html body[data-show] main.wrap .album-card > div.blankline:not(.zz):not(#u4gapfix):has(+ div.unit:not(.sm)){margin-top:6.4px !important}
+html body[data-show][data-season] main.wrap .album-card > div.blankline:not(.zz):not(#u4gapfix):has(+ div.unit:not(.sm)){margin-top:6.4px !important}
+html body[data-show] main.wrap .album-card > ul.entries:not(.zz) + div.blankline:not(#u4gapfix){margin-top:6.4px !important}
+html body[data-show][data-season] main.wrap .album-card > ul.entries:not(.zz) + div.blankline:not(#u4gapfix){margin-top:6.4px !important}
+html body[data-show][data-season] main.wrap .album-card > div.blankline:not(.zz):has(+ div.unit:not(.sm)){margin-top:6.4px !important}
 html body[data-show] main.wrap .album-card > div.unit:not(.sm) + div.unit.sm,
 html body[data-show] main.wrap .album-card > .unit:not(.sm) + .unit.sm{margin-top:-2.8px !important}
 
