@@ -4085,13 +4085,14 @@ html body .album-card li.r-outro > .unit:first-child{margin-top:0 !important}
   /* ---- ⑦ 全局統一律（2026-12-13 孝瓏：「有些空行與上下文字也沒有一般間距」）----
      把所有「可視區塊」之間的節奏全部鎖到 13.4（＝一般文字↔文字）。
      用 :where() 讓權重最低，只補沒被別的規則定義到的地方，不覆蓋既有精準補償。 */
-  /* 大框 → 小框（含 data-label 的置中標籤框）：ink 底距 box 底 10 → box 間距 3.4 */
+  /* 大框 → 小框（2026-12-13 孝瓏：上方是一般文字就要有間距，不准貼死）→ 13.4px */
   html body main.wrap .album-card > .unit:not(.sm) + .unit.sm,
   html body main.wrap .album-card > div.unit:not(.sm) + div.unit.sm,
-  /* 大框→小框：ink 底距 box 底 (pb+2+半行距殘量 2.7) ≈ 12.7 → box 間距 0.7 */
   html body .album-card > .unit:not(.sm) + .unit.sm,
-  html body .album-card > div.unit:not(.sm) + div.unit.sm{
-    margin-top:-0.2px !important;
+  html body .album-card > div.unit:not(.sm) + div.unit.sm,
+  html body[data-show] main.wrap .album-card > .unit:not(.sm) + .unit.sm,
+  html body[data-show] main.wrap .album-card > div.unit:not(.sm) + div.unit.sm{
+    margin-top:13.4px !important;
   }
   /* 小框 → 小框：ink 底距 box 底 6 → box 間距 7.4 */
   html body main.wrap .album-card > .unit.sm + .unit.sm,
@@ -4120,10 +4121,10 @@ html body .album-card li.r-outro > .unit:first-child{margin-top:0 !important}
   html body[data-show][data-season] main.wrap .album-card > div.unit + div.unit.ad,
   html body[data-show][data-season] main.wrap .album-card .adsec > div.unit + div.unit,
   html body[data-show] main.wrap .album-card .unit.ad + .unit,
-  /* 大框→小框：ink 底距 box 底 (pb+2+半行距殘量 2.7) ≈ 12.7 → box 間距 0.7 */
+  /* 大框→小框（同上修正）：13.4px */
   html body .album-card > .unit:not(.sm) + .unit.sm,
   html body .album-card > div.unit:not(.sm) + div.unit.sm{
-    margin-top:-0.2px !important;
+    margin-top:13.4px !important;
   }
   html body[data-show] main.wrap .album-card > div.unit.sm + div.unit.sm,
   html body[data-show][data-season] main.wrap .album-card > div.unit.sm + div.unit.sm{
@@ -4280,3 +4281,8 @@ html body main.wrap .album-card div.unit[style*="margin-top:16px"],
 html body main.wrap .album-card .unit[style*="margin-top:16px"]{
   margin-top:16px !important;
 }
+
+/* ==== 2026-12-13 U4-UNIT-GAP-FIX（孝瓏：不管大框小框，上方是一般文字就要有間距、不要壓著）====
+   問題：`大框（一般文字，如「聰明的狐狸」）→ 小框（哥哥姐姐）` 被 u4flow ⑦⑧ 壓成 -0.2px → 兩行貼死。
+   根因：u4flow 內同一選擇器重複定義，最後一條 -0.2px 勝出；單純在後面覆蓋無效。
+   修正：直接在 u4flow 裡把該條負值改回 13.4px（見 bin/apply_flow.py 同步）。 */
