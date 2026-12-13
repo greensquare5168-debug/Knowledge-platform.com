@@ -5257,3 +5257,49 @@ html body[data-show] main.wrap .album-card ul.entries > li > span:not(#v27b):not
   line-height:27.2px !important;
 }
 /* v27 END */
+/* 2026-12-13 22:20 v26h（孝瓏：片尾曲那段框底線比文字長 2px）
+   ① .unit.sm 的負邊距歸零 → 框右緣與反白右緣同一條線
+   ② 用 clip-path 只露上半部 27.2px（框底那條線剛好落在文字底線），
+      小框不佔版位、曲目文字維持原本那一行 */
+html body[data-show] main.wrap .album-card li.r-outro > .unit.sm:not(#v26h):not(#v26h):not(#v26h),
+html body[data-show] main.wrap .album-card li.r-intro > .unit.sm:not(#v26h):not(#v26h):not(#v26h){
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+html body[data-show] main.wrap .album-card li.r-outro > .unit.sm:not(#v26h):not(#v26h):not(#v26h),
+html body[data-show] main.wrap .album-card li.r-intro > .unit.sm:not(#v26h):not(#v26h):not(#v26h){
+  float:left !important;
+  width:auto !important;
+  max-width:max-content !important;
+  height:0 !important;
+  min-height:0 !important;
+  overflow:visible !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  padding-bottom:3px !important;
+  clip-path:inset(0 0 -3px 0) !important;
+}
+/* v26h END */
+/* 2026-12-13 21:44 孝瓏：「雖然不要間距，但反白不要重疊」
+   片尾曲／片頭曲列（li 內含 .unit 橫線標題）：框的行高只有 22.4px（標題 16px×1.4），
+   而曲目文字是 27.2px → 同一 li 內兩種行盒高度不同，選取反白上下緣會壓到隔壁行。
+   → 框本身也給 27.2px 行高（文字視覺位置不變），所有文字列行高統一 27.2px（含 data-show/data-season 頁面）。
+   間距維持：空行 0、框底 3px。 */
+html body .album-card ul.entries > li > div.unit:not(#v28a):not(#v28a):not(#v28a):not(#v28a):not(#v28a),
+html body .album-card ul > li > div.unit:not(#v28a):not(#v28a):not(#v28a):not(#v28a):not(#v28a),
+html body main.wrap .album-card ul > li > div.unit:not(#v28a):not(#v28a):not(#v28a):not(#v28a):not(#v28a),
+html body[data-show] main.wrap .album-card ul.entries > li > div.unit:not(#v28a):not(#v28a):not(#v28a):not(#v28a):not(#v28a),
+html body[data-show][data-season] main.wrap .album-card ul.entries > li > div.unit:not(#v28a):not(#v28a):not(#v28a):not(#v28a):not(#v28a),
+html body[data-show] main.wrap .album-card ul > li > div.unit:not(#v28a):not(#v28a):not(#v28a):not(#v28a):not(#v28a),
+html body[data-show][data-season] main.wrap .album-card ul > li > div.unit:not(#v28a):not(#v28a):not(#v28a):not(#v28a):not(#v28a){
+  line-height:27.2px !important;
+}
+html body .album-card ul.entries > li:not(.blankline):not(#v28b):not(#v28b):not(#v28b):not(#v28b):not(#v28b),
+html body .album-card ul.entries > li:not(.blankline):not(#v28b):not(#v28b):not(#v28b):not(#v28b):not(#v28b) > a:not(#v28b):not(#v28b):not(#v28b):not(#v28b):not(#v28b),
+html body .album-card ul.entries > li:not(.blankline):not(#v28b):not(#v28b):not(#v28b):not(#v28b):not(#v28b) > span:not(#v28b):not(#v28b):not(#v28b):not(#v28b):not(#v28b),
+html body main.wrap .album-card ul.entries > li:not(.blankline):not(#v28b):not(#v28b):not(#v28b):not(#v28b):not(#v28b),
+html body[data-show] main.wrap .album-card ul.entries > li:not(.blankline):not(#v28b):not(#v28b):not(#v28b):not(#v28b):not(#v28b),
+html body[data-show][data-season] main.wrap .album-card ul.entries > li:not(.blankline):not(#v28b):not(#v28b):not(#v28b):not(#v28b):not(#v28b){
+  line-height:27.2px !important;
+}
+/* v28 END */
