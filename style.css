@@ -4814,3 +4814,15 @@ html body[data-show] main.wrap .album-card > div.blankline + .entries:not(#u4gap
 html body[data-show] main.wrap .album-card li.r-outro > li,
 html body[data-show] main.wrap .album-card li.r-intro > li{margin-top:0 !important; padding-top:0 !important}
 /* v11 END */
+
+/* ===== 間距 v12（2026-12-13 17:5x 最終兩個 6.7）
+   結構：<li class="blankline">&nbsp;</li></ul><ul class="entries"><li><a>…
+   → 空行是上一個 UL 的最後一列；下一列在新 UL 裡
+   v11 的 selector 用 `> div.blankline`（要求 blankline 是 album-card 直接子元素）→ 不符
+   改：ul.entries > li.blankline 後面的同層 ul.entries ===== */
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + .entries:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:13.4px !important}
+
+/* 反之：上一個 UL 最後一列是「文字」時，新 UL 也是 13.4（避免 u4-after-unit 造成 26.8/20.1） */
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child:not(.u4-after-unit):not(#u4gapfix){margin-top:0 !important}
+/* v12 END */
