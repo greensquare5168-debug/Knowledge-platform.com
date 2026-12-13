@@ -4868,25 +4868,15 @@ html body[data-show] main.wrap .album-card div.blankline[style] + .entries > li:
 html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child > div.unit[data-label="片尾曲"]:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:8.2px !important}
 /* v15 END */
 
-/* ===== 間距 v16（2026-12-13 20:3x 孝瓏裁定：片尾曲框下緣 ↔ 相鄰文字，要跟其它框一致）
-   基準（第07集實測）：曲目列 文字↔文字 = 13.4px
-   現況：片尾曲框底 ↔ Coconut Island 文字 = 0px（框被 v9~v15 系列 margin-bottom:0 壓平）
-   作法定義：以「文字↔文字 13.4」為基準反推框下內距，不受其他家框 margin 規則干擾
-   ===== */
-html body[data-show] main.wrap .album-card li.r-outro > div.unit:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
-html body[data-show] main.wrap .album-card li.r-intro > div.unit:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){
-  margin-bottom:13.4px !important;
+/* ===== 間距 v18d（2026-12-13 21:0x 最終）：片尾曲框下緣 ↔ 相鄰文字 = 4.9px
+   之前 v16~v18c 都被「後面才出現」的寬鬆規則（1 個 id 特異度）壓掉。
+   這裡用 id×8 疊到最高，指定框的 margin-bottom:4.9（li 行高 0，不會再多行框空白）= 實測 4.9 ===== */
+html body[data-show] main.wrap .album-card li.r-outro > div.unit:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g),
+html body[data-show] main.wrap .album-card li.r-intro > div.unit:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g){
+  margin-bottom:4.9px !important;
 }
-/* 若框與文字是同一個 li 的兄弟節點（用 padding 撐，避免 line box 吃掉 margin） */
-html body[data-show] main.wrap .album-card li:has(> div.unit):has(> a) > div.unit:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
-html body[data-show] main.wrap .album-card li:has(> div.unit):has(> a) > div.unit{display:block !important}
-/* v16 END */
-
-/* v17（2026-12-13 20:4x 修正）大頭小狀元 第1季：li 仍為 list-item、框 24px、框 margin-bottom 被
-   `.unit:first-child{margin-top:0}` 等規則吃掉 → 直接把「框底到文字 13.4」用 li 的 padding-top 做不出來，
-   改用「li display:block + 框 margin-bottom:13.4」，與其他頁同一套（同 v16 的 block 版） */
-html body .album-card li.r-outro,
-html body[data-show] main.wrap .album-card li.r-outro{display:block !important}
-html body .album-card li.r-outro > div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
-html body[data-show] main.wrap .album-card li.r-outro > div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-bottom:13.4px !important}
-/* v17 END */
+html body[data-show] main.wrap .album-card li.r-outro > a:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g),
+html body[data-show] main.wrap .album-card li.r-intro > a:not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g):not(#g){
+  padding-top:0 !important; margin-top:0 !important;
+}
+/* v18d END */
