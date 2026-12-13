@@ -5150,3 +5150,56 @@ html body main.wrap .album-card ul.entries > li.blankline:not(#v22e):not(#v22e):
   margin-top:0 !important;
 }
 /* v22 END */
+/* 2026-12-13 21:30 孝瓏：「反白不要重疊，空行與文字中間也不要間距」
+   ① 反白（選取底色）只包住那一行文字，不外擴到上下：行高留 1.45，讓選取區不壓到隔壁行
+   ② 空行 → 文字（清單第一行）：0 */
+html body .album-card ul.entries > li:not(.blankline):not(.r-intro):not(.r-outro):not(#v23a):not(#v23a):not(#v23a):not(#v23a),
+html body .album-card .entries > li:not(.blankline):not(.r-intro):not(.r-outro):not(#v23a):not(#v23a):not(#v23a):not(#v23a){
+  line-height:23.2px !important;
+}
+html body .album-card ul.entries > li > a:not(#v23a):not(#v23a):not(#v23a):not(#v23a),
+html body .album-card ul.entries > li > span:not(#v23a):not(#v23a):not(#v23a):not(#v23a),
+html body .album-card .entries > li > a:not(#v23a):not(#v23a):not(#v23a):not(#v23a),
+html body .album-card .entries > li > span:not(#v23a):not(#v23a):not(#v23a):not(#v23a){
+  line-height:23.2px !important;
+}
+html body main.wrap .album-card .blankline:not(#v23b):not(#v23b):not(#v23b):not(#v23b):not(#v23b) + .entries,
+html body main.wrap .album-card .blankline:not(#v23b):not(#v23b):not(#v23b):not(#v23b):not(#v23b) + ul.entries,
+html body main.wrap .album-card li.blankline:not(#v23b):not(#v23b):not(#v23b):not(#v23b):not(#v23b) + .entries{
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+html body main.wrap .album-card .blankline:not(#v23b):not(#v23b):not(#v23b):not(#v23b):not(#v23b) + .entries > li:first-child,
+html body main.wrap .album-card .blankline:not(#v23b):not(#v23b):not(#v23b):not(#v23b):not(#v23b) + ul.entries > li:first-child{
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+/* v23 END */
+/* v24：空行 → 清單第一行 真的 0（用 :not 連發壓過高特異度舊規則） */
+html body main.wrap .album-card .blankline:not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x) + .entries,
+html body main.wrap .album-card .blankline:not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x) + ul.entries,
+html body[data-show] main.wrap .album-card .blankline:not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x) + ul.entries,
+html body[data-show][data-season] main.wrap .album-card .blankline:not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x):not(#v24x) + ul.entries{
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+html body main.wrap .album-card .blankline:not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y) + .entries > li:first-child,
+html body main.wrap .album-card .blankline:not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y) + ul.entries > li:first-child,
+html body[data-show] main.wrap .album-card .blankline:not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y) + ul.entries > li:first-child,
+html body[data-show][data-season] main.wrap .album-card .blankline:not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y):not(#v24y) + ul.entries > li:first-child{
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+/* v24 END */
+/* 2026-12-13 21:35 孝瓏：「空行與文字中間也不要間距」→ 空行→清單一律 0
+   （用 not() 連發 ×22 拉高特異度，壓過所有舊的 6.2／6.7／7.26／13.4 規則） */
+html body main.wrap .album-card .blankline:not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a) + .entries,
+html body main.wrap .album-card .blankline:not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a) + ul.entries,
+html body[data-show] main.wrap .album-card .blankline:not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a) + ul.entries,
+html body[data-show][data-season] main.wrap .album-card .blankline:not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a) + ul.entries,
+html body main.wrap .album-card > div.blankline:not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a) + ul.entries,
+html body[data-show] main.wrap .album-card > div.blankline:not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a):not(#v25a) + ul.entries{
+  margin-top:0 !important;
+  padding-top:0 !important;
+}
+/* v25 END */
