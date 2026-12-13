@@ -5331,88 +5331,33 @@ html body[data-show] main.wrap div.album-card li.r-outro > div.unit.sm:not(#zz9)
 }
 /* v34 END */
 
-/* 2026-12-13 23:30 v36【最終定案】把 v27b/v28b 造成的 27.2px 全站行高保留（反白等高），
-   只針對「含標題的列」例外：曲目／括號註記的行高＝1.45（23.2px＝字墨高度），
-   標題本身也用 23.2px；行距 0 → 字與字緊貼、反白不重疊。
-   為什麼用 23.2：實測 16px 字的字墨高 24px，23.2px 行盒剛好包住字墨、上下不重疊。 */
-html body .album-card ul.entries > li:has(> div.unit.sm) > div.unit.sm:not(#v36a):not(#v36a):not(#v36a):not(#v36a):not(#v36a):not(#v36a),
-html body .album-card ul.entries > li:has(> div.unit.sm) > a:not(#v36a):not(#v36a):not(#v36a):not(#v36a):not(#v36a):not(#v36a),
-html body .album-card ul.entries > li:has(> div.unit.sm) > span:not(#v36a):not(#v36a):not(#v36a):not(#v36a):not(#v36a):not(#v36a){
+
+
+
+
+/* 2026-12-13 22:06 v37（孝瓏：「括號和箭頭應該在同一行」＋「曲目在標題下面」）
+   同一列內的 曲名a / 括號span / ↗箭頭a 全部改成 inline（同一行自然換行），
+   只有 .unit 標題是 block（獨佔一行）。用 gap:0 + margin 0，字與字不留空隙。 */
+html body div.album-card ul.entries > li:has(> div.unit.sm):not(#v37a):not(#v37a):not(#v37a):not(#v37a):not(#v37a):not(#v37a){
   display:block !important;
-  float:none !important;
-  position:static !important;
-  width:auto !important;
-  max-width:100% !important;
-  height:auto !important;
-  max-height:none !important;
-  overflow:visible !important;
-  clip-path:none !important;
-  transform:none !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  line-height:23.2px !important;
-  font-size:16px !important;
-}
-html body .album-card ul.entries > li:has(> div.unit.sm):not(#v36b):not(#v36b):not(#v36b):not(#v36b):not(#v36b):not(#v36b){
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:flex-start !important;
-  gap:0 !important;
-  row-gap:0 !important;
-  line-height:normal !important;
+  line-height:0 !important;
   padding:0 !important;
   margin-top:0 !important;
   margin-bottom:0 !important;
+  height:auto !important;
 }
-/* v36 END */
-
-/* 2026-12-13 23:36 v36b：v36 的 `a:not(...)6連發` 權重仍輸給 v27b 的 12 連發。
-   → 改用「inline 級」權重：html body div.album-card ul.entries li:nth-child(n) > a:not(.same)×6 + 標籤限定
-   目標：含標題列的 a/span 一律 line-height 23.2px（字墨高度）、margin/padding 0、block。 */
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a:not(.same):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c),
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > span.lbl:not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c),
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c):not(#v36c){
+html body div.album-card ul.entries > li:has(> div.unit.sm) > div.unit.sm:not(#v37b):not(#v37b):not(#v37b):not(#v37b):not(#v37b):not(#v37b){
   display:block !important;
-  float:none !important;
   line-height:23.2px !important;
-  font-size:16px !important;
   margin:0 !important;
   padding:0 !important;
-  height:auto !important;
-  max-height:none !important;
-  clip-path:none !important;
-  transform:none !important;
-}
-/* v36c END */
-
-/* 2026-12-13 23:40 v36d 最終（把 v27b 的 12×:not 一起算進去，:not 數目對齊到 14）
-   含標題列的 標題/a/span：line-height 23.2px（＝字墨高度，上下不重疊）、block、間距 0。 */
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a:not(.same):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d),
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > span.lbl:not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d),
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d):not(#v36d){
-  display:block !important;
   float:none !important;
-  line-height:23.2px !important;
-  font-size:16px !important;
-  margin:0 !important;
-  padding:0 !important;
-  height:auto !important;
-  max-height:none !important;
-  clip-path:none !important;
-  transform:none !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit.sm) > a:not(#v37b):not(#v37b):not(#v37b):not(#v37b):not(#v37b):not(#v37b),
+html body div.album-card ul.entries > li:has(> div.unit.sm) > span.lbl:not(#v37b):not(#v37b):not(#v37b):not(#v37b):not(#v37b):not(#v37b){
+  display:inline !important;
+  float:none !important;
   position:static !important;
-}
-/* v36d END */
-
-/* 2026-12-13 23:45 v36e 最後一擊（實測：上面規則 match=True 但 computed 仍是 27.2px →
-   代表是「同權重、後寫者勝」被檔內更後面的規則壓過。這裡直接放到檔尾最後一行，
-   並把 :not 連發加到 16 個，確保權重與順序雙重勝出）。 */
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a:not(.same):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e),
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > span.lbl:not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e),
-html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e):not(#v36e){
-  display:block !important;
-  float:none !important;
   line-height:23.2px !important;
   font-size:16px !important;
   margin:0 !important;
@@ -5421,7 +5366,55 @@ html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.u
   max-height:none !important;
   clip-path:none !important;
   transform:none !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit.sm) > a.same:not(#v37b):not(#v37b):not(#v37b):not(#v37b):not(#v37b):not(#v37b){
+  display:inline !important;
+  margin-left:6px !important;
+  font-size:15px !important;
+  line-height:23.2px !important;
+}
+/* v37 END */
+
+/* 2026-12-13 22:12 v38 最終收斂（把 v37 的 a/span 沒生效原因解掉）
+   實測：v27b 用 12×`:not()` 把 `li > a` 的 display 鎖成 block，權重要壓過需要 :nth-child +
+   同等數量的 :not 才夠。改用 `li:nth-child(n)` ＋ 14×:not，並限定在「有 .unit.sm 的列」。
+   結果：曲名 / 括號 / ↗ 全在同一行（inline），標題 .unit.sm 獨自一行。 */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a:not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a),
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > span.lbl:not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a):not(#v38a){
+  display:inline !important;
+  float:none !important;
   position:static !important;
+  line-height:23.2px !important;
+  font-size:16px !important;
+  margin:0 !important;
+  padding:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  clip-path:none !important;
+  transform:none !important;
   vertical-align:baseline !important;
 }
-/* v36e END */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a.same:not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b):not(#v38b){
+  margin-left:6px !important;
+  font-size:15px !important;
+  line-height:23.2px !important;
+  display:inline !important;
+}
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c):not(#v38c){
+  display:block !important;
+  float:none !important;
+  line-height:23.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+  height:auto !important;
+  max-height:none !important;
+  clip-path:none !important;
+}
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d):not(#v38d){
+  display:block !important;
+  line-height:23.2px !important;
+  padding:0 !important;
+  margin:0 !important;
+  height:auto !important;
+}
+/* v38 END */
