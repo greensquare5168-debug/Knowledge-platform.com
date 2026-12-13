@@ -3756,15 +3756,12 @@ html body .album-card .unit:has(img){line-height:1 !important}
 /* 框的上外距預設 0（避免全站舊規則打架），只有「空行後接框」才給 13.4px（見 ⑤） */
 html body .album-card .unit{margin-top:0 !important}
 /* 框與下一列（含框內文字列）預設間距：13.4 - 5.1(li 上內距) - 2(字上留白) = 6.3px */
-/* ⚠️ 2026-12-13 16:5x 孝瓏：「文字→空行、空行→小框、空行→大框、空行→文字 全部要 13.4」
-   這條舊規則（小框→下一列 margin 6.3px）在實際頁面會把「小框→文字」壓成 7.28px、大框→文字也錯
-   → 註銷，改由檔案末端「統一間距 v2」區塊處理 */
 html body:not(.x) .album-card .unit + .entries,
 html body:not(.x) .album-card .unit + ul.entries,
 html body:not(.x) .album-card .unit + .unit,
 html body:not(.x) .album-card .unit + div.unit,
 html body:not(.x) .album-card .unit + li{
-  margin-top:0 !important;
+  margin-top:6.3px !important;
 }
 
 /* ---- ⑤ 框前空行：上下內距歸 0 → 空行框高度＝行高 27.2px，空行底→框上緣再由 ⑤b 給 13.4px ---- */
