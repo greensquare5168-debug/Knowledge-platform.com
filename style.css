@@ -5438,3 +5438,109 @@ html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm):not(#v3
   margin:0 !important;
 }
 /* v39 END */
+
+/* 2026-12-13 22:12 v40（孝瓏：Children Clownery 那行高度要跟空行一樣）
+   實測：空行盒 27.19px；v39 把標題列文字壓成 24px → 反白比空行矮。
+   做法：標題列的文字（a/span）回到 27.2px（與空行等高），標題 .unit.sm 也 27.2px。
+   為避免又重疊，改用「整列 line-height 27.2px + 每個子元素 display:block 各自 27.2px」。 */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a),
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a:not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a),
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > span.lbl:not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a):not(#v40a){
+  line-height:27.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b):not(#v40b){
+  line-height:27.2px !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+/* v40 END */
+
+/* 2026-12-13 22:18 v41（孝瓏：Children Clownery 那行高度要跟空行一樣 27.2px）
+   實測：v40 已把 line-height 設成 27.2px，但 a/span 是 inline → 選取範圍仍只包字墨 24px。
+   → 把標題列的 a / span.lbl 改成 inline-block + min-height/height 27.2px + vertical-align:top，
+   並確保 .unit.sm 也是 block 27.2px。 */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a:not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a),
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > span.lbl:not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a):not(#v41a){
+  display:inline-block !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  vertical-align:top !important;
+  float:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+}
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a.same:not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b):not(#v41b){
+  height:27.2px !important;
+  min-height:27.2px !important;
+  line-height:27.2px !important;
+  margin-left:6px !important;
+  font-size:15px !important;
+}
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c):not(#v41c){
+  display:block !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  line-height:27.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+/* v41 END */
+
+/* 2026-12-13 22:25 v42（孝瓏：「Children Clownery 那行高度要跟空行一樣」）
+   實測四行 box 高度：.unit.sm=27、a=27、span.lbl=27、a.same（↗）=21 →
+   ↗ 那把行內的 inline 元素仍把行盒壓成 21px，且它不受 v41 的 inline-block 規則管（權重/位置）。
+   這裡統一：標題列所有子元素 inline-block 且 height 27.2px。 */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a.same:not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a):not(#v42a){
+  display:inline-block !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  vertical-align:top !important;
+  margin-left:6px !important;
+  padding:0 !important;
+  font-size:15px !important;
+  overflow:visible !important;
+}
+/* v42 END */
+
+/* 2026-12-13 22:30 v43（孝瓏：Children Clownery 那行要跟空行一樣高）
+   實測：.unit.sm 的文字墨 rect 高 24px、行盒 27px → 選取時藍塊只包字墨，看起來比歌曲行矮。
+   解法：標題列的 a / span 用「inline-block + height 27.2px」讓字墨整行鋪滿（已做），
+   並在標題 .unit.sm 內把文字用 display:flex + align-items:center 撐滿 27.2px，
+   同時給 a/span padding 0、box-sizing border-box，讓四行反白高度完全一致。 */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a){
+  display:flex !important;
+  align-items:center !important;
+  width:max-content !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  margin:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a:not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a),
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > span.lbl:not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a),
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a.same:not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a):not(#v43a){
+  display:inline-block !important;
+  height:27.2px !important;
+  min-height:27.2px !important;
+  max-height:27.2px !important;
+  line-height:27.2px !important;
+  vertical-align:top !important;
+  box-sizing:border-box !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > a.same:not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b):not(#v43b){
+  margin-left:6px !important;
+  font-size:15px !important;
+}
+/* v43 END */
