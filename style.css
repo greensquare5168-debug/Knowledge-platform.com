@@ -4727,8 +4727,7 @@ html body[data-show] main.wrap .album-card li.blankline + li.r-outro,
 html body[data-show] main.wrap .album-card li.blankline + li.r-intro,
 html body[data-show] main.wrap .album-card div.blankline + li.r-outro,
 html body[data-show] main.wrap .album-card div.blankline + li.r-intro,
-html body[data-show] main.wrap .album-card li.blankline + li.r-outro > div.unit.sm,
-html body[data-show] main.wrap .album-card li.blankline + li.r-intro > div.unit.sm,
-html body[data-show] main.wrap .album-card div.blankline + li.r-outro > div.unit.sm,
-html body[data-show] main.wrap .album-card div.blankline + li.r-intro > div.unit.sm{margin-top:13.4px !important}
+/* 框本身：需壓過 line 3919 的 .unit:first-child{margin-top:0} → 疊特異度 */
+html body[data-show] main.wrap .album-card li.r-outro > div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card li.r-intro > div.unit.sm:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:13.4px !important}
 /* v6 END */
