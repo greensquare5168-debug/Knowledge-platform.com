@@ -3892,6 +3892,23 @@ html body:not(.x) main.wrap .album-card .blankline + .r-intro{
 }
 
 
+/* ⑥f 空行夾在兩個 ul 之間 → 空行後那一段的第一個框要抵掉空行高度：
+     做法＝對「空行後面那個 ul 的前一個兄弟框」給 -21.1px。 */
+html body:not(.x) .album-card > .blankline + .entries,
+html body:not(.x) .album-card > .entries + .blankline + .entries{
+  margin-top:13.4px !important;
+}
+html body:not(.x) .album-card .entries + .blankline + .entries > li:first-child,
+html body:not(.x) .album-card .entries + .blankline + .entries > li:first-child > a{
+  margin-top:0 !important;
+}
+
+/* ⑥g 空行夾在兩個 ul 之間：空行後面若還有 ul，該 ul 與「其上一個 ul(含空行)」
+     的節奏須為 13.4px（不能用 ⑥b 的 13.4，因為空行已佔一行）。 */
+html body:not(.x) .album-card > .entries + .blankline + .entries{
+  margin-top:-21.1px !important;
+}
+
 html body:not(.x) main.wrap .album-card .blankline + ul.entries .unit:first-of-type,
 html body:not(.x) main.wrap .album-card .blankline + .entries .unit:first-of-type,
 html body:not(.x) main.wrap .album-card > ul.entries:has(+ .blankline) .unit:last-of-type{
