@@ -19,6 +19,12 @@
   2. 窗口在後面某個 li 裡（不是第一個 li）→ 把那個 li 搬到第一個
   3. 窗口重複（多個）→ 只保留第一個，其餘移除並回報
   4. 沒有窗口但有 h1+albumartist 的曲目頁 → 只回報（不補空框）
+  5. 【2026-12-12 23:1x 孝瓏定案】作品頁的「框」如果正上方是一般文字（曲目列）而不是空行
+     → 在框與文字之間補一行「實空行」（真的佔一行高、選取會反白）：
+       <li class="blankline" style="list-style:none;border:0;padding:0">&nbsp;</li>
+     判定：框（div.unit / div.unit.sm，不在 .adsec 內）往上找前一個「有渲染高度的兄弟節點」，
+     若它是 <ul class="entries"> 或含曲目的 <li>（＝一般文字行）→ 就是缺空行。
+     若上方已經是 .blankline 或 .adsec 或根本是第一個節點 → 不動。
 
 用法：
     python3 bin/sync_track_layout.py            # 預覽（只列差異統計＋前 10 例）
@@ -137,11 +143,85 @@ def process(path, apply):
 
     new_body = '\n'.join(c['html'].strip() for c in new_chunks if c['html'].strip())
     new_src = src[:m.start()] + head + new_body + tail + src[m.end():]
-    if new_src == src:
-        return {'path': path, 'status': 'ok'}
+    layout_fixed = new_src != src
+    if apply and layout_fixed:
+        write_safe(path, new_src)
+    return {'path': path, 'status': 'fixed' if layout_fixed else 'ok',
+            'dropped': dropped, 'blanks': 0}
+
+
+def fill_blank_lines(path, apply):
+    """⑤ 框上方是一般文字行 → 補一行實空行（預設佔位、選取會反白）。
+    回傳 None（不需處理）或 {'path','status','blanks'}。"""
+    src = open(path, encoding='utf-8').read()
+    if '<div class="unit' not in src or '</main>' not in src:
+        return None
+    new_src, blanks = add_blank_before_units(src)
+    if not blanks:
+        return None
     if apply:
         write_safe(path, new_src)
-    return {'path': path, 'status': 'fixed', 'dropped': dropped}
+    return {'path': path, 'status': 'blank-filled', 'blanks': blanks}
+
+
+# ===== 統一空行 token（與 add_usage_entry / reorder_by_record 同一種，真的佔位、選取會反白）=====
+BLANK_LI = '<li class="blankline" style="list-style:none;border:0;padding:0">&nbsp;</li>'
+BLANK_DIV = '<div class="blankline">&nbsp;</div>'
+UNIT_OPEN_RE = re.compile(r'<div class="unit(?: sm| ad)?"')
+
+# 需要在框前補空行的「框 token 掃描」（頁級，跨 ul / adsec / blankline）
+PAGE_TOK_RE = re.compile(
+    r'<ul\b[^>]*class="entries"[^>]*>.*?</ul>'      # 曲目清單（整段）
+    r'|<div class="unit(?: sm| ad)?"[^>]*>.*?</div>'  # 框
+    r'|<div class="blankline"[^>]*>.*?</div>'         # 空行
+    r'|<div class="adsec[^" ]*"'                      # adsec 開頭（代表段落框）
+    r'|<div class="adsec[^" ]*"[^>]*>.*?</div>',
+    re.S)
+
+
+def add_blank_before_units(src):
+    """在「正上方是一般文字行」的框前面補一行實空行。回傳 (新內容, 補了幾處)。"""
+    out = []
+    last = 0
+    prev = None          # 前一個有意義的 token 原文
+    fixed = 0
+    for m in PAGE_TOK_RE.finditer(src):
+        tok = m.group(0)
+        if not UNIT_OPEN_RE.match(tok):
+            prev = tok
+            continue
+        # 是框：判斷上方
+        need = False
+        if prev is not None:
+            if prev.startswith('<ul'):
+                # 前一個清單裡沒版面內容（只有空行 li）→ 不算一般文字
+                has_text = bool(re.search(r'<li(?![^>]*class="[^"]*blankline)[^>]*>', prev))
+                need = has_text
+                # 清單末端已在 ul 內放了空行（u4-before-unit blankline 或一般 blankline）→ 已補過
+                if need and re.search(r'<li[^>]*blankline[^>]*>\s*(?:&nbsp;)?\s*</li>\s*</ul>\s*$', prev):
+                    need = False
+                # 空行放在 </ul> 之後（<li class="blankline">）→ 也算已補過
+                if need and re.search(r'</ul>\s*<li class="blankline"', src[m.start() - len(prev):m.start()]):
+                    need = False
+            elif prev.startswith('<li'):
+                need = 'blankline' not in prev[:120]
+                # 這一頁很多頁面把空行放在 </ul> 之後（<li class="blankline">）→ 已補過就不重複
+                if need and re.search(r'</ul>\s*<li class="blankline"', src[m.start() - len(prev):m.start()]):
+                    need = False
+            elif prev.startswith('<div class="adsec'):
+                need = False
+            elif prev.startswith('<div class="unit'):
+                # 框〈緊接〉框（如 故事標題 → 哥哥姐姐）→ 不動，只由 adsec／既有規則處理
+                need = False
+        if need:
+            out.append(src[last:m.start()])
+            out.append(BLANK_LI)
+            out.append('\n')
+            last = m.start()
+            fixed += 1
+        prev = tok
+    out.append(src[last:])
+    return ''.join(out), fixed
 
 
 def main():
@@ -161,6 +241,15 @@ def main():
             stat['error'] = stat.get('error', 0) + 1
             print('ERR', f, e)
             continue
+        try:
+            rb = fill_blank_lines(f, args.apply)
+        except Exception as e:
+            stat['error'] = stat.get('error', 0) + 1
+            print('ERR(blank)', f, e)
+            rb = None
+        if rb:
+            stat['blank-filled'] = stat.get('blank-filled', 0) + 1
+            fixed.append(rb)
         if not r:
             continue
         st = r['status']
@@ -171,8 +260,11 @@ def main():
                 pass
     print('掃描曲目頁:', len(files))
     print('統計:', stat)
+    print("補空行總數:", sum(r.get("blanks", 0) for r in fixed))
     for r in fixed[:10]:
-        print(' 修正:', os.path.relpath(r['path'], ROOT), '移除重複窗口' if r.get('dropped') else '')
+        print(' 修正:', os.path.basename(os.path.dirname(r['path'])),
+              ('移除重複窗口 ' if r.get('dropped') else ''),
+              (f"補空行 x{r['blanks']}" if r.get('blanks') else ''))
     print('模式:', 'APPLY' if args.apply else 'DRY-RUN（加 --apply 才會寫入）')
 
 
