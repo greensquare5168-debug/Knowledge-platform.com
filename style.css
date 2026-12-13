@@ -4454,65 +4454,24 @@ html body main.wrap .album-card > ul.entries:has(+ div.blankline + div.unit){
   margin-bottom:2.6px !important;
 }
 /* 「文字反白下緣 → 下一列框的上緣」= 10.2px（2026-12-13 15:1x 孝瓏定案）
-   目標 10.2 = 文字列 pb 5.1（文字下緣到 box 底）+ 框 box 上到 border 上緣（大框 5.1／小框 2.9 的差）
-   做法①：框前空行塌成 0、中間所有 margin 歸 0
-   ⚠️ 要用 :not(#u4gapfix) 提高特異度，否則被前面多條 !important 的 height:27.2px 蓋掉 */
+   目標：文字列 ink 底（= li box 底 − 7.6）= li box 底 − 7.6
+   ✔ 空行保留 1 行高（不可壓成 0，否則選取反白與空行消失）
+   ✔ 框內文字不可用 font-size:0（會讓字不見）
+   實測（@1400px）：li pb 5.1（ink 底 → li box 底 7.6）
+     文字列 ink 底 → 文字列 ink 底 = 37.39（＝反白間距 10.19）
+   本段只把「框前空行」的多餘外距收回，並讓框自己讓出 5.1px，使 ink 底 → 框 border 上緣 = 10.2。
+   ⚠️ 選擇器用 :not(#u4gapfix) 拉高特異度，才壓得過前面的 !important。 */
 html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ .unit),
 html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit){
-  display:block !important;
-  height:0 !important; min-height:0 !important; max-height:0 !important;
-  margin:0 !important; padding:0 !important; overflow:hidden !important;
-  border:0 !important;
+  height:27.2px !important; min-height:27.2px !important; max-height:27.2px !important;
+  margin-top:0 !important; margin-bottom:0 !important;
+  padding:0 !important;
 }
-/* 做法②：框自己讓出 5.1px（margin-top），再扣掉它自己的上 padding */
-html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ .unit) + .unit:not(.sm):not(#u4gapfix),
-html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit) + div.unit:not(.sm):not(#u4gapfix){
-  margin-top:5.1px !important;
-  padding-top:0 !important;
-  padding-bottom:5.1px !important;
-}
-html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ .unit.sm) + .unit.sm:not(#u4gapfix),
-html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit.sm) + div.unit.sm:not(#u4gapfix){
-  margin-top:0.3px !important;
-  height:34.4px !important;
-  min-height:34.4px !important;
-  padding-top:1.4px !important;
-  padding-bottom:1.4px !important;
-  font-size:0 !important;
-  line-height:0 !important;
-}
-html body main.wrap .album-card > div.blankline:has(+ .unit) + .unit,
-html body main.wrap .album-card > div.blankline:has(+ div.unit) + div.unit{
-  margin-top:0 !important;
-}
-
-  height:0 !important; min-height:0 !important; max-height:0 !important;
-  margin:0 !important; padding:0 !important; overflow:hidden !important;
-}
-html body main.wrap .album-card > div.blankline:has(+ .unit) + .unit,
-html body main.wrap .album-card > div.blankline:has(+ div.unit) + div.unit{
-  margin-top:0 !important;
-}
-html body main.wrap .album-card > ul.entries:has(> li.blankline:last-child):has(+ .unit),
-html body main.wrap .album-card > ul.entries:has(> li.blankline:last-child):has(+ div.unit){
-  margin-bottom:2.6px !important;
-}
-html body main.wrap .album-card ul.entries > li.blankline:last-child:has(+ .unit),
-html body main.wrap .album-card ul.entries > li.blankline:last-child:has(+ div.unit){
-  height:0 !important; min-height:0 !important; max-height:0 !important;
-  margin:0 !important; padding:0 !important; overflow:hidden !important;
-}
-html body main.wrap .album-card > ul.entries:has(> li.blankline:last-child) + .unit,
-html body main.wrap .album-card > ul.entries:has(> li.blankline:last-child) + div.unit{
-  margin-top:0 !important;
-}
-html body main.wrap .album-card > ul.entries:has(> li.blankline:last-child) + .unit:not(.sm),
-html body main.wrap .album-card > ul.entries:has(> li.blankline:last-child) + div.unit:not(.sm){
-  padding-top:7.6px !important;
-}
-html body main.wrap .album-card > ul.entries:has(> li.blankline:last-child) + .unit.sm,
-html body main.wrap .album-card > ul.entries:has(> li.blankline:last-child) + div.unit.sm{
-  padding-top:3.6px !important;
+/* 大框：文字 ink 底 →(7.6)→ 空行 27.2 →(?)→ 框 border 上緣；要 10.2 → 空行與框必須「重疊」吃掉 24.6
+   用框自身負上外距解決，padding 不動（字不會消失） */
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ .unit) + .unit:not(#u4gapfix),
+html body main.wrap .album-card > div.blankline:not(#u4gapfix):has(+ div.unit) + div.unit:not(#u4gapfix){
+  margin-top:-26.9px !important;
 }
 /* ===== 收尾：框前那一列（u4-before-unit）被壓成 padding 0 → 補回一般列 5.1px（2026-12-13 15:0x 孝瓏：「Bunny Hop 和 The Whizz 間距比別人大」）
    u4-before-unit 是「框前最後一列」，⑥ 把 min-height 歸 0 但沒補 padding，
