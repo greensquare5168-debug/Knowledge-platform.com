@@ -4826,3 +4826,22 @@ html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-ch
 /* 反之：上一個 UL 最後一列是「文字」時，新 UL 也是 13.4（避免 u4-after-unit 造成 26.8/20.1） */
 html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child:not(.u4-after-unit):not(#u4gapfix){margin-top:0 !important}
 /* v12 END */
+
+/* ===== 間距 v13（2026-12-13 18:0x 最後修正）
+   v12 用「上一個 UL 整體 margin-top 13.4」→ 但 blankline li 自身 mt 6.7 已吃掉，結果 20.1
+   改：把 UL margin-top 設 0，讓 blankline 的 6.7 決定；再把差額補在「下一列 li」上 → 13.4
+   實測：blankline li mt=6.7、下一 UL 首列 li mt=0 → 總 6.7（缺 6.7）
+   ⇒ 下一 UL 首列 li margin-top = 6.7（若該列是框則給框）
+   並撤掉 v12 的 13.4（那是造成 20.1 的元凶） ===== */
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + .entries:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:0 !important}
+
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li.first,
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child:not(:has(> div.unit)):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:6.7px !important}
+
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child > div.unit[data-label="片尾曲"]:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child > div.unit[data-label="片頭曲"]:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:-5.2px !important}
+
+/* 下一 UL 首列是框（哥哥姐姐）：框本身已有 8.16 → 保持，UL mt=0 即可 → 已 13.2，補 0.2 */
+html body[data-show] main.wrap .album-card ul.entries:has(> li.blankline:last-child) + ul.entries > li:first-child > div.unit.sm:not([data-label]):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:8.36px !important}
+/* v13 END */
