@@ -5203,3 +5203,18 @@ html body[data-show] main.wrap .album-card > div.blankline:not(#v25a):not(#v25a)
   padding-top:0 !important;
 }
 /* v25 END */
+/* 2026-12-13 21:40 孝瓏：「不管大標還是小標，左側都要與一般文字左側對齊」
+   片頭曲／片尾曲列的框原本是「撐滿整寬＋靠左」（左右 padding 0）→ 左緣比一般文字凸出 2px
+   改成：不撐滿寬、左右 padding 與一般文字同一基準（0）→ 三種左緣同一條線 */
+html body .album-card li.r-intro > .unit:not(#v26a):not(#v26a):not(#v26a),
+html body .album-card li.r-outro > .unit:not(#v26a):not(#v26a):not(#v26a){
+  width:auto !important;
+  min-width:0 !important;
+  max-width:100% !important;
+  justify-content:flex-start !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+  margin-left:0 !important;
+  box-sizing:border-box !important;
+}
+/* v26 END */
