@@ -4787,3 +4787,17 @@ html body[data-show] main.wrap .album-card ul.entries > li.blankline + li > div.
 html body[data-show] main.wrap .album-card > div.blankline + div.unit.sm:not([data-label="片尾曲"]):not([data-label="片頭曲"]):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
 html body[data-show] main.wrap .album-card ul.entries > li.blankline + li > div.unit.sm:not([data-label="片尾曲"]):not([data-label="片頭曲"]):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:8.16px !important}
 /* v9 END */
+
+/* ===== 間距 v10（2026-12-13 17:4x 收最後 4 項）
+   ① blank→text 6.7（2 處）：空行後接「li 直屬 UL、但該 li 無 u4-after-unit」→ 舊規則 6.23 勝出，補到 13.4
+   ② blank→text 7.7 是頁首 H1（不算曲目列）→ 不動
+   ③ sm→big 13.0（1 處）：空行→小框再→大框，補 +0.4
+   ④ sm→text 6.8（片尾曲）：overshoot 1.9 → -1.9
+   ===== */
+html body[data-show] main.wrap .album-card > div.blankline + ul.entries > li:not(.blankline):not(:has(.unit)):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card ul.entries > li.blankline + li:not(.blankline):not(:has(.unit)):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:13.4px !important}
+
+html body[data-show] main.wrap .album-card > div.blankline + div.unit.sm + div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:0.4px !important}
+
+html body[data-show] main.wrap .album-card li.r-outro + li:not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:-8.6px !important}
+/* v10 END */
