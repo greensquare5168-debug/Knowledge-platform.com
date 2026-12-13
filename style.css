@@ -4778,3 +4778,12 @@ html body[data-show] main.wrap .album-card li > div.unit[data-label="片頭曲"]
 html body[data-show] main.wrap .album-card li.r-outro + li:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j),
 html body[data-show] main.wrap .album-card li.r-intro + li:not(#a):not(#b):not(#c):not(#d):not(#e):not(#f):not(#g):not(#h):not(#i):not(#j){margin-top:-6.7px !important}
 /* v8 END */
+
+/* ===== 間距 v9（2026-12-13 17:3x 收殘差：空行→大框 13.2→13.4、空行→小框 13.2→13.4）
+   v8 值沒生效（仍 13.2）→ 再加特異度並微調 +0.2 ===== */
+html body[data-show] main.wrap .album-card > div.blankline + div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card ul.entries > li.blankline + li > div.unit:not(.sm):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:5.56px !important}
+
+html body[data-show] main.wrap .album-card > div.blankline + div.unit.sm:not([data-label="片尾曲"]):not([data-label="片頭曲"]):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix),
+html body[data-show] main.wrap .album-card ul.entries > li.blankline + li > div.unit.sm:not([data-label="片尾曲"]):not([data-label="片頭曲"]):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix):not(#u4gapfix){margin-top:8.16px !important}
+/* v9 END */
