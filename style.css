@@ -6854,7 +6854,7 @@ html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):n
    → 這個 ::before 的 inline-block 基線對齊讓內容行盒整體下移 1px（904~928 而 li 是 903~927）。
    修法：把 ::before 徹底歸零（height 0 / font-size 0 / line-height 0），空行高度全交給 li 的 24px。
    ========================================================================== */
-html body .album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}::before{
+html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}::before{
   content:"" !important;
   display:block !important;
   height:0 !important; min-height:0 !important; max-height:0 !important;
@@ -6875,7 +6875,7 @@ html body .album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(
    → inline-block 基線對齊把內容行盒往下推 1px（li 903~927，行盒 904~928）。
    修法：同一組特異度（66 個 :not）直接壓 ::before 的 line-height/height/vertical-align。
    ========================================================================== */
-html body .album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}::before{
+html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}::before{
   content:"" !important;
   display:inline-block !important;
   height:0 !important; min-height:0 !important; max-height:0 !important;
@@ -6932,3 +6932,21 @@ html body div.album-card .layout .content .album-card > .unit:not(#zq):not(#zq):
   text-overflow:ellipsis; white-space:nowrap;
 }
 /* 2026-12-14 直排標題 24px 盒 END */
+
+
+/* ==== 2026-12-14 22:4x【孝瓏：其他頁也要像這樣】全站所有「直排大標題 div.unit（非 .sm/.ad）」統一 24px 盒
+   問題：v364 只處理 .album-card > .unit（直屬）＋ ul.entries 內空白/直排列；
+        其他位置的 div.unit（.adsec pre 內、ul 內大框、li 內大框）仍被 v88c（21 個 :not → 特異度壓過 v89b/v93b）
+        拉成 font-size:19px / line-height:27.2px / height:auto → 盒高 27.2px，
+        反白上緣就壓到相鄰列（健康即時通 健康偵測器 698→725.2、強哥小叮嚀、健康特派員 等）。
+   修法：特異度 21 個 :not → 22 個 :not，壓過 v88c；規格與 v364 相同（24px 盒、16px 字、overflow hidden）。 */
+html body .album-card div.unit:not(.sm):not(.ad):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365):not(#v365){
+  display:block !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  line-height:24px !important; font-size:16px !important;
+  padding:0 !important; margin:0 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  white-space:nowrap !important;
+}
+/* 2026-12-14 直排標題 24px 盒 v365 END */
