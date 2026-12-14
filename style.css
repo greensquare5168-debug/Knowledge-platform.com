@@ -6579,3 +6579,79 @@ html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(#zq):not
   margin:0 !important;
 }
 /* 2026-12-14 反白不與空行重疊 FINAL END */
+
+/* ==========================================================================
+   2026-12-14 16:3x【Children Clownery 跑位】孝瓏 16:33（正解）
+   真因：同列的「框 + 曲名」是同一行排版（片頭曲 Children Clownery - …）。
+        v356 的 flex column 把它拆成上下兩塊 → 曲名跑到框右邊/下面（＝跑位）。
+   解法：恢復 block + 行內排版（框 inline-block、曲名 inline），
+        再用 `clip-path:inset(0)` 把「選取反白」夾在列自己的範圍內 → 不會外溢到上方空行。
+        列高由框決定 24px，間距仍 0。
+   ========================================================================== */
+html body div.album-card ul.entries > li:has(> div.unit):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  display:block !important;
+  line-height:24px !important; font-size:16px !important;
+  height:24px !important; min-height:0 !important; max-height:24px !important;
+  clip-path:inset(0) !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  display:inline-block !important; vertical-align:top !important;
+  height:24px !important; line-height:24px !important; font-size:16px !important;
+  max-width:100% !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit.sm:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  width:100% !important; max-width:none !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(.sm):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  width:auto !important;
+}
+/* 2026-12-14 同列排版 + clip END */
+/* 2026-12-14 16:4x 收尾：框寬只佔文字、其餘曲名照舊 inline（跑位修完）
+   clip-path 會在「有框的列」上裁切，若曲名在同一行、超出列高就會被裁掉 → 這裡改回 overflow:visible，
+   改由「框本身高度 24px + 列 line-height 24px」保證選取反白落在自己格內。 */
+html body div.album-card ul.entries > li:has(> div.unit):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  display:block !important;
+  line-height:24px !important; font-size:16px !important;
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  clip-path:none !important; overflow:visible !important;
+  padding:0 !important; margin:0 !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  display:inline-block !important; vertical-align:top !important;
+  width:auto !important; max-width:100% !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  line-height:24px !important; font-size:16px !important;
+  margin:0 !important; padding:0 6px !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit.sm:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  width:auto !important; max-width:none !important;
+}
+/* 2026-12-14 跑位收尾 END */
+/* 2026-12-14 16:5x【反白與上面空行重疊：真正的解法】
+   孝瓏選取時「反白」是以**行盒**為單位畫的：只要框與曲名在同一個行盒，行盒就會吃掉整列高度；
+   若列高 > 行盒，反白會超出自己那格壓到鄰列。
+   解法：讓「有框的列」= flex row（框與曲名同一水平列、仍同列不拆），
+        flex item 高度固定 24px → 選取反白正好 24px，與相鄰列 0 間距、絕不重疊。
+   ========================================================================== */
+html body div.album-card ul.entries > li:has(> div.unit):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  display:flex !important; flex-direction:row !important; align-items:flex-start !important;
+  flex-wrap:nowrap !important;
+  height:24px !important; min-height:0 !important; max-height:24px !important;
+  line-height:24px !important; font-size:16px !important;
+  padding:0 !important; margin:0 !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  display:block !important;
+  flex:0 0 auto !important;
+  width:auto !important; max-width:none !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  line-height:24px !important; font-size:16px !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit.sm:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  flex:0 0 auto !important; width:auto !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit) > a:not(.same):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  flex:1 1 auto !important; align-self:flex-start !important;
+  height:24px !important; line-height:24px !important;
+}
+/* 2026-12-14 flex row 定案 END */
