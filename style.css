@@ -1482,7 +1482,6 @@ html body[data-show="大頭小狀元"] .adsec > .unit:not(.ad) + .entries > li:f
      ②框「下面」第一首（Jay Bee…）直接貼框、不留空行
      ③Jay Bee 之後那一列空行「要保留」＝空行屬於音樂段落中間，不是框的留白
    只動大頭小狀元且職業框（.unit:not(.ad)）前面那一個 .blankline。 */
-/ 要歸零） */
 /* ⚠️ 2026-11-28 19:45 修正：舊的 `:has(+ .unit:not(.ad)){height:0 !important;padding:0 !important…}` 規則還留著
    （19:30 只改了註解、沒刪規則）→ 職業框前空行仍被壓成 0px。
    這裡用同等特異性但在後面覆寫回正常空行高度（40.4px＝line-height 1.9em＋上下 padding 5px），margin 與全站一致 calc(.2cm - 5px）。
@@ -6787,12 +6786,12 @@ html body div.album-card ul.entries > li.blankline::first-line:not(#zq):not(#zq)
    &nbsp; 的行盒 904~928，li 只有 903~927 → 反白往下多 1px 壓到下一列頂 927。
    改：li 的 line-height 設 23px → 行盒 904~927（24px 內容），嚴格落在 li 格內。
    ========================================================================== */
-html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body div.album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   line-height:23px !important; font-size:16px !important;
   height:24px !important; min-height:24px !important; max-height:24px !important;
   padding:0 !important; margin:0 !important; overflow:hidden !important;
 }
-html body div.album-card ul.entries > li.blankline > *{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body div.album-card ul.entries > li.blankline > *:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   line-height:23px !important; font-size:16px !important;
 }
 /* 2026-12-14 空行反白 23px 行盒 END */
@@ -6801,14 +6800,14 @@ html body div.album-card ul.entries > li.blankline > *{:not(#zq):not(#zq):not(#z
    改用「自己畫一個塊」：li.blankline::before 做成 24px 的 inline-block（高度 24 剛好佔滿 li），
    &nbsp; 行盒被它擠壓/裁切（overflow:hidden 在 li），選取時 Chrome 反白會對齊 24px 塊 → 嚴格 903~927。
    ========================================================================== */
-html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body div.album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   display:block !important;
   line-height:0 !important; font-size:0 !important;
   height:24px !important; min-height:24px !important; max-height:24px !important;
   padding:0 !important; margin:0 !important; overflow:hidden !important;
   position:relative !important;
 }
-html body div.album-card ul.entries > li.blankline::before{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body div.album-card ul.entries > li.blankline::before:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   content:"" !important; display:block !important;
   height:24px !important; width:100% !important;
   line-height:24px !important;
@@ -6820,7 +6819,7 @@ html body div.album-card ul.entries > li.blankline::before{:not(#zq):not(#zq):no
    這次直接對「所有 blankline」下最強規則：行高 0 + 字級 0 + ::before 撐出 24px 塊，
    並清掉先前 v361 區塊（避免互相打架）。
    ========================================================================== */
-html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body div.album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   display:block !important;
   line-height:0 !important; font-size:0 !important;
   height:24px !important; min-height:24px !important; max-height:24px !important;
@@ -6828,7 +6827,7 @@ html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):n
   overflow:hidden !important;
   text-indent:0 !important;
 }
-html body div.album-card ul.entries > li.blankline::before{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body div.album-card ul.entries > li.blankline::before:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   content:"" !important;
   display:block !important;
   height:24px !important; max-height:24px !important;
@@ -6842,7 +6841,7 @@ html body div.album-card ul.entries > li.blankline::before{:not(#zq):not(#zq):no
    繞法：不改行高，改用 `li.blankline { padding-bottom:1px; height:23px }`
         → 內容區少 1px，行盒從 903 起算 24px 到 927 = 剛好 li 底（配 overflow:hidden 裁掉剩餘）。
    ========================================================================== */
-html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body div.album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   height:23px !important; min-height:23px !important; max-height:23px !important;
   padding:0 0 1px 0 !important; margin:0 !important;
   overflow:hidden !important;
@@ -6854,7 +6853,7 @@ html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):n
    → 這個 ::before 的 inline-block 基線對齊讓內容行盒整體下移 1px（904~928 而 li 是 903~927）。
    修法：把 ::before 徹底歸零（height 0 / font-size 0 / line-height 0），空行高度全交給 li 的 24px。
    ========================================================================== */
-html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}::before{
+html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)::before{
   content:"" !important;
   display:block !important;
   height:0 !important; min-height:0 !important; max-height:0 !important;
@@ -6862,7 +6861,7 @@ html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#
   width:0 !important; margin:0 !important; padding:0 !important;
   vertical-align:baseline !important;
 }
-html body .album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   height:24px !important; min-height:24px !important; max-height:24px !important;
   padding:0 !important; margin:0 !important;
   line-height:0 !important; font-size:0 !important;
@@ -6875,7 +6874,7 @@ html body .album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(
    → inline-block 基線對齊把內容行盒往下推 1px（li 903~927，行盒 904~928）。
    修法：同一組特異度（66 個 :not）直接壓 ::before 的 line-height/height/vertical-align。
    ========================================================================== */
-html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}::before{
+html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)::before{
   content:"" !important;
   display:inline-block !important;
   height:0 !important; min-height:0 !important; max-height:0 !important;
@@ -6883,7 +6882,7 @@ html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#
   width:0 !important; margin:0 !important; padding:0 !important;
   vertical-align:top !important;
 }
-html body .album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body .album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   height:24px !important; min-height:24px !important; max-height:24px !important;
   padding:0 !important; margin:0 !important;
   overflow:hidden !important; display:block !important;
@@ -6904,7 +6903,7 @@ html body .album-card ul.entries:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):no
   padding-top:0 !important;
   padding-bottom:0 !important;
 }
-html body .album-card ul.entries > li:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+html body .album-card ul.entries > li:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   flex:0 0 auto !important;
   margin-top:0 !important;
   margin-bottom:0 !important;
@@ -6950,3 +6949,31 @@ html body .album-card div.unit:not(.sm):not(.ad):not(#v365):not(#v365):not(#v365
   white-space:nowrap !important;
 }
 /* 2026-12-14 直排標題 24px 盒 v365 END */
+
+/* ==== 2026-12-14 23:3x【孝瓏：Dragnetwork 曲目頁「作品被壓在 yt 窗口下面」】
+   真因：曲目頁的類名表是把 <div class="ytframe"> 包在 <ul class="entries"><li> 裡，
+        2026-12-14 的 ul.entries flex 化＋li 一律 24px 的規則把「整個 yt 影片區」也鎖成 24px
+        → ytframe（16:9 高 514px）溢出壓到下面所有「使用作品」列上（24849 頁中 21243 頁有 ytframe）。
+   修法：含 .ytframe 的 li（以及含 .srcframe）不被 24px 鎖定、高度回到容器自身高度
+        → 影片窗口佔滿自己的 16:9 區塊，下面的作品列正常排在它下方。 */
+html body .album-card ul.entries > li:has(> .ytframe):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366),
+html body .album-card ul.entries > li:has(> .srcframe):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366){
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  line-height:normal !important; font-size:16px !important;
+  overflow:visible !important;
+}
+html body .album-card ul.entries > li > .ytframe:not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366){
+  display:block !important;
+  width:100% !important;
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  aspect-ratio:16/9 !important;
+  margin:6px 0 26px !important;
+  position:relative !important;
+  overflow:hidden !important;
+}
+html body .album-card ul.entries > li > .srcframe:not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366):not(#v366){
+  display:block !important;
+  height:clamp(420px,64vh,700px) !important;
+  margin:6px 0 26px !important;
+}
+/* 2026-12-14 yt 窗口不被 24px 鎖死 v366 END */
