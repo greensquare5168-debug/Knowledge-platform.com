@@ -6558,24 +6558,3 @@ html body .album-card ul.entries > li > a.same{
   vertical-align:top !important;
 }
 /* 2026-12-14 反白無縫 END */
-
-/* ==========================================================================
-   2026-12-14 15:5x【分開但不要間隙】孝瓏 15:45
-   要的是：標籤框（片尾曲…）與下面曲名兩行的「反白」要能分開看，但版面不可有肉眼空隙。
-   做法：框高 23px（原本 24）＋框 margin-bottom 1px → 兩行反白之間出現 1px 分界；
-         li 改成 flex column，讓 li 總高仍 = 23+1+24 = 48（版面總高度與原本 48 完全相同）。
-   ⚠️ 權重必須壓過前面 v93/v94/v96/v98 的 display:block 與 height:24 鏈 → 用 34 個 :not。
-   ========================================================================== */
-html body div.album-card ul.entries > li:has(> div.unit):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
-  height:auto !important; max-height:none !important; min-height:0 !important;
-  display:flex !important; flex-direction:column !important;
-}
-html body div.album-card ul.entries > li > div.unit:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
-  height:23px !important; min-height:23px !important; max-height:23px !important;
-  margin-bottom:1px !important; flex:0 0 23px !important;
-}
-html body div.album-card ul.entries > li > a:not(.same),
-html body div.album-card ul.entries > li > span.lbl,
-html body div.album-card ul.entries > li > span.role,
-html body div.album-card ul.entries > li > a.same{ flex:0 0 24px !important; }
-/* 2026-12-14 分開不間隙 END */
