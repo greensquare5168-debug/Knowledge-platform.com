@@ -6911,3 +6911,24 @@ html body .album-card ul.entries > li:not(#zq):not(#zq):not(#zq):not(#zq):not(#z
   width:100% !important;
 }
 /* 2026-12-14 ul flex column FINAL END */
+
+/* ==== 2026-12-14 20:4x【孝瓏：還有兩處反白重疊（「聰明的狐狸」上緣、廣告後片段與「紅紅與大黃蜂」之間）】
+   真因：直排的 div.unit 標題（不在 ul.entries 內）沒有「高度固定 24px」的規則 →
+   computed 高度 = line-height = 27.2px（16px 字、1.7 倍行高），比目標 24px 多 3.2px，
+   而且相鄰的兩個標題（廣告後片段 → 紅紅與大黃蜂）盒高都 27.2px，
+   「紅紅與大黃蜂」的反白上緣從 1653.7 起（前一塊結束於 1653.7，看起來貼齊），
+   但「聰明的狐狸」的反白盒 1026.5~1053.5 壓到上一個空行（1002.5~1026.5）的底 → 重疊。
+   修法：所有直排標題 div.unit 一律 height:30px? 不——改用 27.2px 只對「相鄰互相」不處理；
+   統一規格：height:24px、line-height:24px、overflow:hidden → 反白盒嚴格 24px 且與上下貼齊。
+   ========================================================================== */
+html body div.album-card > .unit:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq),
+html body div.album-card .layout .content .album-card > .unit:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  display:block !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  line-height:24px !important; font-size:16px !important;
+  padding:0 !important; margin:0 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  text-overflow:ellipsis; white-space:nowrap;
+}
+/* 2026-12-14 直排標題 24px 盒 END */
