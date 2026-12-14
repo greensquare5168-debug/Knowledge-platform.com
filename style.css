@@ -6332,23 +6332,29 @@ html body .album-card ul.entries > li > a.same{
 /* 2026-12-14 曲目列版面 END */
 
 /* ==========================================================================
-   2026-12-14 14:3x【作品頁「片尾曲／片頭曲」標籤框左緣對齊】孝瓏 12/14 14:27
-   問題：li.r-outro 內的 div.unit.sm 被套成「小標籤框」＝寬度只包住文字＋內距 4px 14px，
-        所以框沒有整條滿寬、框內文字「片」比下方曲名「Coconut...」更靠右約 14px。
-   修法：清單內的標籤框（li > div.unit）一律改成整條滿寬 24px、內距左右 4px，
-        框內文字左緣與下方曲名左緣同一條線（兩者都 4px）。
+   2026-12-14 15:0x【片頭曲／片尾曲／小標籤「文字」左緣對齊】孝瓏：「還是沒有對齊」
+   真因：片頭曲/片尾曲不是 span.role，而是 li 裡的 <div class="unit sm">片尾曲</div>
+        → v95c 把它設成 display:block 帶 padding 0，但左緣被 li 的留白＋框內距推歪，
+          和下方曲名（a）左緣差約 14px（截圖實測差約一個字寬）。
+   修法：清單內的 div.unit / div.unit.sm 一律「無框、無內距、文字左緣 0」，
+        與曲名 a、括號 span.lbl 同一條左線；曲名側不再加 padding-left。
    ========================================================================== */
-html body .album-card ul.entries > li > div.unit{
+html body .album-card ul.entries > li > div.unit,
+html body .album-card ul.entries > li > div.unit.sm{
+  display:block !important;
   width:100% !important;
   max-width:none !important;
   box-sizing:border-box !important;
-  padding-left:4px !important;
-  padding-right:4px !important;
+  padding:0 !important;
+  margin:0 !important;
   text-align:left !important;
+  border:0 !important;
   border-radius:0 !important;
+  background:none !important;
 }
 html body .album-card ul.entries > li > a:not(.same),
-html body .album-card ul.entries > li > span.lbl{
-  padding-left:4px !important;
+html body .album-card ul.entries > li > span.lbl,
+html body .album-card ul.entries > li > span.role{
+  padding-left:0 !important;
 }
-/* 2026-12-14 片尾曲標籤左緣對齊 END */
+/* 2026-12-14 片尾曲/片頭曲左緣對齊 END */
