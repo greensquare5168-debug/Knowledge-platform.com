@@ -6759,3 +6759,19 @@ html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(#zq):not
   text-indent:0 !important;
 }
 /* 2026-12-14 標題左緣對齊 END */
+/* 2026-12-14 16:5x【空行反白下緣與片尾曲上緣重疊】孝瓏 16:53
+   真因（實測 Range rect）：<li class="blankline"> 高 24（1866.2~1890.2），
+   但裡面是 &nbsp; 的行內文字盒從 1867.2 起算、到 1891.2 → 反白往下多 1px，蓋到下一列（片尾曲 1890.2 起）。
+   修法：空行 li 一律 line-height:0 / font-size:0（反白就不會超出 24px 格），
+        需要的空白高度由 li 自身 height:24 提供 → 版面完全不變、反白嚴格貼齊不重疊。
+   ========================================================================== */
+html body div.album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  line-height:0 !important; font-size:0 !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  padding:0 !important; margin:0 !important;
+  display:block !important;
+}
+html body div.album-card ul.entries > li.blankline > *:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  line-height:0 !important; font-size:0 !important; display:block !important; height:24px !important;
+}
+/* 2026-12-14 空行反白不重疊 END */
