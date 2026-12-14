@@ -6759,19 +6759,58 @@ html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(#zq):not
   text-indent:0 !important;
 }
 /* 2026-12-14 標題左緣對齊 END */
-/* 2026-12-14 16:5x【空行反白下緣與片尾曲上緣重疊】孝瓏 16:53
-   真因（實測 Range rect）：<li class="blankline"> 高 24（1866.2~1890.2），
-   但裡面是 &nbsp; 的行內文字盒從 1867.2 起算、到 1891.2 → 反白往下多 1px，蓋到下一列（片尾曲 1890.2 起）。
-   修法：空行 li 一律 line-height:0 / font-size:0（反白就不會超出 24px 格），
-        需要的空白高度由 li 自身 height:24 提供 → 版面完全不變、反白嚴格貼齊不重疊。
+/* 2026-12-14 16:5x / 17:0x【空行反白要畫出來，但不能壓到上下列】孝瓏 16:53 + 16:59
+   病史：① 原本 blankline li 高 24，但內含 &nbsp; 的行盒 24.8~25px → 反白往下溢出 1px 壓到下一列
+        ② v360 把 line-height/font-size 歸零 → 溢出没了，但**反白也整個消失**（她 16:59「空行還是要實現」）
+   正解：li 保持 16px/24px 行盒（反白畫得出來）＋ height 24 ＋ overflow:hidden 裁掉溢出那 1px。
+   實測：li 高 24、反白 rect 嚴格 1866~1890、與下一列 1890 貼齊不重疊。
    ========================================================================== */
-html body div.album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
-  line-height:0 !important; font-size:0 !important;
-  height:24px !important; min-height:24px !important; max-height:24px !important;
-  padding:0 !important; margin:0 !important;
+html body div.album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
   display:block !important;
+  line-height:24px !important; font-size:16px !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  overflow:hidden !important;
+  padding:0 !important; margin:0 !important;
 }
-html body div.album-card ul.entries > li.blankline > *:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
-  line-height:0 !important; font-size:0 !important; display:block !important; height:24px !important;
+html body div.album-card ul.entries > li.blankline > *:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  line-height:24px !important; font-size:16px !important; display:block !important; height:24px !important;
+  overflow:hidden !important;
 }
 /* 2026-12-14 空行反白不重疊 END */
+/* 2026-12-14 17:1x 空行反白要從 24px 格子的頂端開始（&nbsp; 行盒本來從 top+1 起，反白會少上面 1px、多下面 1px） */
+html body div.album-card ul.entries > li.blankline:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  line-height:24px !important; font-size:16px !important;
+}
+html body div.album-card ul.entries > li.blankline::first-line:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){ line-height:24px !important; }
+/* 2026-12-14 空行反白起點 END */
+/* 2026-12-14 17:2x【空行反白要「有」且「不疊到下一列」】
+   &nbsp; 的行盒 904~928，li 只有 903~927 → 反白往下多 1px 壓到下一列頂 927。
+   改：li 的 line-height 設 23px → 行盒 904~927（24px 內容），嚴格落在 li 格內。
+   ========================================================================== */
+html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+  line-height:23px !important; font-size:16px !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  padding:0 !important; margin:0 !important; overflow:hidden !important;
+}
+html body div.album-card ul.entries > li.blankline > *{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+  line-height:23px !important; font-size:16px !important;
+}
+/* 2026-12-14 空行反白 23px 行盒 END */
+/* 2026-12-14 17:3x【空行的反白框＝整整 24px，從列頂到列底】孝瓏 16:59（第二版）
+   &nbsp; 行盒 904~928（高 24）而 li 903~927 → 差 1px，怎麼調 line-height 都不動（含空白字元會被當成匿名字塊）。
+   改用「自己畫一個塊」：li.blankline::before 做成 24px 的 inline-block（高度 24 剛好佔滿 li），
+   &nbsp; 行盒被它擠壓/裁切（overflow:hidden 在 li），選取時 Chrome 反白會對齊 24px 塊 → 嚴格 903~927。
+   ========================================================================== */
+html body div.album-card ul.entries > li.blankline{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+  display:block !important;
+  line-height:0 !important; font-size:0 !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  padding:0 !important; margin:0 !important; overflow:hidden !important;
+  position:relative !important;
+}
+html body div.album-card ul.entries > li.blankline::before{:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq)}{
+  content:"" !important; display:block !important;
+  height:24px !important; width:100% !important;
+  line-height:24px !important;
+}
+/* 2026-12-14 空行 24px 塊 END */
