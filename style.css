@@ -6208,3 +6208,94 @@ html body div.album-card ul.entries > li:has(> div.unit.sm) > a.same:not(#v98e):
   font-size:15px !important;
 }
 /* v98 END */
+
+/* ==========================================================================
+   2026-12-14 14:00【曲目列版面唯一正本】孝瓏 12/13 23:28 規格
+   前提：v71～v114 那 29 段互相搶權重的補丁「已全部刪除」（本檔尾端不再有它們），
+        現在只剩這一段，所以不需要 :not 疊權重。
+   規格：
+     · li = block，font-size/line-height 0（消除隱形行高，避免和下一列黏在一起）
+     · 片頭曲/片尾曲/廣告後片段框（div.unit）= 整條 24px，左緣與其他行同一條線
+     · 曲名 a + 括號 span.lbl + ↗ a.same = 同一行 24px，過長用省略號（不換行、不疊字）
+   ========================================================================== */
+html body .album-card ul.entries > li{
+  display:block !important;
+  height:auto !important;
+  min-height:24px !important;
+  max-height:none !important;
+  font-size:0 !important;
+  line-height:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  white-space:nowrap !important;
+}
+html body .album-card ul.entries > li > div.unit{
+  display:block !important;
+  width:100% !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  font-size:16px !important;
+  padding:0 6px !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+}
+html body .album-card ul.entries > li > a:not(.same){
+  display:inline-block !important;
+  width:auto !important;
+  max-width:55% !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  font-size:16px !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  vertical-align:top !important;
+  float:none !important;
+  position:static !important;
+}
+html body .album-card ul.entries > li > span.lbl{
+  display:inline-block !important;
+  width:auto !important;
+  max-width:calc(45% - 22px) !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  font-size:16px !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  text-overflow:ellipsis !important;
+  vertical-align:top !important;
+  float:none !important;
+  position:static !important;
+}
+html body .album-card ul.entries > li > a.same{
+  display:inline-block !important;
+  width:16px !important;
+  max-width:16px !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  font-size:15px !important;
+  padding:0 !important;
+  margin:0 0 0 6px !important;
+  box-sizing:border-box !important;
+  vertical-align:top !important;
+  float:none !important;
+  position:static !important;
+}
+/* 2026-12-14 曲目列版面 END */
