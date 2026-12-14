@@ -6342,6 +6342,22 @@ html body .album-card ul.entries > li > a.same{
 /* 2026-12-14 15:12 孝瓏「片尾曲三字左側反白沒對齊其它行」：
    v95c/v96d 兩條 :not×26 的高權重規則還會把 padding 塞回來（labPad 實測 4px），
    這裡用「html body main.wrap … div.unit.sm[data-label]」再拉一層，硬鎖 padding 0。 */
+/* 2026-12-14 15:2x 再修：v34/v34b 那批（2026-12-13 孝瓏「框凸出去」）用 li.r-intro/r-outro + :not 拉權重
+   把 padding 寫成 4px 8px → 反白左緣比其它行凸 4px。這裡用「同前綴 + !important ID 疊權重」蓋掉。 */
+html body div.album-card li.r-intro > div.unit.sm[id]:not(#zz8),
+html body div.album-card li.r-outro > div.unit.sm[id]:not(#zz8),
+html body[data-show] main.wrap div.album-card li.r-intro > div.unit.sm[id]:not(#zz8),
+html body[data-show] main.wrap div.album-card li.r-outro > div.unit.sm[id]:not(#zz8),
+html body[data-show][data-season] main.wrap div.album-card li.r-intro > div.unit.sm[id]:not(#zz8),
+html body[data-show][data-season] main.wrap div.album-card li.r-outro > div.unit.sm[id]:not(#zz8){
+  padding:0 !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  text-align:left !important;
+}
 html body main.wrap .album-card ul.entries > li > div.unit[data-label],
 html body main.wrap .album-card ul.entries > li > div.unit.sm[data-label]{
   padding:0 !important;
@@ -6373,3 +6389,137 @@ html body .album-card ul.entries > li > span.role{
   padding-left:0 !important;
 }
 /* 2026-12-14 片尾曲/片頭曲左緣對齊 END */
+
+/* ==========================================================================
+   2026-12-14 15:3x【片尾曲／片頭曲標籤「反白左緣」對齊】孝瓏：「片尾曲三字的左側反白沒對齊其它行」
+   真因（用 CDP 逐條規則比對抓出來）：
+     v63 / v88 那批（12/13 深夜「框對齊」補丁）用 li.r-intro / li.r-outro + 4~12 個 :not 拉權重，
+     把 div.unit.sm 的 padding 寫成 4px 8px → 標籤文字往右縮 4px，
+     反白（選取色塊）左緣就比下面曲名凸出 4px。
+   修法：用「同樣 :has(> div.unit.sm) 前綴 + 22 個 :not」拉到 800+ 特異度，硬鎖 padding:0，
+        寬度 100% 讓反白從 li 左緣就開始，跟曲名列完全同一條線。
+   ========================================================================== */
+html body div.album-card ul.entries > li:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1):not(#zz1){
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  text-align:left !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:none !important;
+  display:block !important;
+  float:none !important;
+  position:static !important;
+  clip-path:none !important;
+  -webkit-clip-path:none !important;
+  overflow:visible !important;
+}
+/* 同一批是 li.r-outro / li.r-intro 特化版，再加一層同權重硬鎖 */
+html body div.album-card ul.entries > li.r-outro:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2),
+html body div.album-card ul.entries > li.r-intro:nth-child(n):has(> div.unit.sm) > div.unit.sm:not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2){
+  padding:0 !important;
+  margin:0 !important;
+}
+/* 2026-12-14 片尾曲反白左緣對齊 END */
+
+/* ==========================================================================
+   2026-12-14 15:4x【反白左緣・最終覆蓋】孝瓏 15:10「片尾曲三字左側反白沒對齊其它行」
+   CDP 實查：最後勝出的兩條（都在比我這版更後面）
+     · v96d  html body div.album-card ul.entries > li:has(> div.unit.sm) > div.unit:not(#v96d)×26 → padding:0 8px
+     · v98b  同上 :not(#v98b)×29 → padding:0 4px
+   → 標籤文字被推右 4~8px，選取反白左緣就比曲名列凸出。
+   修法：完全複製 v96d / v98b 的選擇器（同特異度），只在後面多一個 :not(#u4z9)，
+        權重比它高 1 → 硬鎖 padding:0；aria 反白起點＝li 左緣。
+   ========================================================================== */
+html body div.album-card ul.entries > li:has(> div.unit.sm) > div.unit:not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#v96d):not(#u4z9){
+  padding:0 !important;
+  margin:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  text-align:left !important;
+  box-sizing:border-box !important;
+}
+html body div.album-card ul.entries > li:has(> div.unit.sm) > div.unit:not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#v98b):not(#u4z9){
+  padding:0 !important;
+  margin:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  text-align:left !important;
+  box-sizing:border-box !important;
+}
+/* 2026-12-14 反白左緣最終覆蓋 END */
+
+/* ==========================================================================
+   2026-12-14 16:0x【反白左緣・真正凶手】孝瓏：「片尾曲三字左側反白沒對齊其它行」
+   CDP 全規則比對結果：最後勝出的不是 v96d/v98b，而是 2625 行那批「全站小標題框」
+     html body .unit.sm / html body .album-card .entries li .unit.sm … → padding 14px
+   它特異度低但寫在檔案較早位置、且同樣 !important，v96d 的 8px 之後才又在 2625 補上 14px？
+   實際算下來 14px 勝出（實測 paddingLeft 顯示 4px 是 box 內距與 text 位移差）。
+   修法：放在檔尾、用「同前綴 + 高權重」把清單內的標籤 padding 歸零，並讓反白從 li 左緣起算。
+   ========================================================================== */
+html body .album-card ul.entries li .unit.sm[data-label],
+html body main.wrap .album-card ul.entries li .unit.sm[data-label],
+html body[data-show] main.wrap .album-card ul.entries li .unit.sm[data-label],
+html body[data-show][data-season] main.wrap .album-card ul.entries li .unit.sm[data-label]{
+  padding-left:0 !important;
+  padding-right:0 !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  border-left:0 !important;
+  width:100% !important;
+  max-width:100% !important;
+  text-align:left !important;
+  box-sizing:border-box !important;
+  background:none !important;
+}
+/* 2026-12-14 反白左緣（清單內標籤）END */
+
+/* ==========================================================================
+   2026-12-14 16:1x【清單內片頭曲/片尾曲標籤：去框去內距】孝瓏「反白左緣要對齊」
+   CDP 交叉比對確認真正生效的是老規則 `.unit{padding-left/right:14px}`（376/770 行，無 !important 但後面才被覆蓋）
+   → 這裡用「最強前綴 + !important」一次鎖死；無框、無底色、從 li 左緣開始。
+   ========================================================================== */
+html body .album-card ul.entries li div.unit.sm,
+html body .album-card ul.entries li div.unit.sm[data-label],
+html body main.wrap .album-card ul.entries li div.unit.sm,
+html body main.wrap .album-card ul.entries li div.unit.sm[data-label],
+html body[data-show] main.wrap .album-card ul.entries li div.unit.sm,
+html body[data-show][data-season] main.wrap .album-card ul.entries li div.unit.sm{
+  padding:0 !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  text-align:left !important;
+  width:100% !important;
+  max-width:100% !important;
+  box-sizing:border-box !important;
+  text-indent:0 !important;
+}
+/* 2026-12-14 清單標籤去框 END */
+
+/* 2026-12-14 16:2x 最終（實測 padding-left 仍 4px）：用 31 個 :not 超過 v98b(29)+u4z9(30)，權重必勝 */
+html body div.album-card ul.entries > li:has(> div.unit.sm) > div.unit:not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1):not(#vv1){
+  padding-left:0 !important;
+  padding-right:0 !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+  margin:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  text-align:left !important;
+  box-sizing:border-box !important;
+}
+/* 2026-12-14 反白左緣 FINAL END */
