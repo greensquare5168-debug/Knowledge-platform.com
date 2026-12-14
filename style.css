@@ -6751,3 +6751,11 @@ html body div.album-card ul.entries > li:has(> div.unit) > a.same:not(#zq):not(#
   line-height:24px !important; font-size:16px !important;
 }
 /* 2026-12-14 標題一行曲名一行 收尾 END */
+/* 2026-12-14 16:4x【標題文字左緣要與曲名對齊】孝瓏 16:43
+   現況：標題 div.unit 被我上一輪加了 padding 6px → 文字左緣 181.5，曲名 175.5（差 6px）。
+   修法：標題左右 padding 歸零，文字左緣＝列左緣＝曲名左緣。 */
+html body div.album-card ul.entries > li:has(> div.unit) > div.unit:not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq):not(#zq){
+  padding:0 !important;
+  text-indent:0 !important;
+}
+/* 2026-12-14 標題左緣對齊 END */
