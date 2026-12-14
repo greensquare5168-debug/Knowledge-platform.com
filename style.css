@@ -6339,6 +6339,21 @@ html body .album-card ul.entries > li > a.same{
    修法：清單內的 div.unit / div.unit.sm 一律「無框、無內距、文字左緣 0」，
         與曲名 a、括號 span.lbl 同一條左線；曲名側不再加 padding-left。
    ========================================================================== */
+/* 2026-12-14 15:12 孝瓏「片尾曲三字左側反白沒對齊其它行」：
+   v95c/v96d 兩條 :not×26 的高權重規則還會把 padding 塞回來（labPad 實測 4px），
+   這裡用「html body main.wrap … div.unit.sm[data-label]」再拉一層，硬鎖 padding 0。 */
+html body main.wrap .album-card ul.entries > li > div.unit[data-label],
+html body main.wrap .album-card ul.entries > li > div.unit.sm[data-label]{
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:none !important;
+  text-align:left !important;
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:none !important;
+}
 html body .album-card ul.entries > li > div.unit,
 html body .album-card ul.entries > li > div.unit.sm{
   display:block !important;
