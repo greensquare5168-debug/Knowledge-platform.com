@@ -6299,3 +6299,25 @@ html body .album-card ul.entries > li > a.same{
   position:static !important;
 }
 /* 2026-12-14 曲目列版面 END */
+
+/* ==========================================================================
+   2026-12-14 14:3x【作品頁「片尾曲／片頭曲」標籤框左緣對齊】孝瓏 12/14 14:27
+   問題：li.r-outro 內的 div.unit.sm 被套成「小標籤框」＝寬度只包住文字＋內距 4px 14px，
+        所以框沒有整條滿寬、框內文字「片」比下方曲名「Coconut...」更靠右約 14px。
+   修法：清單內的標籤框（li > div.unit）一律改成整條滿寬 24px、內距左右 4px，
+        框內文字左緣與下方曲名左緣同一條線（兩者都 4px）。
+   ========================================================================== */
+html body .album-card ul.entries > li > div.unit{
+  width:100% !important;
+  max-width:none !important;
+  box-sizing:border-box !important;
+  padding-left:4px !important;
+  padding-right:4px !important;
+  text-align:left !important;
+  border-radius:0 !important;
+}
+html body .album-card ul.entries > li > a:not(.same),
+html body .album-card ul.entries > li > span.lbl{
+  padding-left:4px !important;
+}
+/* 2026-12-14 片尾曲標籤左緣對齊 END */
