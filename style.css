@@ -6523,3 +6523,38 @@ html body div.album-card ul.entries > li:has(> div.unit.sm) > div.unit:not(#vv1)
   box-sizing:border-box !important;
 }
 /* 2026-12-14 反白左緣 FINAL END */
+
+/* ==========================================================================
+   2026-12-14 15:3x【反白不要重疊、不要間隙】孝瓏 15:22
+   現況實測：每個 li 高 24、上下 margin 0、padding 0 → 行與行本來就無縫（gaps 全 0）。
+   但標籤框 div.unit.sm 仍帶 height:24 + overflow:hidden，字墨若超出會被切；
+   選取反白以「文字行盒」為單位，若行盒高 < 字級×1 就會上下互切（重疊感）。
+   修正：清單內所有列一律 line-height 24px、font-size 16px（與盒高同），
+        文字行盒填滿整列 → 反白相鄰不重疊也不留縫。
+   ========================================================================== */
+/* li 本體維持 line-height:0（框+曲名同一列時才不會多出行盒）；只把「內含文字的節點」設 24 */
+html body .album-card ul.entries > li > div.unit,
+html body .album-card ul.entries > li > div.unit.sm,
+html body .album-card ul.entries > li > a:not(.same),
+html body .album-card ul.entries > li > span.lbl,
+html body .album-card ul.entries > li > span.role{
+  line-height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  height:24px !important;
+  font-size:16px !important;
+}
+html body .album-card ul.entries > li > div.unit.sm{
+  overflow:hidden !important;
+  vertical-align:middle !important;
+  display:block !important;
+}
+html body .album-card ul.entries > li > a.same{
+  line-height:24px !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  display:inline-block !important;
+  vertical-align:top !important;
+}
+/* 2026-12-14 反白無縫 END */
