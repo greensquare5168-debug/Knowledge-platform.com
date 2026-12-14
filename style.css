@@ -6218,6 +6218,37 @@ html body div.album-card ul.entries > li:has(> div.unit.sm) > a.same:not(#v98e):
      · 片頭曲/片尾曲/廣告後片段框（div.unit）= 整條 24px，左緣與其他行同一條線
      · 曲名 a + 括號 span.lbl + ↗ a.same = 同一行 24px，過長用省略號（不換行、不疊字）
    ========================================================================== */
+/* 2026-12-14 14:40 孝瓏「不加框了，文字左側要對齊其它」：
+   片頭曲/片尾曲/標題 的 .role 之前是一顆小標籤（有 padding 2px 7px + 邊框），
+   框內的「片」被內距推右 7px，左緣比下面曲名凸出。現在拿掉框，只留文字，
+   左緣歸零（0px），與下面曲名/括號同一條線；右側留 8px 與曲名隔開。 */
+html body .album-card ul.entries > li > span.role{
+  display:inline-block !important;
+  width:auto !important;
+  max-width:none !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  font-size:16px !important;
+  font-weight:400 !important;
+  color:#5b6b80 !important;
+  background:none !important;
+  border:0 !important;
+  border-radius:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+  vertical-align:top !important;
+  float:none !important;
+  white-space:nowrap !important;
+}
+/* .role 後（曲名之前）統一留 8px 間距，用偽元素撐開，不動 li 左右留白 */
+html body .album-card ul.entries > li > span.role::after{
+  content:"";
+  display:inline-block;
+  width:8px;
+}
 html body .album-card ul.entries > li{
   display:block !important;
   height:auto !important;
