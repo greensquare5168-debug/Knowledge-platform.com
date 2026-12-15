@@ -127,7 +127,10 @@ SHOW_ORDER = {
     'yoyotv': ['yoyo點點名', '超級總動員', '黑蕉fun輕鬆', '大頭小狀元', '健康即時通',
                'yoyo嘻遊記', 'yoyo童話世界', '料理甜甜圈', '阿迪牯遊客記', '科學偵探團',
                '好好玩自然', '原來如此食物的由來', '就是要play', 'sosm大樂隊', '原來如此客語教學'],
-    '巧連智': ['低年級版', '中年級版', '成長版', '學習版', '巧連智abc bubbles', '奇酷網'],
+    # 2026-12-15 孝瓏（Twilight Waltz 曲目頁）：巧連智使用公司裡的次序要照
+    #   巧連智/index.html 的實際 a.row 次序（abc-bubbles → 寶寶版 → 幼幼版 → 快樂版 → 成長版 → 學習版 → 低年級版 → 中年級版 → 奇酷網）
+    #   ⚠ 2026-12-15 教訓（同 yoyotv）：這張手寫表只是 fallback；主排序是 build_rank() 實走使用公司的 RANK。
+    '巧連智': ['abc-bubbles', '寶寶版', '幼幼版', '快樂版', '成長版', '學習版', '低年級版', '中年級版', '巧連智奇酷網'],
 }
 # 節目別名 → 併入同一個節目（排序時視為同一節目）
 SHOW_MERGE = {
@@ -237,8 +240,16 @@ def tile_key(li):
         except Exception:
             show_rank = '9' * 4
         rk = (str(10 ** 9).zfill(8) if r is None else str(r).zfill(8))
-        return (0, str(br), show_rank, _natural(show or ''), rk,
-                str(_episode_no(txt)).zfill(8), _natural(txt), txt)
+        # 2026-12-15 孝瓏（Twilight Waltz 曲目頁：使用公司裡的巧連智是先快樂版再成長版）
+        #   RANK（實走使用公司頁的順序）才是正本 → 有 RANK 就先用 RANK 當第二層鍵；
+        #   手寫 SHOW_ORDER 只在「兩者都認不到 RANK」時當 fallback。
+        #   （巧連智 快樂版 2102 < 成長版 2127；之前 show_rank 用手寫表把成長版排前面 → 錯）
+        if r is not None and brand in ('巧連智',):
+            show_key = rk
+        else:
+            show_key = show_rank
+        return (0, str(br), show_key, (show_rank if show_key == rk else _natural(show or '')),
+                rk, str(_episode_no(txt)).zfill(8), _natural(txt), txt)
     # 完全認不出 → 最後
     return (1, '99', '', '9' * 8, '9' * 8, _natural(txt), txt)
 

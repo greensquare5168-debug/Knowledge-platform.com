@@ -7182,3 +7182,48 @@ html body main.wrap .album-card > .adsec:not(#v376):not(#v376):not(#v376):not(#v
   padding-bottom:0 !important;
 }
 /* 2026-12-15 廣告後片段 貼齊空行(v376) END */
+
+/* ==== 2026-12-15 18:3x【孝瓏：「USO-800 Race Machine 曲目頁文字超出白色區域了，應該滿一行就下一行繼續」】
+   現況：dl-music 舊格式頁（13 頁，jpx-pro-vol4/vol5）的「使用作品」列結構是
+        <li><span class="u4line"><a>曲名</a><span class="lbl">（括號）</span></span></li>
+        父層 ul.entries > li 被 2026-12-14 曲目列版面鎖成
+          height:24px / max-height:24px / white-space:nowrap
+        而 span.u4line 又被通用 span 規則鎖成 display:inline-block + height:24px
+        → 長曲名（例：USO-800 第 8 列「巧連智低年級版 … 奇妙大自然 遊戲3」）
+          算成 1077px 單行 → 衝出白色卡片右緣（卡片右緣 965 / li 只有 899）。
+   修法：u4line 那幾列不要 nowrap、不要固定 24px 高
+        → li / span.u4line 解 nowrap、height:auto；span.u4line 改 display:block（獨佔整欄才真的換行）
+        → 內部曲名 a 與括號 span.lbl 也解 nowrap / 鎖死的 24px 高，滿一行自然折到下一行
+        → 不動「括號才換行」那系列 v378/v379（它們選擇器是 li:has(>span.lbl)，這 13 頁的 lbl 在 u4line 裡面，不會被選到）
+   權重：80 個 :not(#v381) 壓過前面所有規則（最高 24 個）。 */
+html body .album-card ul.entries > li:has(> span.u4line):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381){
+  height:auto !important;
+  min-height:24px !important;
+  max-height:none !important;
+  white-space:normal !important;
+}
+html body .album-card ul.entries > li > span.u4line:not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381){
+  display:block !important;
+  width:auto !important;
+  max-width:100% !important;
+  height:auto !important;
+  min-height:24px !important;
+  max-height:none !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  line-height:24px !important;
+}
+html body .album-card ul.entries > li > span.u4line > a:not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381),
+html body .album-card ul.entries > li > span.u4line > span.lbl:not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381):not(#v381){
+  display:inline !important;
+  width:auto !important;
+  max-width:none !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  line-height:24px !important;
+}
+/* 2026-12-15 u4line 長曲名換行(v381) END */
