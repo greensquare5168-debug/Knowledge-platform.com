@@ -7434,3 +7434,14 @@ body[data-show="大頭小狀元"] .album-card .unit[data-label^="狀元小常識
   display:none !important;
 }
 /* 2026-12-15 22:5x 狀元小常識 撤 ::before 佔位(v389c) END */
+
+/* ==== 2026-12-15 23:0x【孝瓏：「Bassooner Or Later 曲目頁 巧連智奇酷網 e學百分百 語文養成館 快樂閱讀館 生花妙筆劇場 沒顯示完整」】
+   真因：檔內舊規則 `html body .album-card ul.entries > li > a:not(.same){max-width:55%}`
+        （906px×55%=498px）→ 長標題（507px）在 a 內被 text-overflow:ellipsis 切掉，尾字看不到。
+   修法：曲目頁的「使用作品」清單（ul.entries）裡的 a 一律放寬 max-width:100%（不再 55% 砍半），
+        標題較長時照樣單行顯示（ul.entries 本身 nowrap），只有超過整欄寬才 ellipsis。
+   權重：80 個 :not(#v390)。 */
+html body .album-card ul.entries > li > a:not(.same):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390):not(#v390){
+  max-width:100% !important;
+}
+/* 2026-12-15 23:0x 曲目頁 使用作品 標題被裁切修(v390) END */
