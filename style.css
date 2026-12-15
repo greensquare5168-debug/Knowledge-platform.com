@@ -7090,6 +7090,14 @@ html body .album-card div.blankline:not(#v373):not(#v373):not(#v373):not(#v373):
   white-space:nowrap !important;
   overflow:hidden !important;
 }
+/* 2026-12-15 17:3x【孝瓏：「空行的反白只要左側有就行，不需要整行」→ 撤掉 v373 的整行撐寬】
+   v373 用 word-spacing:902px 讓 nbsp 選取範圍變整行 906px；現在改回只留左側那條（nbsp 本身寬度）。 */
+html body .album-card li.blankline:not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377),
+html body .album-card div.blankline:not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377):not(#v377){
+  word-spacing:normal !important;
+  white-space:normal !important;
+}
+/* 2026-12-15 空行反白只留左側(v377) END */
 /* 2026-12-15 空行反白撐滿整列(v373) END */
 /* ==== 2026-12-15 11:0x【孝瓏：「青色色條和白色描邊，也一起去掉」→ 全 27 頁「狀元小常識」】
    範圍：全站 27 頁 YOYO小狀元／大頭小狀元 的「狀元小常識」標題列（含直排輪分類那頁）。
