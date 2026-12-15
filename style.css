@@ -7338,6 +7338,25 @@ html body .album-card .unit[data-label="台北市環保局 內湖區清潔隊 �
 html body .album-card .unit:not(.sm):not(.ad):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385){
   padding-left:0 !important;
   padding-right:0 !important;
-  line-height:28px !important;
+  line-height:30px !important;
+  height:30px !important;
+  min-height:30px !important;
+  max-height:30px !important;
 }
 /* 2026-12-15 21:36 對齊與反白(v385) END */
+
+/* ==== 2026-12-15 21:44【孝瓏：「反白重疊到了，都是空行和大標題中間的地方」】
+   實測：大框 20px 字、line-height 28px → Range 字墨 rect 高 29px、上緣超出盒頂 1px（topDelta -1）
+        → 選取時那 1px 墨壓到上方空行的反白（=重疊）。v385 的 30px 沒生效（被 v365「直排標題 24px 盒」系列壓過 → 實測仍 28）。
+   修法：大框 行盒/盒高一律 30px（20px 字墨 29px + 上下各 0.5px），Range rect 29px 落在盒內 → 反白不超出、與上下相鄰空隙 0。
+   權重：80 個 :not(#v386) 壓過 v385（80）之前的所有規則。
+   ⚠️ 相對位置：本文區塊必須是 style.css 最後一個大框規則（v385 之後）。 */
+html body .album-card .unit:not(.sm):not(.ad):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386):not(#v386){
+  line-height:30px !important;
+  height:30px !important;
+  min-height:30px !important;
+  max-height:30px !important;
+  padding-top:0 !important;
+  padding-bottom:0 !important;
+}
+/* 2026-12-15 21:44 大框行盒 30px 修反白重疊(v386) END */
