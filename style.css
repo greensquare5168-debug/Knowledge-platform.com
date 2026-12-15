@@ -7043,3 +7043,20 @@ body[data-show="大頭小狀元"] .unit[data-label="狀元小常識 直排輪分
   paint-order:stroke fill !important;
 }
 /* 2026-12-15 無敵風火輪 狀元小常識 黑字(v370) END */
+
+/* ==== 2026-12-15 10:3x【孝瓏：狀元小常識「白描邊殘留」→ 去描邊，文字保留】
+   症狀：標題「狀元小常識」五字仍帶 -webkit-text-stroke:3px #ffffff 白邊（v367 已把字填黑，
+   但白描邊還在 → 字外仍有一圈白框）；「【直排輪分類】」後的括號字也帶白邊。
+   要求：去掉描邊（stroke 0 + 不畫 outline），只留文字本身（黑字）。
+   ⚠️ 權重必須壓過前面 70 個 :not(#v370) 區塊 → 用 71 個 :not(#v371)。 */
+body[data-show="大頭小狀元"] .unit[data-label="狀元小常識 直排輪分類"] .zy:not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371){
+  color:#111111 !important;
+  -webkit-text-fill-color:#111111 !important;
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
+  paint-order:normal !important;
+}
+body[data-show="大頭小狀元"] .unit[data-label="狀元小常識 直排輪分類"]:not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371):not(#v371){
+  -webkit-text-stroke:0 !important;
+}
+/* 2026-12-15 無敵風火輪 狀元小常識 去白描邊(v371) END */
