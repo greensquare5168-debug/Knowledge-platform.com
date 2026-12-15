@@ -7031,3 +7031,15 @@ html body .album-card div.blankline:not(#v369):not(#v369):not(#v369):not(#v369):
   height:0 !important; width:0 !important;
 }
 /* 2026-12-15 空行反白（真反白）END */
+
+/* ==== 2026-12-15 10:1x【孝瓏：大頭小狀元 第2季第02集 無敵風火輪「狀元小常識」五字變白色 → 改黑字】
+   真因：12/14 加的規則只寫 color + -webkit-text-fill-color + -webkit-text-stroke:3px #ffffff，
+   但沒有 paint-order:stroke fill → Chrome 先畫 fill 再畫 3px 白描邊蓋在字面上 →
+   16px 字被 3px 白邊蓋到整顆變白。補 paint-order:stroke fill（描邊在後、字面在上）＋描邊縮 2px。 */
+body[data-show="大頭小狀元"] .unit[data-label="狀元小常識 直排輪分類"] .zy:not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370):not(#v370){
+  color:#111111 !important;
+  -webkit-text-fill-color:#111111 !important;
+  -webkit-text-stroke:2px #ffffff !important;
+  paint-order:stroke fill !important;
+}
+/* 2026-12-15 無敵風火輪 狀元小常識 黑字(v370) END */
