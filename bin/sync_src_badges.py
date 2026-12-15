@@ -42,6 +42,7 @@ HOST_BADGE = [
     ('reliable-source.co.uk', 'rsm-logo.png', 'Reliable Source Music'),
     ('musicforproductions.com', 'mfp-logo.png', 'Music for Productions'),
     ('apmmusic.com', 'apm-logo.png', 'APM Music'),
+    ('masterclass.sourceaudio.com', 'mc-mark.png', 'Music Masterclass'),
     ('cssmusic.com', 'sourceaudio.png', 'SourceAudio'),
     ('extrememusic.com', 'xtr-logo.png', 'Extreme Music'),
     ('upright-music.dk', 'upr-logo.png', 'Upright Music'),
@@ -65,6 +66,20 @@ HOST_BADGE = [
     ('groove-musicsearch.com', 'grv-logo.png', 'Groove Music Library'),
 ]
 # 沒有專屬徽章圖、但頁面品牌有品牌圖的（依資料夾 publisher 名稱）
+PUB_ALIAS = {
+    'kpm': ('kpm.png', 'KPM'),
+    'parry': ('parry.png', 'Parry Music'),
+    'atmosphere': ('atmosphere.png', 'Atmosphere Music'),
+    'selected-sound': ('selected-sound.png', 'Selected Sound'),
+    'blue-dot': ('blue-dot.png', 'Blue Dot Music'),
+    'sound-ideas': ('sound-ideas.png', 'Sound Ideas'),
+    'cpm': ('cpm.png', 'CPM Music'),
+    'fontana': ('fontana.png', 'Fontana Music'),
+    'x-series': ('x-series.png', 'X-Series'),
+    'mastersource': ('mastersource.png', 'Master Source'),
+    'hibou': ('hibou.png', 'Hibou Music'),
+    'bruton': ('bruton.png', 'Bruton Music'),
+}
 PUB_BADGE = {
     'bigin': ('bigin-badge.png', 'BIGIN Music'),
     'deneb-records': ('echo-logo.png', 'Echo Music Library'),
@@ -93,13 +108,37 @@ def resolve(dp, href):
 
 
 def src_of(p):
-    """回傳 ('yt', None) / ('site', host) / ('none', None)"""
+    """回傳 ('yt', None) / ('site', host) / ('none', None)
+
+    2026-12-15 孝瓏：「只要曲目頁網址是那個網站就顯示」
+    → 以「視窗 iframe 的網域」為準：youtube.com → YT 徽章；其他網域 → 該站徽章
+      （曲目頁仍有 ytframe 但 iframe 指向 apmmusic.com 的，算 APM，不算 YouTube）
+    """
     try:
         s = open(p, encoding='utf-8', errors='ignore').read()
     except Exception:
         return ('none', None)
     if 'youtube.com/embed' in s:
         return ('yt', None)
+    m = re.search(r'<div class="srccap">來源網站：([^ <（]+)', s)
+    if m:
+        name = m.group(1).strip()
+        if '.' in name:          # 是網域
+            return ('site', name)
+        # 來源名稱不是網域（例 "Music Masterclass"）→ 取旁邊 winlink 的網域
+        w = re.search(r'winlink" href="https?://([^/"]+)', s)
+        if w:
+            return ('site', w.group(1))
+        return ('site', name)
+    m = re.search(r'<div class="srcframe"[^>]*><iframe[^>]*src="https?://([^/"]+)', s)
+    if m:
+        return ('site', m.group(1))
+    # 只有 ytframe 但裡面不是 YouTube（很久以前的頁面把官網 iframe 塞在 ytframe）→ 看 iframe 網域
+    for mm in re.finditer(r'<iframe[^>]*src="https?://([^/"]+)', s):
+        h = mm.group(1).lower()
+        if h.endswith('youtube.com') or h.endswith('youtube-nocookie.com'):
+            return ('yt', None)
+        return ('site', h)
     m = re.search(r'<div class="srccap">來源網站：([^ <（]+)', s)
     if m:
         return ('site', m.group(1).strip())
@@ -113,6 +152,9 @@ def badge_for(kind, host, pub):
     if kind == 'yt':
         return ('yt-logo.png', 'YouTube')
     if kind != 'site':
+        if kind == 'none':
+            # 曲目頁沒視窗 → 用品牌自己的圖（孝瓏 2026-12-15：全站同品牌同徽章）
+            return PUB_ALIAS.get(pub)
         return None
     h = (host or '').lower()
     for key, fn, title in HOST_BADGE:
