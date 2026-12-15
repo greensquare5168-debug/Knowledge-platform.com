@@ -7091,3 +7091,26 @@ html body .album-card div.blankline:not(#v373):not(#v373):not(#v373):not(#v373):
   overflow:hidden !important;
 }
 /* 2026-12-15 空行反白撐滿整列(v373) END */
+/* ==== 2026-12-15 11:0x【孝瓏：「青色色條和白色描邊，也一起去掉」→ 全 27 頁「狀元小常識」】
+   範圍：全站 27 頁 YOYO小狀元／大頭小狀元 的「狀元小常識」標題列（含直排輪分類那頁）。
+   - 青色色條＝ ::before（#00d8fc）＋ 白色虛線框 ::after → content:none／display:none 關掉
+   - 白色描邊＝ .zy 的 -webkit-text-stroke:3px #fff（紅字白邊）→ stroke 0、文字色回原樣（.zy 維持紅字 #e84045，其餘維持 #2b3648）
+   - 權重：舊規則最高 71 個 :not → 這條用 75 個 :not(#v374) 壓過 */
+html body[data-show="大頭小狀元"][data-season] .album-card .unit[data-label^="狀元小常識"]:not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374)::before,
+html body[data-show="大頭小狀元"][data-season] .album-card .unit[data-label^="狀元小常識"]:not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374):not(#v374)::after{
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  border:none !important;
+}
+html body[data-show="大頭小狀元"][data-season] .album-card .unit[data-label^="狀元小常識"],
+html body[data-show="大頭小狀元"][data-season] .album-card .unit[data-label^="狀元小常識"] .zy{
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
+  paint-order:normal !important;
+}
+html body[data-show="大頭小狀元"][data-season] .album-card .unit[data-label^="狀元小常識"] .zy{
+  color:#e84045 !important;
+  -webkit-text-fill-color:#e84045 !important;
+}
+/* 2026-12-15 狀元小常識 全站去色條＋白描邊(v374) END */
