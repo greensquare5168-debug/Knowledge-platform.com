@@ -7360,3 +7360,21 @@ html body .album-card .unit:not(.sm):not(.ad):not(#v386):not(#v386):not(#v386):n
   padding-bottom:0 !important;
 }
 /* 2026-12-15 21:44 大框行盒 30px 修反白重疊(v386) END */
+
+/* ==== 2026-12-15 22:1x【孝瓏：「我發現有些文字多了描邊，請把描邊刪掉，文字要全黑」】
+   範圍：作品頁標題框 .unit（含其內 span/子元素）→ 一律 -webkit-text-stroke:0、text-shadow:none、color:#111111。
+   為何有描邊：大頭小狀元各季的舊配色規則（style.css 138–216 行）給 .unit 加了 -webkit-text-stroke:3px #fff/#111
+        （如 大頭、香蕉哥哥、台北市環保局…、狀元小常識、接待達人…）當色框配色的一環；
+        v383 以後字級/盒高改過，色框已不在，留下描邊。
+   修法：全站 .unit 與其子元素文字色 #111（純黑）、描邊 0、text-shadow none、paint-order normal。
+        清潔隊員那格 .blk 已是 #111；此規則對其為 no-op。
+   權重：80 個 :not(#v387) 在檔尾，壓過所有舊配色規則（最高 71 個）。 */
+html body .album-card .unit:not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387),
+html body .album-card .unit:not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387):not(#v387) *{
+  -webkit-text-stroke:0 !important;
+  -webkit-text-fill-color:#111111 !important;
+  color:#111111 !important;
+  text-shadow:none !important;
+  paint-order:normal !important;
+}
+/* 2026-12-15 22:1x 作品頁標題文字全黑無描邊(v387) END */
