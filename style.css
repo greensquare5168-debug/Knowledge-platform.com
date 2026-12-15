@@ -7126,3 +7126,14 @@ html body .album-card .unit[data-label^="狀元小常識"] .zy:not(#v375):not(#v
   text-shadow:none !important;
 }
 /* 2026-12-15 狀元小常識 黑字(v375) END */
+
+/* ==== 2026-12-15 17:1x【孝瓏：「還是沒有貼齊」→ .adsec.pre 底部 12px 內距吃掉空行反白】
+   真因：.adsec 有 padding:0 0 12px（style.css 166/560 行）。
+       不重算 padding 之前，.adsec.pre 最後一個空行（li.u4-before-unit.blankline）下緣 1183.4，
+       接著「廣告後片段」.adsec 的上緣 1195.4 → 中間空出 12px，選取反白就有白縫。
+   修法：把 .adsec 的 bottom 內距歸 0（全裝置），空行反白下緣就直接貼上「廣告後片段」反白上緣。
+   ※ 已存在的 健康即時通 頁面本來就以 body[data-show="健康即時通"] 把 padding-bottom 歸 0（1538 行）。 */
+html body main.wrap .album-card > .adsec:not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376):not(#v376){
+  padding-bottom:0 !important;
+}
+/* 2026-12-15 廣告後片段 貼齊空行(v376) END */
