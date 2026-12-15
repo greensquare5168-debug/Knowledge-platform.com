@@ -7074,3 +7074,20 @@ html body[data-show="大頭小狀元"] .album-card .unit[data-label="狀元小�
   border:none !important;
 }
 /* 2026-12-15 無敵風火輪 狀元小常識 去顏色線(v372) END */
+
+/* ==== 2026-12-15 10:5x【孝瓏：廣告後片段的反白與上面的空行的反白要貼齊、沒有間隙、不重疊】
+   現象：選取跨過 li.blankline（內容只有 1 個 &nbsp;）時，Chrome 只把 nbsp 的「字墨寬」
+   （3.59px）畫成反白 → 空行那列只有左邊 7px 一小條，看起來和上面／下面（廣告後片段）
+   的反白中間有白隙。
+   做法：空行仍是 24px 一行（不改文字內容、不改高度），把 nbsp 的「字距」撐到整行寬：
+   word-spacing = 容器寬 − nbsp 本身寬 → 選取範圍就變成整列 906px 寬的長條，
+   上緣＝上一列反白底緣、下緣＝廣告後片段反白上緣，恰好貼齊、不重疊。
+   ※ 以 16px 字級（nbsp 3.59px）、欄寬 906px 量得 902px；窄螢幕／其他寬度會略差幾 px
+     （多出部分由 overflow:hidden 收掉，不會撞到旁邊）。 */
+html body .album-card li.blankline:not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373),
+html body .album-card div.blankline:not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373):not(#v373){
+  word-spacing:902px !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+}
+/* 2026-12-15 空行反白撐滿整列(v373) END */
