@@ -7098,6 +7098,43 @@ html body .album-card div.blankline:not(#v377):not(#v377):not(#v377):not(#v377):
   white-space:normal !important;
 }
 /* 2026-12-15 空行反白只留左側(v377) END */
+/* ==== 2026-12-15 17:4x【孝瓏：「如果太長不要加省略號，一行寫不下的部分就下一行」】
+   現況：曲目列的括號 span.lbl 被 2026-12-14 曲目列版面（line 6299）鎖成
+        max-width:calc(45% - 22px) + white-space:nowrap + overflow:hidden + text-overflow:ellipsis
+        → 太長的括號（例：清潔隊員「（狀元小常識 台灣垃圾車的主題曲？、狀元小常識 保護地球 你也可以做到）」
+          539px > 386px）被裁成「…」。
+   修法：改回換行、不要省略號（white-space:normal / overflow:visible / text-overflow:clip），
+        max-width 放開成 100%（讓括號自成一行的情況下仍可換行；高度 auto）。
+   權重：80 個 :not(#v378) 壓過上面那條（權重 22）。 */
+html body .album-card ul.entries > li > span.lbl:not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378):not(#v378) {
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  max-width:100% !important;
+  width:auto !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  line-height:24px !important;
+}
+/* 2026-12-15 17:5x 追修（v379）：inline-block 的 span.lbl 的 shrink-to-fit 寬度會卡在「前一個 inline 元素
+   (曲名 a) 之後的剩餘寬度」→ 文字 539 > 385 時仍被壓成 385 但 white-space 已 normal，
+   該情境下「不會出現省略號、文字會自動換到下一行」需把 lbl 改 block（獨佔一行 906px）。 */
+
+/* 2026-12-15 17:6x（v380）：實測顯示 539px 文字 < 906px 欄寬 → 只要把它放成 block，
+   文字會自動落在同一行（不會被省略）；真正超過 906 的文字會自然折到第二行。
+   長括號（lbl.width > 45%）時才 block，短括號維持 inline-block 跟在曲名後面。 */
+/* 2026-12-15 17:5x 追修（v379）：inline-block 的 span.lbl 即使 max-width:100% 也只會單行（斷行點不足）→
+   改 display:block（獨佔自己一行，可用寬度 906px 才真的換行）；li 需 height:auto 才能長高。 */
+html body .album-card ul.entries > li:has(> span.lbl):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379):not(#v379) {
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  white-space:normal !important;
+}
+/* 2026-12-15 括號換行(v379) END */
+/* 2026-12-15 括號太長要換行不要省略號(v378) END */
+
 /* 2026-12-15 空行反白撐滿整列(v373) END */
 /* ==== 2026-12-15 11:0x【孝瓏：「青色色條和白色描邊，也一起去掉」→ 全 27 頁「狀元小常識」】
    範圍：全站 27 頁 YOYO小狀元／大頭小狀元 的「狀元小常識」標題列（含直排輪分類那頁）。
