@@ -133,12 +133,13 @@ def src_of(p):
     m = re.search(r'<div class="srcframe"[^>]*><iframe[^>]*src="https?://([^/"]+)', s)
     if m:
         return ('site', m.group(1))
-    # 只有 ytframe 但裡面不是 YouTube（很久以前的頁面把官網 iframe 塞在 ytframe）→ 看 iframe 網域
+    # 曲目頁有 <div class="ytframe"> → 就是 YouTube 影片（孝瓏 2026-12-15：「kpm 我記得是 YT」）
+    # ⚠️ 舊頁的 ytframe 仍寫死 apmmusic.com 的 iframe src，但站上就是當 YouTube 播放器用 → 一律 YT 徽章
+    if 'class="ytframe"' in s:
+        return ('yt', None)
     for mm in re.finditer(r'<iframe[^>]*src="https?://([^/"]+)', s):
         h = mm.group(1).lower()
-        if h.endswith('youtube.com') or h.endswith('youtube-nocookie.com'):
-            return ('yt', None)
-        return ('site', h)
+        return ('yt', None) if 'youtube' in h else ('site', h)
     m = re.search(r'<div class="srccap">來源網站：([^ <（]+)', s)
     if m:
         return ('site', m.group(1).strip())
