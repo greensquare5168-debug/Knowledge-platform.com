@@ -7227,3 +7227,53 @@ html body .album-card ul.entries > li > span.u4line > span.lbl:not(#v381):not(#v
   line-height:24px !important;
 }
 /* 2026-12-15 u4line 長曲名換行(v381) END */
+
+/* ==== 2026-12-15 20:39【孝瓏：「另外 yt 連結以外的窗口要跟 yt 窗口一樣大，而且共用窗口，除連結不同」】
+   現況：.srcframe 有 clamp(420px,64vh,700px) / 695px / data-nofit 420px / 行內 style height 等多套高度，
+        而且 app.js fitSrc() 會依內容寬度再算一次高度 → 各頁大小不一。
+   修法：非 YT 來源視窗（.srcframe / .srcwin / .srcimg）一律「跟 .ytframe 一樣大」：
+        width:100%; aspect-ratio:16/9; border-radius:10px
+        與 ytframe 相同的 iframe 定位（position:absolute; inset:0; width:100%; height:100%）
+        JS 端（app.js）fitSrc/fitWin 只在有 srcwin/fit 時跑，這條 CSS 權重壓過它們設的行內樣式。
+   權重：80 個 :not(#v382) 壓過所有舊規則與行內樣式。 */
+html body .album-card .srcframe:not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382){
+  position:relative !important;
+  display:block !important;
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:16/9 !important;
+  background:#fff !important;
+  border:1px solid #e3ecf3 !important;
+  border-radius:10px !important;
+  overflow:hidden !important;
+  margin:6px 0 26px !important;
+  min-height:0 !important;
+  max-height:none !important;
+}
+html body .album-card .srcframe:not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382) iframe{
+  position:absolute !important;
+  inset:0 !important;
+  top:0 !important;
+  left:0 !important;
+  width:100% !important;
+  height:100% !important;
+  border:0 !important;
+  background:#fff !important;
+  transform:none !important;
+}
+/* 同時把 .srcwin / .srcimg 也對齊 yt 視窗尺寸（同一個框） */
+html body .album-card .srcwin:not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382){
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:16/9 !important;
+  border-radius:10px !important;
+  overflow:hidden !important;
+}
+/* 手機版也一樣（原本 @media 會把 srcframe 壓成 clamp(260,48vh,430)） */
+@media (max-width:860px){
+  html body .album-card .srcframe:not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382):not(#v382){
+    height:auto !important;
+    aspect-ratio:16/9 !important;
+  }
+}
+/* 2026-12-15 非 YT 視窗對齊 yt 尺寸(v382) END */
