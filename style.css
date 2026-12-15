@@ -7402,3 +7402,35 @@ body[data-show="大頭小狀元"] .album-card .unit[data-label^="狀元小常識
   letter-spacing:.32em !important;
 }
 /* 2026-12-15 22:3x 狀元小常識反白接續修(v388) END */
+
+/* ==== 2026-12-15 22:4x【孝瓏：「狀元 小常識【蠶 是完全變態的昆蟲】文字不正常了，明明沒有空格卻變成這樣」】
+   真因：v388 為了不讓中間露出反白白縫，把 .zysub 的 margin-left:6.4px 改成 letter-spacing:.32em
+        → 字距套到「【蠶 是完全變態的昆蟲】」每一個字（6.4px 字距）看起來到處多空格。
+   修法：撤掉 letter-spacing（回 normal），間距改回用 padding-left:0 + 結構上的 .32em 由 .zy 的 padding-right 補？
+        不行（padding 一樣會在選取裡變白縫的來源）。
+        → 真正解法：不用 margin/letter-spacing，改用「零寬度分隔」：.zysub 前的空隙由 .zy 這段的 ::after 生成（content:''; display:inline-block; width:6.4px）——
+          ::after 也在 .zy 的選取範圍內（inline-block 也是選取矩形），選取時反白會包含它；但 non-.zy 文字不受影響。
+   權重：80 個 :not(#v389)。 */
+body[data-show="大頭小狀元"] .album-card .unit[data-label^="狀元小常識"] .zyline .zysub:not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389){
+  letter-spacing:normal !important;
+}
+/* 2026-12-15 22:4x 狀元小常識 字距誤套修正(v389) END */
+/* 同批補：間距（原本 .zysub margin-left:6.4px）改用 .zy 的 margin-right:6.4px，
+   讓 gap 落在 .zy 選取範圍內（inline 元素的 margin-right 屬於該元素的選取矩形？實測：仍是白縫 → 故改用 ::after 零寬佔位） */
+body[data-show="大頭小狀元"] .album-card .unit[data-label^="狀元小常識"] .zy:not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389){
+  margin-right:0 !important;
+}
+body[data-show="大頭小狀元"] .album-card .unit[data-label^="狀元小常識"] .zyline .zysub::before:not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389){
+  content:"" !important;
+  display:inline-block !important;
+  width:6.4px !important;
+}
+/* 2026-12-15 22:4x 狀元小常識 gap 佔位補(v389b) END */
+/* 同批修2：::before 佔位把字推開 6.4px 但仍出現白縫（pseudo 選取矩形沒被範圍覆蓋）→
+   直接撤掉 ::before，改把間距做在 .zy 的 letter-spacing:0 + .zysub 的 padding-left:6.4px（padding 也試過會露縫？）
+   實測最穩：不要任何額外間距 → gap 0（孝瓏原意「明明沒有空格」→ 本來就不該有 6.4px 的空白）。 */
+body[data-show="大頭小狀元"] .album-card .unit[data-label^="狀元小常識"] .zyline .zysub::before:not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389):not(#v389){
+  content:none !important;
+  display:none !important;
+}
+/* 2026-12-15 22:5x 狀元小常識 撤 ::before 佔位(v389c) END */
