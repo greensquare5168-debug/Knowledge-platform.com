@@ -7278,7 +7278,7 @@ html body .album-card .srcwin:not(#v382):not(#v382):not(#v382):not(#v382):not(#v
 }
 /* 2026-12-15 非 YT 視窗對齊 yt 尺寸(v382) END */
 
-/* ==== 2026-12-15 21:10【孝瓏：「作品頁的小標題文字大小要跟『曲目 - 作者』一樣；大標題要是小標題的兩倍（像 大頭、香蕉哥哥、職業）」
+/* ==== 2026-12-15 21:16【孝瓏：32px 太大，改 20px】小標題 16px（同曲目列）；大標題 20px
    現況（12/15 晚實測線上）：所有作品頁的 .unit（含 .unit.sm 小框、.unit:not(.sm) 大框）全被壓成 16px
         —— 12/14 v364/v365「直排標題 24px 盒」把 height/line-height/font-size 一律鎖 24/16 壓過大標題的 22px；
            小框 .unit.sm 也是 16px（與「曲目 - 作者」相同）✔，大框則沒回到 22px。
@@ -7289,7 +7289,7 @@ html body .album-card .srcwin:not(#v382):not(#v382):not(#v382):not(#v382):not(#v
    權重：80 個 :not(#v383) 壓過 12/14 v364/v365（22 個）與所有舊規則。
    ⚠️ 只有「作品頁」（h1 是節目/集名，內含 .unit 分組）套；曲目頁/專輯頁沒有 .unit。 */
 html body .album-card .unit:not(.sm):not(.ad):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383){
-  font-size:32px !important;
+  font-size:20px !important;
   line-height:1.3 !important;
   height:auto !important;
   min-height:0 !important;
@@ -7318,7 +7318,7 @@ html body .album-card .unit[data-label="台北市環保局 內湖區清潔隊 �
   color:#111111 !important;
   -webkit-text-fill-color:#111111 !important;
   -webkit-text-stroke:0 !important;
-  font-size:32px !important;
+  font-size:20px !important;
   font-weight:800 !important;
   line-height:1.3 !important;
   padding:0 !important;
