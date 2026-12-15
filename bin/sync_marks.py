@@ -67,8 +67,33 @@ def is_work_page(h):
 
 
 def track_has_usage(h):
+    r"""曲目頁有沒有「使用作品」列。
+
+    2026-12-15 修（USO-800 等 13 頁誤打 ✕ 的原因）：
+      舊寫法只認 `<li><a href="/music-library/...">` → 漏掉兩種實際存在的格式：
+      ① <li><span class="u4line"><a …>  （dl-music jpx-pro-vol4/vol5）
+      ② href 是相對路徑（../../../../yoyotv/…），沒有 /music-library/
+      ③ <ul class="entries"> 裡夾了 <div class="srccap"> 等雜內容，用 <ul>…</ul> 抓不到
+    改法：h1 之後逐個 <li> 看，只要有 <a href>（排除 http/mailto 外連）就算有使用作品。
+    """
     body = h.split('<h1>', 1)[-1]
-    return bool(re.search(r'<li><a href="/music-library/[^"]+">', body))
+    # ① 先看所有 <ul class="entries"> 內容合起來（有人一頁放兩個 ul：ytframe 一個、作品一個 → 不能只抓第一個）
+    scopes = re.findall(r'<ul class="entries">(.*?)(?:</ul>|</script>)', body, re.S)
+    scope = ''.join(scopes)
+    if not scope:
+        # 2026-12-15：有些舊頁沒有 <ul class="entries">，作品 <li> 直接裸放在 <p class="has-no-use"> 之後
+        # （例 arcadia cos-14 的 birthday-party-oswald-rom）→ 退回「h1 之後找 <li><a href=…」的寬鬆寫法
+        scope = body
+    for lm in re.finditer(r'<li[^>]*>', scope):
+        seg = scope[lm.end():]
+        nxt = re.search(r'<li[^>]*>', seg)
+        if nxt:
+            seg = seg[:nxt.start()]
+        for href in re.findall(r'<a href="([^"]+)"', seg):
+            if href.startswith('http') or href.startswith('mailto:'):
+                continue
+            return True
+    return False
 
 
 def cur_mark(seg):
@@ -124,11 +149,12 @@ def main():
 
     tracks, albums, lists = {}, [], []
     for p, h in pages.items():
-        if 'albumhero' in h:
-            albums.append(p)
-        elif 'class="albumartist"' in h:
+        # 2026-12-15：專輯頁（榜單曲目）也有 albumhero＋albumlist → 要先認「曲目頁」（albumartist）
+        if 'class="albumartist"' in h:
             tracks[p] = track_has_usage(h)
-        elif 'albumlist' in h and not _is_brand_branch(p):
+        elif 'albumhero' in h:
+            albums.append(p)
+        if 'albumlist' in h and not _is_brand_branch(p):
             lists.append(p)
 
     # ---- 2. 專輯是否「有使用」＝任一曲目頁有使用 ----
