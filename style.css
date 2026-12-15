@@ -6977,3 +6977,57 @@ html body .album-card ul.entries > li > .srcframe:not(#v366):not(#v366):not(#v36
   margin:6px 0 26px !important;
 }
 /* 2026-12-14 yt 窗口不被 24px 鎖死 v366 END */
+
+/* ==== 2026-12-14 23:2x【孝瓏：大頭小狀元 第2季第02集 無敵風火輪「狀元小常識」文字也要黑字】
+   先前「狀元小常識」五字保持紅字（.unit[data-label^="狀元小常識"] .zy{color:#e84045}），
+   但她要這集的「狀元小常識」也黑字（比照標題其餘黑字）→ 只改這一集。 */
+body[data-show="大頭小狀元"] .unit[data-label="狀元小常識 直排輪分類"] .zy:not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367):not(#v367){
+  color:#111111 !important;
+  -webkit-text-fill-color:#111111 !important;
+  -webkit-text-stroke:3px #ffffff !important;
+}
+/* 2026-12-14 無敵風火輪 狀元小常識 黑字 END */
+
+
+/* ==== 2026-12-15 08:58【孝瓏：「要實行」＝空行反白要出現（全站，含 div.blankline 直排空行）】
+   診斷：昨天 v361~v365 的「空行反白」規則全部只寫給 ul.entries 內的 li.blankline；
+   直排的空行是 <div class="blankline">（不在 ul 內），完全沒被覆蓋 →
+   Range 只有 3.6px 寬的細條（&nbsp; 字寬）、其餘 24px 大片留白＝她截圖看到的「空行反白不見」。
+   修法：div.album-card > .blankline 給 24px 塊 + ::before 填滿整列寬（與 li.blankline 同款）。 */
+html body .album-card > div.blankline:not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368){
+  display:block !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  line-height:24px !important; font-size:16px !important;
+  padding:0 !important; margin:0 !important;
+  overflow:hidden !important;
+}
+html body .album-card > div.blankline:not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368):not(#v368)::before{
+  content:"" !important;
+  display:block !important;
+  height:24px !important; max-height:24px !important;
+  width:100% !important;
+  line-height:24px !important;
+}
+/* 2026-12-15 直排空行反白 24px 塊 END */
+
+/* ==== 2026-12-15 10:2x【孝瓏：「空行要實行」＝空行選取反白要出現（li 與 div 兩種空行）】
+   線上實測：li.blankline 被 12-14 的 v361 系列（64 個 :not(#zq)，權重 66）鎖成
+   line-height:0 / font-size:0 → 裡面 &nbsp; 行盒高度 0 → 範圍選取反白高度 0（整條消失）；
+   div.blankline 反白只有 &nbsp; 的 4px 寬。
+   修法：本區塊權重 72（70 個 :not(#v369)）> 66 → 壓回 line-height:24px / font-size:16px、
+   ::before 關掉 → 空行＝24px 行盒，選取時整格 24px 反白（與上下列貼齊不重疊）。 */
+html body div.album-card ul.entries > li.blankline:not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369),
+html body .album-card div.blankline:not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369){
+  display:block !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  line-height:24px !important; font-size:16px !important;
+  padding:0 !important; margin:0 !important;
+  overflow:visible !important;
+}
+/* ::before 歸零（選取反白畫在文字上，::before 選不到） */
+html body div.album-card ul.entries > li.blankline:not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369)::before,
+html body .album-card div.blankline:not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369):not(#v369)::before{
+  content:none !important; display:none !important;
+  height:0 !important; width:0 !important;
+}
+/* 2026-12-15 空行反白（真反白）END */
