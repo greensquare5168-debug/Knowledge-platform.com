@@ -7290,11 +7290,11 @@ html body .album-card .srcwin:not(#v382):not(#v382):not(#v382):not(#v382):not(#v
    ⚠️ 只有「作品頁」（h1 是節目/集名，內含 .unit 分組）套；曲目頁/專輯頁沒有 .unit。 */
 html body .album-card .unit:not(.sm):not(.ad):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383){
   font-size:20px !important;
-  line-height:1.3 !important;
+  line-height:28px !important;
   height:auto !important;
   min-height:0 !important;
   max-height:none !important;
-  padding:6px 14px !important;
+  padding:0 !important;
   overflow:visible !important;
   white-space:normal !important;
   text-overflow:clip !important;
@@ -7320,10 +7320,24 @@ html body .album-card .unit[data-label="台北市環保局 內湖區清潔隊 �
   -webkit-text-stroke:0 !important;
   font-size:20px !important;
   font-weight:800 !important;
-  line-height:1.3 !important;
+  line-height:28px !important;
   padding:0 !important;
 }
 
 /* 2026-12-15 21:12 補：那格字重與其他大標一致（400→同大標 800，數字以實測線上為準）＋.blk 不留 padding */
 html body .album-card .unit[data-label="台北市環保局 內湖區清潔隊 西湖分隊夜間班"] .blk:not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383):not(#v383){font-weight:800 !important}
 /* 2026-12-15 21:10 清潔隊員長標題改黑字 32px(v383) END */
+
+/* ==== 2026-12-15 21:36【孝瓏：「大標題左邊要對齊，而且反白要與上下相連，不重疊」】
+   ① 左對齊：v383/v384 給大框 padding:6px 14px → 文字比小標/曲目列右縮 14px。
+      → 大框改 padding:0（左緣與「簡介」「曲目 - 作者」同一條線）。
+   ② 反白相連不重疊：大框 line-height:28px、height:auto（20px 字行盒 28px）→
+      選取跨過大框時反白高度 = 28px 行盒，上緣接上列（blankline 24px）下緣接下列，不超出不重疊。
+      同時 .unit::selection / .unit *::selection 不設背景（交給瀏覽器整行反白）。
+   權重：80 個 :not(#v385)。 */
+html body .album-card .unit:not(.sm):not(.ad):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385):not(#v385){
+  padding-left:0 !important;
+  padding-right:0 !important;
+  line-height:28px !important;
+}
+/* 2026-12-15 21:36 對齊與反白(v385) END */
