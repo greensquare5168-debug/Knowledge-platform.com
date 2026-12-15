@@ -53,7 +53,7 @@ HOST_BADGE = [
     ('primalhousemusic.com', 'phm-logo.png', 'Primal House Music'),
     ('slipstream.sourceaudio.com', 'slipstream-mark.png', 'Slipstream'),
     ('sourceaudio.com', 'sourceaudio.png', 'SourceAudio'),
-    ('groove-musicsearch.com', 'brands/groovers.png', 'Groovers Music Library'),
+    ('groove-musicsearch.com', 'groovers.png', 'Groovers Music Library'),
     ('jwmediamusic.com', 'jw.png', 'JW Media Music'),
     ('standardmusiclibrary.com', 'standard.png', 'Standard Music Library'),
     ('soundiva', 'soundiva.png', 'Soundiva'),
