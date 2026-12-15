@@ -7114,3 +7114,15 @@ html body[data-show="大頭小狀元"][data-season] .album-card .unit[data-label
   -webkit-text-fill-color:#e84045 !important;
 }
 /* 2026-12-15 狀元小常識 全站去色條＋白描邊(v374) END */
+
+/* ==== 2026-12-15 11:1x【孝瓏：「不要紅字，要黑字」→ 狀元小常識 .zy 一律黑字 #111】
+   承 v374（去色條＋白描邊）之後，.zy 的顏色還由舊規則 .unit[data-label^="狀元小常識"] .zy{color:#e84045} 與 v374 的 #e84045 決定。
+   要求：全站 27 頁狀元小常識的「狀元小常識」五字（.zy）也用黑字，跟【…】一致。
+   權重：76 個 :not(#v375) 壓過前面所有規則。 */
+html body .album-card .unit[data-label^="狀元小常識"] .zy:not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375):not(#v375){
+  color:#111111 !important;
+  -webkit-text-fill-color:#111111 !important;
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
+}
+/* 2026-12-15 狀元小常識 黑字(v375) END */
