@@ -1186,6 +1186,8 @@ body[data-show^="狗狗週記"] .entries li.r-outro>div[style*="border-top"]{dis
 .unit[data-label^="柳丁"]{color:#ffffff !important;-webkit-text-stroke:3px #f2c433 !important;paint-order:stroke fill !important}
 .unit[data-label^="老闆 蕭文福"]{color:#ffffff !important;-webkit-text-stroke:3px #2c38a8 !important;paint-order:stroke fill !important}
 
+/* 2026-12-16 孝瓏：香博士時間「香」字改成正方向（取消 -10deg 傾斜） */
+.unit[data-label="香博士時間"] .hx{transform:none !important}
 /* 2026-11-11 孝瓏：香博士時間字級與一般大標題一致（22px） */
 .unit[data-label="香博士時間"] .hx{font-size:22px !important}
 .unit[data-label="香博士時間"] .hb{font-size:22px !important;letter-spacing:normal !important}
