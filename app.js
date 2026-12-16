@@ -1225,3 +1225,32 @@ try{
                        return {top:Math.round(r.top), playing:looksPlaying(it)};})};}};
 }catch(e){ try{ console.warn('u4ytmini:',e); }catch(_){} }
 }
+
+/* ===== 2026-12-16 14:40 孝瓏：「空格的部分也要反白」
+   曲目頁選取時，瀏覽器只塗「字墨」範圍 → 行右側空白沒反白。
+   作動：selectionchange → 把與選取垂直範圍重疊的列（.unit / ul.entries>li / .blankline）
+        加 class u4selrow；CSS（style.css v393）用 ::after 墊滿寬背景。
+   只作用在 .album-card（曲目頁白色卡片）。 */
+(function(){
+  if(window.__u4selbg) return; window.__u4selbg = 1;
+  function apply(){
+    var card=document.querySelector('.album-card');
+    if(!card) return;
+    var prev=card.querySelectorAll('.u4selrow');
+    for(var i=0;i<prev.length;i++) prev[i].classList.remove('u4selrow');
+    var sel=window.getSelection();
+    if(!sel || sel.rangeCount===0 || sel.isCollapsed) return;
+    var rng=sel.getRangeAt(0);
+    if(!card.contains(rng.commonAncestorContainer)) return;
+    var sb=rng.getBoundingClientRect();
+    if(sb.height===0) return;
+    var rows=card.querySelectorAll('h1, .albumartist, .srccap, .srcframe, .ytframe, .unit, ul.entries > li, .blankline, .has-no-use');
+    for(var i=0;i<rows.length;i++){
+      var el=rows[i], b=el.getBoundingClientRect();
+      if(b.height===0) continue;
+      if(b.bottom>sb.top-0.5 && b.top<sb.bottom+0.5) el.classList.add('u4selrow');
+    }
+  }
+  document.addEventListener('selectionchange', function(){ try{ apply(); }catch(e){} });
+  window.addEventListener('load', function(){ try{ apply(); }catch(e){} });
+})();
