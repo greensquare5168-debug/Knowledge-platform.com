@@ -7445,3 +7445,57 @@ html body .album-card ul.entries > li > a:not(.same):not(#v390):not(#v390):not(#
   max-width:100% !important;
 }
 /* 2026-12-15 23:0x 曲目頁 使用作品 標題被裁切修(v390) END */
+
+/* ==== 2026-12-16 10:32【孝瓏：「有間隙請貼齊，但不要重疊」】
+   現況（巧連智各版可樂球光碟作品頁）：大標題框（文具城堡大挑戰／森林ABC／1 唱唱跳跳…）被 v22x（去框）、v365（24px 盒）、v383~v386（大框 30px 無框）層層壓掉：
+        框不見、只剩 20px 純文字，跟下方小標題框（學習1）之間露出一條縫。
+   修法（兩段）：
+     ① 大標題框 → 回復框樣式：border 2px #8fa3bd、radius 9px、padding 4px 14px、白底、字 22px 粗體、高 1.286cm（48.59px）。
+     ② 小標題框（學習1～）→ 回復 16px 細框（同 2026-11-26 全站小框規格）：border 2px #8fa3bd、radius 9px、padding 4px 14px、白底、正規字重。
+     ③ 框 → 框之間的縫貼齊：大框 margin-bottom 0、下一個小框 margin-top:12px（框底與小框頂差 12px，不重疊）。
+   權重：200 個 :not(#v391) 壓過 v22x / v365 / v383~v386 / v22w。 */
+html body[data-show^="巧連智"] .album-card > .unit:not(.sm):not(.ad):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391){
+  display:flex !important;
+  align-items:center !important;
+  height:1.286cm !important;
+  min-height:1.286cm !important;
+  max-height:1.286cm !important;
+  box-sizing:border-box !important;
+  padding:4px 14px !important;
+  border:2px solid #8fa3bd !important;
+  border-bottom:2px solid #8fa3bd !important;
+  border-radius:9px !important;
+  background:#ffffff !important;
+  box-shadow:none !important;
+  font-size:22px !important;
+  font-weight:700 !important;
+  line-height:1.3 !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  overflow:visible !important;
+  white-space:normal !important;
+}
+html body[data-show^="巧連智"] .album-card > .unit.sm:not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391){
+  display:block !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  box-sizing:border-box !important;
+  padding:4px 14px !important;
+  border:2px solid #8fa3bd !important;
+  border-bottom:2px solid #8fa3bd !important;
+  border-radius:9px !important;
+  background:#ffffff !important;
+  box-shadow:none !important;
+  font-size:16px !important;
+  font-weight:400 !important;
+  line-height:24px !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+}
+/* 貼齊：大標題框 → 緊接的第一個小框 之間只留 12px（其他小框間距照站上原樣，不吃這 12px） */
+html body[data-show^="巧連智"] .album-card > .unit:not(.sm):not(.ad) + .unit.sm:not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391):not(#v391){
+  margin-top:12px !important;
+}
+/* 2026-12-16 巧連智大標題框回復(v391) END */
+
