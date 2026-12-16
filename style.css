@@ -7457,3 +7457,19 @@ html body[data-show^="巧連智"] .album-card > .unit:not(.sm):not(.ad) + .unit.
   margin-top:0 !important;
 }
 /* 2026-12-16 巧連智大標題框→小框 反白貼齊(v392) END */
+
+/* ==== 2026-12-16 17:2x【孝瓏：「括號標記應該在一行寫滿才換行，而不是整個括號在下一行」】
+   真因：曲目列 span.lbl 被 12/14 版面規則設成 display:inline-block（+ 12/15 v378/v379 保留 inline-block），
+        inline-block 的整塊無法從曲名列中間開始 → 只要放不下就整塊掉到下一行（前一行右側留白）。
+   修法：span.lbl 改 display:inline（純 inline 才會接在曲名後、寫到行尾才換下一行）；
+        同時保留 max-width:100% / white-space:normal（v378 已設），高度由行盒決定。
+   權重：120 個 :not(#v394) 壓過 base 規則（inline-block !important）。 */
+html body .album-card ul.entries > li > span.lbl:not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394):not(#v394){
+  display:inline !important;
+  max-width:100% !important;
+  white-space:normal !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+}
+/* 2026-12-16 括號標記 inline 接續換行(v394) END */
