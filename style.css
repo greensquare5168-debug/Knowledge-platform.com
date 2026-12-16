@@ -7445,3 +7445,15 @@ html body .album-card ul.entries > li > a:not(.same):not(#v390):not(#v390):not(#
   max-width:100% !important;
 }
 /* 2026-12-15 23:0x 曲目頁 使用作品 標題被裁切修(v390) END */
+
+/* ==== 2026-12-16 10:45【孝瓏：「不是要恢復成框，是反白有間隙請貼齊，但不要重疊」】
+   真因（巧連智各版可樂球光碟作品頁，例 english-lesson 文具城堡大挑戰）：
+     大標題框 .unit（盒高 30px、字墨 29px、底 238.64）與緊接的小標題框 .unit.sm（頂 251.64）
+     之間有 margin-top:12px（11/22 全站統一「大標題框→小標題框 12px」規則）→ 全選反白時中間露出 12px 白縫。
+   修法：巧連智的「大標題框 → 緊接的小標題框」margin-top 歸 0（反白上緣與下緣貼齊、不重疊）。
+        不動框樣式（不恢復框）、不動字級、不動其他間距。
+   權重：80 個 :not(#v392) 在檔尾，壓過 11/22 的 12px 規則（權重低）。 */
+html body[data-show^="巧連智"] .album-card > .unit:not(.sm):not(.ad) + .unit.sm:not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392):not(#v392){
+  margin-top:0 !important;
+}
+/* 2026-12-16 巧連智大標題框→小框 反白貼齊(v392) END */
