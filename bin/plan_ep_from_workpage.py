@@ -21,7 +21,7 @@ SKIP_LABELS = ('哥哥姐姐', '廣告後片段')
 def parse_ep(ep):
     d = [x for x in glob.glob(base + '/yoyo童話世界-第*') if f'第{ep:02d}集' in x][0]
     h = open(d + '/index.html', encoding='utf-8').read()
-    h = re.sub(r'<li class="r-outro">.*?</li>', '', h, flags=re.S)
+    # 片尾曲那一列保留（Coconut Island 在曲目頁也會有使用紀錄）；不剝除
     segs = {}
     order = []
     cur = None      # 當前故事名（或 片頭曲／片尾曲）
