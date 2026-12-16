@@ -44,7 +44,7 @@ MARK_OK = ('<span class="mark" title="有" style="display:inline-flex;align-item
            'background:#eaf7ef;color:#12894a;border:1px solid #bfe6cd">✓</span>')
 MARK_X = ('<span class="mark mark-x" title="無" style="display:inline-flex;align-items:center;'
           'justify-content:center;width:18px;height:18px;padding:0;line-height:1;font-size:11px">✕</span>')
-ROW_A = re.compile(r'<a class="row" href="([^"]+)">')
+ROW_A = re.compile(r'<a class="row" href="([^"]+)"[^>]*>')
 MARK_RE = re.compile(r'<span class="mark(?: mark-\w+)?"[^>]*>(?:[^<]*)</span>')
 MUTED_RE = re.compile(r'<span class="muted"(?:\s[^>]*)?></span>')
 
@@ -97,9 +97,10 @@ def track_has_usage(h):
 
 
 def cur_mark(seg):
-    cut = seg.find('class="srcb"')
-    mkseg = seg[:cut] if cut > 0 else seg
-    m = MARK_RE.search(mkseg)
+    # 2026-12-16：品牌頁的列 mark 在 srcb「之後」（專輯頁在之前）。
+    # 舊寫法切到 class="srcb" 之前 → 品牌頁每列都讀不到 mark（回 none）→ 勾叉檢查漏掉 127 個品牌頁。
+    # 改成整段找（每列只會有一個 mark，已實測）。
+    m = MARK_RE.search(seg)
     if not m:
         return 'none'
     s = m.group(0)
@@ -149,11 +150,13 @@ def main():
 
     tracks, albums, lists = {}, [], []
     for p, h in pages.items():
-        # 2026-12-15：專輯頁（榜單曲目）也有 albumhero＋albumlist → 要先認「曲目頁」（albumartist）
-        if 'class="albumartist"' in h:
-            tracks[p] = track_has_usage(h)
-        elif 'albumhero' in h:
+        # 2026-12-16：專輯頁（albumhero）「也有」class="albumartist"（heroinfo 的藝人名）→
+        #   舊寫法先認 albumartist 把這 84 頁當曲目頁 → 品牌頁列到它們時 used False → 勾→✕ 誤判 86 列。
+        #   正解：先認 albumhero＝專輯頁；沒有 albumhero 才看 albumartist＝曲目頁。
+        if 'class="albumhero"' in h:
             albums.append(p)
+        elif 'class="albumartist"' in h:
+            tracks[p] = track_has_usage(h)
         if 'albumlist' in h and not _is_brand_branch(p):
             lists.append(p)
 
@@ -164,6 +167,38 @@ def main():
         rows = [norm_track(os.path.join(os.path.dirname(p), x)) for x in ROW_A.findall(pages[p])]
         album_rows[p] = rows
         album_any[p] = any(tracks.get(r, False) for r in rows)
+
+    # ---- 2b. 遞迴「有使用」：list 頁（品牌頁 → 專輯頁 → 曲目頁）只要子項任一個有使用就算有
+    #   2026-12-16 孝瓏：「JPX Pro 品牌頁的 Happy Step 應該打勾…專輯中只要有一個被使用，品牌頁中就要顯示勾」
+    #   舊版只用 tracks/album_any 兩層，品牌頁列專輯時被當成「整頁一個勾」（寫進第一列）→ 錯。
+    #   改成 used(p) 遞迴：cur 的每一列 mark = used(該列連到的頁)。
+    def _kind(path, h):
+        if 'class="albumhero"' in h:
+            return 'album'
+        if 'class="albumartist"' in h:
+            return 'track'
+        if 'albumlist' in h:
+            return 'list'
+        return 'other'
+
+    _used_memo = {}
+
+    def used(path, depth=0):
+        if path in _used_memo:
+            return _used_memo[path]
+        h = pages.get(path)
+        if h is None:
+            return False
+        k = _kind(path, h)
+        if k == 'track':
+            v = tracks.get(path, False)
+        elif k in ('album', 'list'):
+            rows = [norm_track(os.path.join(os.path.dirname(path), x)) for x in ROW_A.findall(h)]
+            v = any(used(r, depth + 1) for r in rows if r in pages) if (rows and depth < 8) else False
+        else:
+            v = False
+        _used_memo[path] = v
+        return v
 
     # ---- 3. 逐頁算期望值 ----
     plans = []          # (page, want, note)
@@ -182,15 +217,7 @@ def main():
         rows = [norm_track(os.path.join(os.path.dirname(p), x)) for x in ROW_A.findall(h)]
         if not rows:
             continue
-        # 純品牌頁（列的全是廠牌、且這些廠牌有專輯）→ 一頁一個勾
-        if is_brand_page(h) and any(r in album_any for r in rows):
-            known = [r for r in rows if r in album_any]
-            if not known:                     # 這頁列的是曲目頁 → 逐列處理
-                plans.append((p, 'rows', 'leaf'))
-            else:
-                plans.append((p, 'ok' if any(album_any[r] for r in known) else 'x', 'brand'))
-        else:
-            plans.append((p, 'rows', 'leaf'))
+        plans.append((p, 'rows', 'leaf'))
 
     # ---- 4. 比對現況 ----
     fixes, broken, skipped = [], [], []      # fixes: (page, want, cur, abs_start)
@@ -206,7 +233,7 @@ def main():
                 if end < 0:
                     continue
                 c = cur_mark(h[k:end])
-                w = 'ok' if tracks.get(t, False) else 'x'
+                w = 'ok' if used(t) else 'x'
                 if not os.path.exists(t):
                     broken.append(t)
                 if c == 'empty':       # 空殼標記：不管內容是什麼，一律重寫成有樣式的 ✓/✕
@@ -259,10 +286,8 @@ def main():
                 if end < 0:
                     continue
                 seg = out[k:end]
-                cut = seg.find('class="srcb"')
-                # 直接找「本列的 mark 標記」（不從 </span> 之後找：像圖像單元頁
-                # 開頭的 <span class="cover" …></span> 會讓搜尋起點越過真正的 mark）
-                mk = MARK_RE.search(seg[:cut] if cut > 0 else seg)
+                # 2026-12-16：品牌頁的列 mark 在 class="srcb" 之後（專輯頁在之前）→ 不可切。
+                mk = MARK_RE.search(seg)
                 new = MARK_OK if want == 'ok' else MARK_X
                 # 舊版直接找 class="muted"；'class="muted"></span>' 這種寫法（換行後有空白）
                 # 會搜不到 → 勾叉被跳過。改用「本列唯一那個 muted 空槽」定位。
