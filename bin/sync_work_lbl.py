@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""sync_work_lbl.py — 作品頁曲目列「（專輯名）」↔ 曲目頁所屬專輯「編號 專輯名」連動
+"""sync_work_lbl.py — 作品頁曲目列括號清理（2026-12-16 改版：作品頁不放專輯括號）
 （孝瓏 2026-12-16：「作品頁裡的曲目 - 作者後面的括號專輯應該跟曲目頁的『編號 專輯名』連動」）
 
 正本＝曲目頁麵包屑最後那段（例 `JPX-04 Amusement Park`、`BR-183 Comic Cuts 2`、`MAT-122 Kids`）。
@@ -92,6 +92,12 @@ def main():
                 return m.group(0)
             want = '（%s）' % alb
             cur = html.unescape(re.sub(r'<[^>]+>', '', lbl)).strip() if lbl else None
+            # 2026-12-16 孝瓏：作品頁的每一列都只列「該集用到的曲目」，括號再寫所屬專輯＝沒意義
+            # → 作品頁不放專輯括號。段落標記（非專輯名的中文標記）保留不動。
+            if cur is not None and re.fullmatch(r'（[A-Za-z0-9][^（）]*）', cur):
+                changes.append((m.start(), m.end(), '%s%s' % (head, samewrap)))
+                st['del_album_lbl'] += 1
+                return '%s%s' % (head, samewrap)
             if cur == want:
                 st['ok'] += 1
                 return m.group(0)
