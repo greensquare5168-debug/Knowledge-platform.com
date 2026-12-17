@@ -7475,3 +7475,9 @@ html body .album-card ul.entries > li > span.lbl:not(#v394):not(#v394):not(#v394
   max-height:none !important;
 }
 /* 2026-12-16 括號標記 inline 接續換行(v394) END */
+
+/* ==== 2026-12-17【孝瓏：「香博士時間」的「香」與「博士時間」中間的空格刪掉】
+   真因：.hyl 用 inline-flex + gap:8px，在「香」與「博士時間」之間撐出 8px 間隙。
+   修法：gap 歸 0（香與博士時間緊貼）。 */
+.unit[data-label="香博士時間"] .hyl{gap:0 !important}
+/* 2026-12-17 香博士時間 間隙刪除 END */
