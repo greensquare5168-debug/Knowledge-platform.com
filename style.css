@@ -7832,3 +7832,25 @@ html body .album-card > li.r-intro > div.unit.sm:not(#zz3):not(#zz3):not(#zz3):n
   -webkit-clip-path:none !important;
 }
 /* 2026-12-17 片尾曲 直屬 li max-width END */
+
+/* ==========================================================================
+   2026-12-17 19:4x【孝瓏：箭頭反白要與同行文字相連】
+   實測（Range.getClientRects）：箭頭 a.same 與前一個 span.lbl 之間
+     - 第01/29集：gap 0px（margin-left 0）
+     - 第10集 r-outro：gap 6px（inline style margin-left:6px 沒被蓋掉）
+   → 全站箭頭 margin-left 一律 0（與文字緊貼、反白連成一塊）。
+   ========================================================================== */
+html body .album-card a.same,
+html body .album-card li > a.same,
+html body .album-card ul.entries > li > a.same,
+html body .album-card > li.r-outro > a.same,
+html body .album-card > li.r-intro > a.same,
+html body div.album-card a.same,
+html body .album-card a.same[style],
+html body:not(.x) .album-card a.same[style]{
+  margin-left:0 !important;
+  margin-right:0 !important;
+  padding-left:0 !important;
+  padding-right:0 !important;
+}
+/* 2026-12-17 箭頭 margin-left 0 END */
