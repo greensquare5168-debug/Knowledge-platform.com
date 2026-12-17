@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""worklinks 正本產生器（孝瓏 2026-12-17：「作品頁『曲目 - 作者（編號 專輯名）↗』相同曲目像頁眉一樣共用」）
+唯一正本 = worklinks.json（曲目頁相對路徑 → [外部網址, 曲目 - 作者, （編號 專輯名）]）
+  · 外部網址 = 曲目頁的 ytframe/srcframe data-src（ytframe→watch?v=）
+  · 名稱/括號 = 該曲在作品頁實際使用的寫法（多數決；同票時偏好專輯名）
+作品頁列只留 data-wl="<曲目頁相對路徑>"，文字與 href 由 worklinks.js 注入。
+用法：python3 bin/gen_worklinks.py
+"""
+import os,re,html,urllib.parse,json,collections,sys
+SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SKIP={'.git','.aside-backup','_admin','.editor-backups'}
+CR=re.compile(r'<div class="crumb">([\s\S]*?)</div>')
+H1=re.compile(r'<h1>([\s\S]*?)</h1>')
+ART=re.compile(r'<div class="albumartist">([\s\S]*?)</div>')
+FR=re.compile(r'<div class="(ytframe|srcframe)"[^>]*?(?:data-src|src)="([^"]+)"')
+def T(s): return html.unescape(re.sub(r'<[^>]+>','',s)).strip()
+def album(h):
+    m=CR.search(h)
+    if not m: return ''
+    p=[T(x) for x in re.findall(r'<a[^>]*>([^<]*)</a>',m.group(1))]
+    return p[-2].strip('/ ') if len(p)>=3 else ''
+def window(tp):
+    try: h=open(tp,encoding='utf-8',errors='ignore').read()
+    except Exception: return ''
+    m=FR.search(h)
+    if not m: return ''
+    k,u=m.groups(); u=html.unescape(u)
+    if k=='ytframe':
+        v=re.search(r'/embed/([A-Za-z0-9_-]+)',u)
+        return 'https://www.youtube.com/watch?v='+v.group(1) if v else u
+    return u
+def main():
+    info={}
+    def one(seg, tgt):
+        am=re.search(r'<a href="(https?://[^"]+)"[^>]*>([^<]*)</a>',seg)
+        lm=None
+        for x in re.finditer(r'<span class="lbl">([^<]*)</span>',seg): lm=x
+        rec=info.setdefault(tgt,{'n':'','ls':collections.Counter(),'tp':None})
+        if am and not rec['n']: rec['n']=html.unescape(re.sub(r'<[^>]+>','',am.group(2))).strip()
+        if lm: rec['ls'][html.unescape(lm.group(1)).strip()]+=1
+        if rec['tp'] is None:
+            tp=os.path.join(SITE,'罐頭音樂研究所/'+tgt.split('罐頭音樂研究所/')[1]+'/index.html') if '罐頭音樂研究所/' in tgt else os.path.join(SITE,tgt,'index.html')
+            rec['tp']=tp if os.path.isfile(tp) else ''
+    for dp,ds,fs in os.walk(SITE):
+        ds[:]=[d for d in ds if d not in SKIP and not d.startswith('.')]
+        if 'index.html' not in fs: continue
+        p=os.path.join(dp,'index.html')
+        h=open(p,encoding='utf-8',errors='ignore').read()
+        for m in re.finditer(r'<li[^>]*>((?:(?!</li>).)*?)</li>',h,re.S):
+            li=m.group(1)
+            sms=list(re.finditer(r'<a class="same"[^>]*?href="([^"]+)"|href="([^"]+)"[^>]*?class="same"',li))
+            if not sms: continue
+            pos0=0
+            for si,sm0 in enumerate(sms):
+                u=(sm0.group(1) or sm0.group(2) or '')
+                # 段落：上一個 same 結束到這次 same 的 href
+                hstart=li.rfind('<a',pos0,sm0.start()+1)
+                if hstart<0: hstart=pos0
+                seg=li[hstart:sm0.start()]
+                pos0=sm0.end()
+                u=html.unescape(u).split('#')[0].split('?')[0]
+                if not u.startswith('/music-library/'): continue
+                tgt=urllib.parse.unquote(u).split('/music-library/')[1].strip('/')
+                one(seg,tgt)
+    out={}
+    for tgt,rec in info.items():
+        tp=rec['tp']; w=''; a=''; h1=''; ar=''
+        if tp:
+            w=window(tp)
+            h=open(tp,encoding='utf-8',errors='ignore').read()
+            a=album(h)
+            m=H1.search(h); h1=T(m.group(1)) if m else ''
+            m=ART.search(h); ar=T(m.group(1)) if m else ''
+        lbl=''
+        if rec['ls']:
+            pref='（%s）'%a if a else ''
+            lbl=max(rec['ls'].items(), key=lambda kv:(kv[1], 1 if kv[0]==pref else 0))[0]
+        if not lbl and a: lbl='（%s）'%a
+        name=rec['n'] or (h1+(' - '+ar if ar else ''))
+        out[tgt]=[w, name, lbl]
+    json.dump(out,open(os.path.join(SITE,'worklinks.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+    print('worklinks.json:',len(out),'筆',os.path.getsize(os.path.join(SITE,'worklinks.json')),'bytes')
+if __name__=='__main__': main()
