@@ -7,7 +7,7 @@
 
 用法：
   # 1) 先預覽（不寫檔）
-  python3 bin/patch_html.py --glob '罐頭音樂研究所/yoyotv/大頭小狀元/**/index.html' \
+  python3 bin/patch_html.py --glob 'library-music-lab/yoyotv/大頭小狀元/**/index.html' \
       --dry-run --py 'lambda t: t.replace("A","B")'
 
   # 2) 確認筆數正確再真跑
@@ -104,7 +104,7 @@ def main(argv):
 
     if not args.dry_run:
         rc = subprocess.run([sys.executable, os.path.join(root, "bin", "safe_html.py"),
-                             "batchcheck", "罐頭音樂研究所"],
+                             "batchcheck", "library-music-lab"],
                             capture_output=True, text=True)
         last = (rc.stdout or "").strip().splitlines()[-1:] or [""]
         print("事後健檢：" + last[0])

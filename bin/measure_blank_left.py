@@ -79,7 +79,7 @@ if __name__ == '__main__':
     pages = sys.argv[1:]
     if not pages:
         pages = [
-            '罐頭音樂研究所/yoyo點點名/index.html',
-            '罐頭音樂研究所/momo親子台/alpha交朋友/alpha-01/index.html',
+            'library-music-lab/yoyo點點名/index.html',
+            'library-music-lab/momo親子台/alpha交朋友/alpha-01/index.html',
         ]
     sys.exit(1 if run(pages) else 0)

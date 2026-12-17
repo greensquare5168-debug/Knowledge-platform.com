@@ -157,7 +157,7 @@ function openWin(u){
   var idx=null, box=document.createElement('div');
   box.className='sresults'; q.parentNode.appendChild(box);
   function injectBase(){
-    var m=location.pathname.indexOf('/罐頭音樂研究所');
+    var m=location.pathname.indexOf('/library-music-lab');
     return m>=0? location.pathname.slice(0,m)+'/' : '/';
   }
   function load(){
@@ -201,7 +201,7 @@ function openWin(u){
   var rawseg=location.pathname.split('/').filter(Boolean);
   if(rawseg.length && rawseg[rawseg.length-1]==='index.html') rawseg.pop();
   var segs=rawseg.map(function(x){ try{ return decodeURIComponent(x); }catch(e){ return x; } });
-  var ROOTS=['罐頭音樂研究所','使用公司','知識補給站','語言學習區'], idx=-1;
+  var ROOTS=['library-music-lab','使用公司','知識補給站','語言學習區'], idx=-1;
   for(var i=0;i<segs.length;i++){ if(ROOTS.indexOf(segs[i])>=0){ idx=i; break; } }
   if(idx>=0){
     var base='/'+rawseg.slice(0,idx).join('/')+(idx?'/':'');   // 抓 tree.json 用原始（已編碼）路徑
@@ -315,7 +315,7 @@ function openWin(u){
         var r=walk(t[j], []);
         if(r && (!hit || r.len>hit.len)) hit=r;
       }
-      // 2026-11-09 孝瓏：若只比對到很淺的節點，再用「最後一段路徑」比對（如 使用公司/公視 ↔ 罐頭音樂研究所/公視）
+      // 2026-11-09 孝瓏：若只比對到很淺的節點，再用「最後一段路徑」比對（如 使用公司/公視 ↔ library-music-lab/公視）
       {
         var segsNow=curAbs.replace(/\/$/,'').split('/').filter(Boolean);
         var tail2=segsNow.slice(-1).join('/');
@@ -373,7 +373,7 @@ function openWin(u){
     }
     if(pathIsLib){
       // 音樂圖書館：改用 tree-lib.json（品牌 → 專輯 → 曲目）
-      linkBase=base+'罐頭音樂研究所/圖書館音樂/';
+      linkBase=base+'library-music-lab/圖書館音樂/';
       fetch(base+'tree-lib.json?v=20261128g',{cache:'no-store'}).then(function(r){return r.json();}).then(function(t){
         if(!build(t)) treeReady();
       }).catch(function(){ treeReady(); });
@@ -464,7 +464,7 @@ function openWin(u){
 (function(){
   var p;
   try { p = decodeURIComponent(location.pathname); } catch(e){ p = location.pathname; }
-  var inLib = p.indexOf('/罐頭音樂研究所/') >= 0;
+  var inLib = p.indexOf('/library-music-lab/') >= 0;
   document.querySelectorAll('nav.topnav a.navbtn').forEach(function(a){
     var h = '';
     try { h = decodeURIComponent(a.getAttribute('href')||''); } catch(e){ h = a.getAttribute('href')||''; }
@@ -545,7 +545,7 @@ function openWin(u){
     /* 2026-12-02 20:40 孝瓏：已登入時必須把頁首「登入／註冊」換成名字 → 只在『未登入』時才跳過 */
     if(hdr&&hdr.querySelector('a[href*="login.html"]') && !sbSession() && !(hdr.querySelector('.authchip.user'))) return;
     /* 2026-12-02 孝瓏：登入後要回「登入前那一頁」→ 靜態按鈕補上 next=目前頁面
-       root = app.js 所在目錄（例 https://…/Knowledge-platform.com/ 或 …/Knowledge-platform.com/罐頭音樂研究所/）
+       root = app.js 所在目錄（例 https://…/Knowledge-platform.com/ 或 …/Knowledge-platform.com/library-music-lab/）
        目前頁面相對站根的路徑 = root 路徑之後的那一串 */
     try{
       var cur=location.pathname||'/';
@@ -694,9 +694,9 @@ function openWin(u){
        頁面自帶的 .sidebtns 一律尊重（標了 hidden 就是不顯示），不再補第二組 */
     var old=document.querySelector('.sidebtns:not(#u4-sidebtns)');
     if(old){ return; }
-    /* 沒有 inline 的頁面：只有「音樂圖書館／使用公司／罐頭音樂研究所」底下才補 */
+    /* 沒有 inline 的頁面：只有「音樂圖書館／使用公司／library-music-lab」底下才補 */
     var pth=decodeURIComponent(location.pathname);
-    if(pth.indexOf('/音樂圖書館/')<0 && pth.indexOf('/使用公司/')<0 && pth.indexOf('/罐頭音樂研究所/')<0){ return; }
+    if(pth.indexOf('/音樂圖書館/')<0 && pth.indexOf('/使用公司/')<0 && pth.indexOf('/library-music-lab/')<0){ return; }
     var base=(function(){
       var m=location.pathname.match(/^(\/music-library)\//); return m?m[1]:'';
     })();
@@ -707,7 +707,7 @@ function openWin(u){
     if(!isLib && !isUse && /login\.html/.test(here)) isLib=true;
     var d=document.createElement('div');
     d.id='u4-sidebtns'; d.className='sidebtns';
-    d.innerHTML='<a class="navbtn'+(isLib?' on':'')+'" href="'+base+'/%E7%BD%90%E9%A0%AD%E9%9F%B3%E6%A8%82%E7%A0%94%E7%A9%B6%E6%89%80/%E5%9C%96%E6%9B%B8%E9%A4%A8%E9%9F%B3%E6%A8%82/">音樂圖書館</a>'
+    d.innerHTML='<a class="navbtn'+(isLib?' on':'')+'" href="'+base+'/library-music-lab/%E5%9C%96%E6%9B%B8%E9%A4%A8%E9%9F%B3%E6%A8%82/">音樂圖書館</a>'
       +'<a class="navbtn'+(isUse?' on':'')+'" href="'+base+'/%E4%BD%BF%E7%94%A8%E5%85%AC%E5%8F%B8/">使用公司</a>';
     document.body.appendChild(d);
   }

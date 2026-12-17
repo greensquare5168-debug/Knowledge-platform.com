@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """曲目頁「使用作品」依網站排法重排（品牌→節目→季→集）。
 排法來源：從 使用公司/index.html 遞迴走 a.row 清單，DFS 順序即網站顯示順序。
-用法：在 網站demo2/罐頭音樂研究所 目錄下執行 python3 ../../bin/sort_usage_by_site_order.py [--dry]
+用法：在 網站demo2/library-music-lab 目錄下執行 python3 ../../bin/sort_usage_by_site_order.py [--dry]
 """
 import re,os,json,glob,sys,urllib.parse
 DRY='--dry' in sys.argv
-BASE=os.getcwd()  # 罐頭音樂研究所
+BASE=os.getcwd()  # library-music-lab
 def norm(base,href):
     href=href.split('#')[0].split('?')[0]
     if href.startswith('http') or href.startswith('mailto:'): return None

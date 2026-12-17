@@ -17,7 +17,7 @@ import sys
 import urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(BASE, '罐頭音樂研究所')
+ROOT = os.path.join(BASE, 'library-music-lab')
 DRY = '--dry-run' in sys.argv
 
 ENTRIES_RE = re.compile(r'(<ul class="entries">)(.*?)(</ul>)', re.S)
@@ -69,8 +69,8 @@ for dirpath, _, fs in os.walk(ROOT):
         name = strip_tags(inner)
         if not name:
             continue
-        if href.startswith('/music-library/'):
-            rel = urllib.parse.unquote(href[len('/music-library/'):]).rstrip('/')
+        if href.startswith('/Knowledge-platform.com/'):
+            rel = urllib.parse.unquote(href[len('/Knowledge-platform.com/'):]).rstrip('/')
             absdir = os.path.join(os.getcwd(), rel)
         elif href.startswith('http'):
             continue

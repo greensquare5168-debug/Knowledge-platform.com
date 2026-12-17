@@ -48,7 +48,7 @@ for root, dirs, files in os.walk(BASE):
         fixed_brand += 1
 
     # 2) 狗狗週記 相對連結 → 絕對
-    if rel.startswith("罐頭音樂研究所/海綿寶寶"):
+    if rel.startswith("library-music-lab/海綿寶寶"):
         def fixdg(m):
             global fixed_rel
             url = m.group(1)
@@ -58,7 +58,7 @@ for root, dirs, files in os.walk(BASE):
                 return m.group(0)
             fixed_rel += 1
             return 'href="/Knowledge-platform.com/%s"' % urllib.parse.quote(
-                "罐頭音樂研究所/momo親子台/狗狗週記/" + urllib.parse.unquote(url))
+                "library-music-lab/momo親子台/狗狗週記/" + urllib.parse.unquote(url))
         s = LINK.sub(fixdg, s)
 
     # 3) 麵包屑壞連結

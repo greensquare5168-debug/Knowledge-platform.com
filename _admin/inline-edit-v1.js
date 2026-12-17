@@ -5,7 +5,7 @@
    安全：
      - 只有站主帳號（OWNER_EMAILS）看得到 ✏️
      - 只提交白名單欄位（曲名／作者／使用作品／✓）
-     - 路徑一律由 U4 端 safe_page() 驗證（必須落在 罐頭音樂研究所 底下）
+     - 路徑一律由 U4 端 safe_page() 驗證（必須落在 library-music-lab 底下）
      - 不 import 任何套件：直接讀 Supabase 存在 localStorage 的登入 session
 */
 (function () {
@@ -182,7 +182,7 @@
                  'hasToken=', !!(_dbgS && _dbgS.access_token), 'path=', PATH.slice(0, 80));
   } catch (e) {}
 
-  /* 只在「曲目頁」啟用（路徑含 /罐頭音樂研究所/圖書館音樂/）
+  /* 只在「曲目頁」啟用（路徑含 /library-music-lab/圖書館音樂/）
      2026-11-27 16:50 修：PATH 原本宣告在這行之後 → 上面 debug 那行會 ReferenceError，
      整支腳本直接掛掉（✏️ 永遠不出現）。改成先宣告、且 debug 不依賴它。 */
   /* 2026-11-28 修正（孝瓏：「還是沒有編輯器」）：
@@ -204,18 +204,18 @@
       window.__U4IE_SERVER_CODE = r.status;
     }).catch(function () { window.__U4IE_SERVER_READY = false; });
   }
-  var IS_TRACK = PATH.indexOf('/罐頭音樂研究所/圖書館音樂/') >= 0;
+  var IS_TRACK = PATH.indexOf('/library-music-lab/圖書館音樂/') >= 0;
   /* 2026-11-28 22:55（孝瓏問「為什麼這頁不能編輯」）：
      節目頁（使用公司／品牌／節目／集）也要能就地編輯。
      這類頁面的「曲名／作者／使用作品」位於 .album-card 內的 h1 + ul.entries，
      與曲目頁同一套解析（pickText / pickArtist / pickUsage），所以直接放行。
-     仍然白名單制：只認 罐頭音樂研究所/ 底下、且頁面有 .album-card 的頁面。 */
-  var IS_PROGRAM = PATH.indexOf('/罐頭音樂研究所/') >= 0 && !!document.querySelector('.album-card');
+     仍然白名單制：只認 library-music-lab/ 底下、且頁面有 .album-card 的頁面。 */
+  var IS_PROGRAM = PATH.indexOf('/library-music-lab/') >= 0 && !!document.querySelector('.album-card');
   /* window.__U4IE_SERVER_READY 由 login.js / 本檔檢查設定：後端表存在才會是 true（預設 false） */
 
-  /* rel：從 GitHub Pages 根算起，例如 罐頭音樂研究所/圖書館音樂/<品牌>/<專輯>/<曲目>/index.html */
+  /* rel：從 GitHub Pages 根算起，例如 library-music-lab/圖書館音樂/<品牌>/<專輯>/<曲目>/index.html */
   function relPath() {
-    var i = PATH.lastIndexOf('/罐頭音樂研究所/');
+    var i = PATH.lastIndexOf('/library-music-lab/');
     if (i < 0) return '';
     var r = PATH.slice(i + 1);
     if (r === '' || r.slice(-1) === '/') r += 'index.html';
@@ -248,7 +248,7 @@
       var title = (a.textContent || '').trim();
       if (!title || !href || /^(#|javascript:)/.test(href)) continue;
       var h = href; try { h = decodeURIComponent(href); } catch (e) {}
-      if (h.indexOf('罐頭音樂研究所') < 0) continue;
+      if (h.indexOf('library-music-lab') < 0) continue;
       if (/\.(jpg|png|mp3|pdf)$/i.test(h)) continue;
       var key = href + '|' + title;
       if (seen[key]) continue;

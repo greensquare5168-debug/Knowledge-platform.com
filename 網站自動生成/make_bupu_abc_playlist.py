@@ -8,7 +8,7 @@ import re, json, urllib.parse
 from pathlib import Path
 
 SITE = Path.home() / "clawd/projects/罐頭音樂/_site"
-BASE = SITE / "罐頭音樂研究所/yoyotv/yoyo點點名/yoyo點點名-叭噗abc"
+BASE = SITE / "library-music-lab/yoyotv/yoyo點點名/yoyo點點名-叭噗abc"
 IDX = BASE / "index.html"
 UP = "../../../../"
 

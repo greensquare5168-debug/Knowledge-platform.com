@@ -17,11 +17,11 @@ echo "③ 修壞連結（舊品牌名／相對連結／空麵包屑）…"; pyth
 # ③b 相對連結層數依實際位置解析成站台絕對路徑（2026-12-01：恢復左欄後 ../ 層數多算 → 142 壞連結）
 if [ -f bin/fix_rel_links.py ]; then echo "③b 相對連結層數…"; python3 bin/fix_rel_links.py --apply | tail -1; fi
 echo "④ 頁面完整性健檢（防截斷；2026-11-28 39 集被截斷事故後新增）…"
-CHK=$(python3 bin/safe_html.py batchcheck 罐頭音樂研究所 | tail -1)
+CHK=$(python3 bin/safe_html.py batchcheck library-music-lab | tail -1)
 echo "$CHK"
 if ! echo "$CHK" | grep -q "異常 0 檔"; then
   echo "❌ 有頁面不完整（被截斷／缺 <body>／缺 </html>），先修好再 push："
-  python3 bin/safe_html.py batchcheck 罐頭音樂研究所 | head -20
+  python3 bin/safe_html.py batchcheck library-music-lab | head -20
   exit 4
 fi
 
@@ -41,7 +41,7 @@ python3 bin/sync_track_layout.py --apply | head -3
 python3 bin/sync_unit_sizes.py --apply | tail -2
 
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
-( cd 罐頭音樂研究所 && python3 ../bin/sync_usage_order.py --apply | tail -3 )
+( cd library-music-lab && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
 echo "⑤ 連結健檢…"
 OUT=$(python3 bin/linkcheck_site.py | head -1)

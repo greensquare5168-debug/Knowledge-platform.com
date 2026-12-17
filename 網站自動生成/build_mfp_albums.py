@@ -7,7 +7,7 @@
   - tracks[]：no, title, composer, desc, genre, keywords, lib, pages[{name,url}]
 
 產出：
-  - 廠牌頁 罐頭音樂研究所/圖書館音樂/music-for-productions/index.html
+  - 廠牌頁 library-music-lab/圖書館音樂/music-for-productions/index.html
   - 每張專輯頁 <album-slug>/index.html
   - 每首曲目頁 <album-slug>/<track-slug>/index.html
   - tree.json 的 Music For Productions 節點（廠牌→專輯→曲目）
@@ -23,8 +23,8 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent          # 網站demo2/
 DATA_DIR = ROOT.parent / '圖書館音樂研究所'
-LIB = '罐頭音樂研究所/圖書館音樂'
-SITE_PREFIX = '/music-library/'
+LIB = 'library-music-lab/圖書館音樂'
+SITE_PREFIX = '/Knowledge-platform.com/'
 LABEL_SLUG = 'music-for-productions'
 LABEL_NAME = 'Music For Productions'
 CSS_VER = '20261104c'
@@ -92,7 +92,7 @@ def head(title, depth, with_filter=False):
 <header class="site-head"><div class="wrap head-row">
   <div><a class="brand" href="{up}index.html">圖書館音樂研究所</a></div>
   <nav class="topnav">
-    <a class="navbtn" href="{up}罐頭音樂研究所/圖書館音樂/index.html">音樂圖書館</a>
+    <a class="navbtn" href="{up}library-music-lab/圖書館音樂/index.html">音樂圖書館</a>
     <a class="navbtn" href="{up}使用公司/index.html">使用公司</a>
   <span class="navsearch"><input class="navq" type="search" data-go="{up}搜尋/index.html" placeholder="搜尋…" style="font:inherit;font-size:13px;padding:5px 9px;border:1px solid #cfd8e3;border-radius:8px;width:150px"><button class="navgo" type="button" style="font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid #2f6feb;background:#2f6feb;color:#fff;cursor:pointer">搜尋</button></span></nav>
 </div></header>

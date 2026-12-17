@@ -9,7 +9,7 @@
 import os, re, sys, urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = os.path.join(BASE, '罐頭音樂研究所', '圖書館音樂', 'dl-music', 'jpx-pro-vol2',
+PAGE = os.path.join(BASE, 'library-music-lab', '圖書館音樂', 'dl-music', 'jpx-pro-vol2',
                     'exciting-adventure-team-yamato-yuko', 'index.html')
 ORDER = ['yoyotv', '巧連智']  # 品牌優先序（由網站選單）
 DRY = '--dry' in sys.argv
@@ -18,7 +18,7 @@ DRY = '--dry' in sys.argv
 def brand_rank(href):
     u = urllib.parse.unquote(href)
     for i, b in enumerate(ORDER):
-        if '/罐頭音樂研究所/%s/' % b in u:
+        if '/library-music-lab/%s/' % b in u:
             return i
     return 99
 
@@ -29,7 +29,7 @@ m = re.search(r'(<ul class="entries">)(.*?)(</ul>)', s, re.S)
 matches = list(re.finditer(r'(<ul class="entries">)(.*?)(</ul>)', s, re.S))
 tgt = None
 for mm in matches:
-    if re.search(r'<a href="/music-library/', mm.group(2)):
+    if re.search(r'<a href="/Knowledge-platform.com/', mm.group(2)):
         tgt = mm
 assert tgt, '找不到使用作品區'
 items = re.findall(r'<li[^>]*>.*?</li>', tgt.group(2), re.S)

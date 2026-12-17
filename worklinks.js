@@ -29,7 +29,7 @@
   }
   function key(){
     var u = decodeURI(location.pathname);
-    var i = u.indexOf('罐頭音樂研究所/');
+    var i = u.indexOf('library-music-lab/');
     var k = i >= 0 ? u.slice(i) : u.replace(/^\/+/, '');
     k = k.replace(/\/index\.html?$/i, '').replace(/\/+$/, '');
     return k;

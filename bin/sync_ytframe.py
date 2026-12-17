@@ -21,7 +21,7 @@ try:
 except Exception:
     safe_write = None
 
-LIB = '罐頭音樂研究所'
+LIB = 'library-music-lab'
 TPL = ('<iframe src="{URL}" title="YouTube" loading="lazy" allow="accelerometer; autoplay; '
        'clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>')
 FRAME_RE = re.compile(r'(<div class="ytframe"[^>]*>)([\s\S]*?)(</div>)')

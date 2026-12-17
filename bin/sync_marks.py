@@ -38,7 +38,7 @@ try:
 except Exception:  # pragma: no cover
     safe_write = None
 
-ROOT = '罐頭音樂研究所'
+ROOT = 'library-music-lab'
 MARK_OK = ('<span class="mark" title="有" style="display:inline-flex;align-items:center;'
            'justify-content:center;width:18px;height:18px;padding:0;line-height:1;font-size:11px;'
            'background:#eaf7ef;color:#12894a;border:1px solid #bfe6cd">✓</span>')
@@ -146,7 +146,7 @@ def main():
     BRANDS_EARLY = ('yoyotv', '巧連智', '公視', 'momo親子台', '古古食')
     def _is_brand_branch(path):
         rel = path.replace(os.sep, '/')
-        return any(('罐頭音樂研究所/%s/' % b) in rel for b in BRANDS_EARLY)
+        return any(('library-music-lab/%s/' % b) in rel for b in BRANDS_EARLY)
 
     tracks, albums, lists = {}, [], []
     for p, h in pages.items():
@@ -208,10 +208,10 @@ def main():
     for p in lists:
         rel = p.replace(os.sep, '/')
         # 入口頁本來就沒有勾叉
-        if rel.endswith('使用公司/index.html') or rel.endswith('罐頭音樂研究所/index.html'):
+        if rel.endswith('使用公司/index.html') or rel.endswith('library-music-lab/index.html'):
             continue
         # 使用公司分支（品牌/節目/集數頁）→ 跳過，不加任何標記
-        if any(('罐頭音樂研究所/%s/' % b) in rel for b in BRANDS):
+        if any(('library-music-lab/%s/' % b) in rel for b in BRANDS):
             continue
         h = pages[p]
         rows = [norm_track(os.path.join(os.path.dirname(p), x)) for x in ROW_A.findall(h)]

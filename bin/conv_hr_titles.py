@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from safe_html import safe_write  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, '罐頭音樂研究所')
+SITE = os.path.join(ROOT, 'library-music-lab')
 
 PAT = re.compile(
     r'<span class="role"(?: style="[^"]*")?>([^<]*)</span>'

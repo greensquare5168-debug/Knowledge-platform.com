@@ -4,7 +4,7 @@
 
 做法：
 1. 走訪站上所有 index.html，找 href 含 search.musicforproductions.com/track/<id>
-2. 以該頁 h1（沒有就用 title）當頁面名稱，路徑轉成 /music-library/... 絕對網址
+2. 以該頁 h1（沒有就用 title）當頁面名稱，路徑轉成 /Knowledge-platform.com/... 絕對網址
 3. 把 <id> → [頁面] 對應寫回 MFPL*_data_*.json 的 tracks[].pages（與手動記錄合併、去重）
 之後跑 build_mfp_albums.py 重建頁面即可。
 """
@@ -21,7 +21,7 @@ TRACK_RE = re.compile(r'https://search\.musicforproductions\.com/track/(\d+)')
 
 def page_path(f: Path) -> str:
     rel = f.parent.relative_to(ROOT)
-    return '/music-library/' + '/'.join(quote(p) for p in rel.parts) + '/'
+    return '/Knowledge-platform.com/' + '/'.join(quote(p) for p in rel.parts) + '/'
 
 
 def page_name(s: str, f: Path) -> str:

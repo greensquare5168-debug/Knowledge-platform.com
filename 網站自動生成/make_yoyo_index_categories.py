@@ -6,7 +6,7 @@
 import re
 from pathlib import Path
 
-P = (Path.home() / "clawd/projects/罐頭音樂/_site/罐頭音樂研究所/yoyotv"
+P = (Path.home() / "clawd/projects/罐頭音樂/_site/library-music-lab/yoyotv"
      / "yoyo點點名/index.html")
 
 GROUPS = [

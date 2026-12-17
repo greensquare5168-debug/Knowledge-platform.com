@@ -272,7 +272,7 @@
         var old = document.querySelector('.crumb');
         if(!dc && !old) return;
         var HOME = HBASE + 'index.html';
-        var INST = HBASE + '%E7%BD%90%E9%A0%AD%E9%9F%B3%E6%A8%82%E7%A0%94%E7%A9%B6%E6%89%80/';
+        var INST = HBASE + 'library-music-lab/';
         var LIB  = INST + '%E5%9C%96%E6%9B%B8%E9%A4%A8%E9%9F%B3%E6%A8%82/';
         var out = [];
         function splitTxt(t){
@@ -297,10 +297,10 @@
 
         /* 補前綴：音樂圖書館單元一律 首頁 > 圖書館音樂研究所 [> 音樂圖書館] */
         var pp = decodeURIComponent(location.pathname);
-        var isLib = pp.indexOf('/圖書館音樂/') >= 0 || pp.indexOf('/使用公司/') >= 0 || pp.indexOf('/罐頭音樂研究所/') >= 0;
+        var isLib = pp.indexOf('/圖書館音樂/') >= 0 || pp.indexOf('/使用公司/') >= 0 || pp.indexOf('/library-music-lab/') >= 0;
         if(isLib){
           var body = out.filter(function(x){ return x.text!=='首頁' && x.text!=='圖書館音樂研究所' && x.text!=='音樂圖書館'; });
-          if(pp.indexOf('/圖書館音樂/') >= 0 && !/\/罐頭音樂研究所\/?$/.test(pp)){
+          if(pp.indexOf('/圖書館音樂/') >= 0 && !/\/library-music-lab\/?$/.test(pp)){
             body = body.filter(function(x){ return x.text!=='音樂圖書館'; });
             body.unshift({href:LIB, text:'音樂圖書館'});
           }

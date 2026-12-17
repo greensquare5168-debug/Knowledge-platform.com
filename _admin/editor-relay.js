@@ -5,7 +5,7 @@
    - U4 上的小程式每 2 分鐘取走 pending → 套進本機檔案 → git commit → push 上線
    - 只接受白名單信箱（OWNER_EMAILS）＋只接受三種動作（改曲名/作者、改使用作品、改✓）
    安全：瀏覽器拿不到 GitHub 權限；就算資料庫被塞垃圾，也只能動「那三種欄位」，
-        且路徑一律由 U4 端 safe_page() 驗證必須落在 罐頭音樂研究所底下各 index.html
+        且路徑一律由 U4 端 safe_page() 驗證必須落在 library-music-lab底下各 index.html
 */
 (function () {
   var SB_URL = (window.SUPABASE_URL || '').trim();

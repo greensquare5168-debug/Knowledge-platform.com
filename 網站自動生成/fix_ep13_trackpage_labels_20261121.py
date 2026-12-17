@@ -8,7 +8,7 @@
 import os, re
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = os.path.join(BASE, '罐頭音樂研究所/圖書館音樂')
+LIB = os.path.join(BASE, 'library-music-lab/圖書館音樂')
 EP13 = 'yoyo%E7%AB%A5%E8%A9%B1%E4%B8%96%E7%95%8C-%E7%AC%AC13%E9%9B%86'
 
 JOBS = [
@@ -19,7 +19,7 @@ JOBS = [
 for rel, old, new in JOBS:
     p = os.path.join(LIB, rel, 'index.html')
     h = open(p, encoding='utf-8').read()
-    pat = re.compile(r'(<li><a href="/music-library/[^"]*' + EP13 + r'[^"]*"[^>]*>[^<]*</a>)<span class="lbl">([^<]*)</span>(</li>)')
+    pat = re.compile(r'(<li><a href="/Knowledge-platform.com/[^"]*' + EP13 + r'[^"]*"[^>]*>[^<]*</a>)<span class="lbl">([^<]*)</span>(</li>)')
     m = pat.search(h)
     if not m:
         print('找不到 ep13 列：', rel)

@@ -22,7 +22,7 @@ try:
 except Exception:
     safe_write = None
 
-LIB = '罐頭音樂研究所'
+LIB = 'library-music-lab'
 TPL = ('<iframe src="{URL}" title="{TITLE}" loading="lazy" referrerpolicy="no-referrer" '
        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
        'allowfullscreen></iframe>')

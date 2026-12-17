@@ -8,7 +8,7 @@
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
-LIB = '罐頭音樂研究所'
+LIB = 'library-music-lab'
 
 # <div class="ytframe"></div> 裡面是 iframe
 YT_RE = re.compile(r'<div class="ytframe"[^>]*>\s*<iframe[^>]*src="([^"]+)"[^>]*>\s*</iframe>\s*</div>')

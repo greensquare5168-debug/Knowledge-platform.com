@@ -32,7 +32,7 @@ jobs:
           python3 bin/sync_marks.py --apply || true
           python3 bin/sync_names.py --apply || true
           python3 bin/sync_track_layout.py --apply || true
-          ( cd 罐頭音樂研究所 && python3 ../bin/sync_usage_order.py --apply || true )
+          ( cd library-music-lab && python3 ../bin/sync_usage_order.py --apply || true )
           python3 bin/sync_unit_sizes.py --apply || true
       - name: 有變更就 commit 回 master（加上 [sync] 標記避免無限循環）
         run: |

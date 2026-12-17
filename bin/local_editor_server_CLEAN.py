@@ -31,7 +31,7 @@ from urllib.parse import urlparse, unquote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                       # …/網站demo2（git repo 根）
-LIBDIR = os.path.join(ROOT, "罐頭音樂研究所")
+LIBDIR = os.path.join(ROOT, "library-music-lab")
 BACKUP_ROOT = os.path.join(ROOT, ".editor-backups")
 PORT = 8899
 ALLOWED_ORIGIN_HOSTS = ("greensquare5168-debug.github.io", "localhost", "127.0.0.1")

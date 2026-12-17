@@ -181,7 +181,7 @@ function ghHeaders(){
   };
 }
 function apiPath(rel){
-  // rel = '罐頭音樂研究所/…/index.html' → repo 內路徑（本站根 = repo 根）
+  // rel = 'library-music-lab/…/index.html' → repo 內路徑（本站根 = repo 根）
   return rel.replace(/^\/+/, '').replace(/^music-library\//, '');
 }
 function b64encode(str){
@@ -376,7 +376,7 @@ function applyEdits(html, data, usage){
 
 /* ---------------- 專輯頁 ✓ ---------------- */
 async function saveAlbumMark(trackRel, checked){
-  // trackRel = 罐頭音樂研究所/…/album/track-slug/index.html
+  // trackRel = library-music-lab/…/album/track-slug/index.html
   const trackDir = trackRel.replace(/\/index\.html$/,'').split('/').pop();
   const albumPath = trackRel.replace(/\/[^/]+\/index\.html$/,'/index.html');
   const { sha, text } = await ghGetFile(albumPath);
@@ -423,7 +423,7 @@ async function search(){
       if (p.startsWith('Knowledge-platform.com/')) p = p.slice('Knowledge-platform.com/'.length);
       if (!p) continue;
       if (!p.endsWith('index.html')) p = p.replace(/\/$/,'') + '/index.html';
-      if (!p.startsWith('罐頭音樂研究所/')) continue;
+      if (!p.startsWith('library-music-lab/')) continue;
       if (seen.has(p)) continue;
       seen.add(p);
       hits.push({rel: p, title: t, k: kk});

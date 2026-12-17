@@ -19,7 +19,7 @@ import sys
 import urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(BASE, '罐頭音樂研究所')
+ROOT = os.path.join(BASE, 'library-music-lab')
 DRY = '--dry-run' in sys.argv
 STATS = '--stats' in sys.argv
 ONLY = None
@@ -136,8 +136,8 @@ def fix_page(path):
             continue
         href = am.group(1)
         total += 1
-        if href.startswith('/music-library/'):
-            target = os.path.join(os.getcwd(), urllib.parse.unquote(href[len('/music-library/'):]).rstrip('/'))
+        if href.startswith('/Knowledge-platform.com/'):
+            target = os.path.join(os.getcwd(), urllib.parse.unquote(href[len('/Knowledge-platform.com/'):]).rstrip('/'))
         else:
             target = os.path.normpath(os.path.join(page_rel, urllib.parse.unquote(href))).rstrip('/')
         loc = locate(target)

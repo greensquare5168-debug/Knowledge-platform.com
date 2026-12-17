@@ -15,27 +15,27 @@ import argparse, glob, os, re, sys
 from collections import Counter
 from urllib.parse import unquote
 
-ROOT = '罐頭音樂研究所'
+ROOT = 'library-music-lab'
 MARK_OK = ('<span class="mark" title="有" style="display:inline-flex;align-items:center;'
            'justify-content:center;width:18px;height:18px;padding:0;line-height:1;font-size:11px;'
            'background:#eaf7ef;color:#12894a;border:1px solid #bfe6cd">✓</span>')
 MARK_X = ('<span class="mark mark-x" title="無" style="display:inline-flex;align-items:center;'
           'justify-content:center;width:18px;height:18px;padding:0;line-height:1;font-size:11px">✕</span>')
-ROW_A = re.compile(r'<a class="row" href="(/music-library/[^"]+)">')
+ROW_A = re.compile(r'<a class="row" href="(/Knowledge-platform.com/[^"]+)">')
 MARK_RE = re.compile(r'<span class="mark(?: mark-\w+)?"[^>]*>[^<]*</span>')
 
 
 def norm_track(u):
     u = unquote(u)
-    if u.startswith('/music-library/'):
-        u = u[len('/music-library/'):]
+    if u.startswith('/Knowledge-platform.com/'):
+        u = u[len('/Knowledge-platform.com/'):]
     u = u.split('?')[0].rstrip('/') + '/index.html'   # 去掉 ?v= 版本參數
     return u
 
 
 def track_has_usage(h):
     body = h.split('<h1>', 1)[-1]
-    return bool(re.search(r'<li><a href="/music-library/[^"]+">', body))
+    return bool(re.search(r'<li><a href="/Knowledge-platform.com/[^"]+">', body))
 
 
 def cur_mark(seg):

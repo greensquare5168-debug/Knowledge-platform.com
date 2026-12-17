@@ -7,7 +7,7 @@
         工具列會依游標所在位置（曲名、作者、某一行使用作品）自動啟用對應按鈕
      ③ 連結改用「選取文字 → 工具列『🔗 連結』→ 小視窗貼網址」
    存檔：只把「改動的元素」送回自己電腦上的編輯器（127.0.0.1:8899），其他 HTML 一個字都不動。
-   安全：後端 safe_page() 限定在罐頭音樂研究所底下的 index.html；只有本機才有寫入權。
+   安全：後端 safe_page() 限定在library-music-lab底下的 index.html；只有本機才有寫入權。
 */
 (function () {
   /* ===== 2026-12-06 v56 孝瓏：「完成發生錯誤」（畫面顯示 405 Not Allowed）=====
@@ -45,7 +45,7 @@
   var PATH = (function () { try { return decodeURIComponent(location.pathname); } catch (e) { return location.pathname; } })();
 
   function relPath() {
-    var i = PATH.lastIndexOf('/罐頭音樂研究所/');
+    var i = PATH.lastIndexOf('/library-music-lab/');
     if (i < 0) return '';
     var r = PATH.slice(i + 1);
     if (r === '' || r.slice(-1) === '/') r += 'index.html';

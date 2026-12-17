@@ -19,7 +19,7 @@ import sys
 import urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(BASE, '罐頭音樂研究所')
+ROOT = os.path.join(BASE, 'library-music-lab')
 DRY = '--dry-run' in sys.argv
 
 ENTRIES_RE = re.compile(r'(<ul class="entries">)(.*?)(</ul>)', re.S)
@@ -58,8 +58,8 @@ for dirpath, _, fs in os.walk(ROOT):
                 continue
             href = am.group(1)
             target = None
-            if href.startswith('/music-library/'):
-                target = urllib.parse.unquote(href[len('/music-library/'):]).rstrip('/')
+            if href.startswith('/Knowledge-platform.com/'):
+                target = urllib.parse.unquote(href[len('/Knowledge-platform.com/'):]).rstrip('/')
                 abs_target = os.path.join(os.getcwd(), target)
             else:
                 target = os.path.normpath(os.path.join(page_rel, urllib.parse.unquote(href))).rstrip('/')
@@ -77,9 +77,9 @@ for dirpath, _, fs in os.walk(ROOT):
             if not rel_from_page.startswith('.'):
                 rel_from_page = './' + rel_from_page
             new_href = urllib.parse.quote(rel_from_page) + '/'
-            # 保留原始 href 風格（絕對 vs 相對）：原為 /music-library/ 開頭就用絕對
-            if href.startswith('/music-library/'):
-                new_href = '/music-library/' + urllib.parse.quote(good) + '/'
+            # 保留原始 href 風格（絕對 vs 相對）：原為 /Knowledge-platform.com/ 開頭就用絕對
+            if href.startswith('/Knowledge-platform.com/'):
+                new_href = '/Knowledge-platform.com/' + urllib.parse.quote(good) + '/'
             new_li = li.replace(f'<a href="{href}"', f'<a href="{new_href}"', 1)
             new_body = new_body.replace(li, new_li, 1)
             touched += 1

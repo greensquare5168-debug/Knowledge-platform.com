@@ -35,7 +35,7 @@ except Exception:
     safe_write = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, '罐頭音樂研究所')
+SITE = os.path.join(ROOT, 'library-music-lab')
 QLE_DIR = os.path.join(SITE, '巧連智')
 LIB_DIR = os.path.join(SITE, '圖書館音樂')
 
@@ -148,7 +148,7 @@ def build_plans(only=None):
         # 只收「有曲目」的作品頁（至少有一個 .unit 標籤）
         if 'data-label=' not in h:
             continue
-        plans['罐頭音樂研究所/' + os.path.relpath(p, SITE)] = build_plan(os.path.dirname(p))
+        plans['library-music-lab/' + os.path.relpath(p, SITE)] = build_plan(os.path.dirname(p))
     return plans
 
 

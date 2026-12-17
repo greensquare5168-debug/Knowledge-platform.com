@@ -6,7 +6,7 @@
 import os, re
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = os.path.join(BASE, '罐頭音樂研究所/圖書館音樂')
+LIB = os.path.join(BASE, 'library-music-lab/圖書館音樂')
 
 MAP = {
     'match/mat158-comedy-store/hat-cane-stephen-paul-martin': '自以為是的小波 哥哥姐姐',
@@ -20,7 +20,7 @@ EP06 = 'yoyo%E7%AB%A5%E8%A9%B1%E4%B8%96%E7%95%8C-%E7%AC%AC06%E9%9B%86'
 for rel, label in MAP.items():
     p = os.path.join(LIB, rel, 'index.html')
     h = open(p, encoding='utf-8').read()
-    pat = re.compile(r'(<li><a href="/music-library/[^"]*' + EP06 + r'[^"]*"[^>]*>[^<]*</a>)(<span class="lbl">（[^<]*）</span>)?(</li>)')
+    pat = re.compile(r'(<li><a href="/Knowledge-platform.com/[^"]*' + EP06 + r'[^"]*"[^>]*>[^<]*</a>)(<span class="lbl">（[^<]*）</span>)?(</li>)')
     m = pat.search(h)
     if not m:
         print('找不到 ep06 列：', rel)

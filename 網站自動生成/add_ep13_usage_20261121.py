@@ -9,10 +9,10 @@
 import os, re
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = os.path.join(BASE, '罐頭音樂研究所/圖書館音樂')
+LIB = os.path.join(BASE, 'library-music-lab/圖書館音樂')
 EP13 = 'yoyo%E7%AB%A5%E8%A9%B1%E4%B8%96%E7%95%8C-%E7%AC%AC13%E9%9B%86'
 EP07 = 'yoyo%E7%AB%A5%E8%A9%B1%E4%B8%96%E7%95%8C-%E7%AC%AC07%E9%9B%86'
-EP13_URL = ('/music-library/%E7%BD%90%E9%A0%AD%E9%9F%B3%E6%A8%82%E7%A0%94%E7%A9%B6%E6%89%80/yoyotv/'
+EP13_URL = ('/Knowledge-platform.com/library-music-lab/yoyotv/'
             + EP13 + '-%E9%B4%A8%E5%AA%BD%E5%AA%BD%E7%9A%84%E5%AF%B6%E8%B2%9D%E8%9B%8B%E5%B0%8F%E5%B0%8F%E5%A7%91%E5%A8%98/')
 LI = ('<li><a href="' + EP13_URL + '">YOYO童話世界 第13集 鴨媽媽的寶貝蛋／小小姑娘</a>'
       '<span class="lbl">（小小姑娘 哥哥姐姐）</span></li>')
