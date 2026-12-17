@@ -6,7 +6,7 @@
 
 做法（＝頁眉同一套：頁面只留資料指標，字與網址由 JS 注入）：
   1. 作品頁每個曲目列 <li> → 
-       <li class="…"><留著 unit / role / 其他節點><a href="#" data-wl="曲目頁相對路徑" class="wlname">曲名 - 作者</a><span class="lbl">（編號 專輯名）</span><a class="same" href="/Knowledge-platform.com/…/" …>↗</a></li>
+       <li class="…"><留著 unit / role / 其他節點><a href="#" data-wl="曲目頁相對路徑" class="wlname">曲名 - 作者</a><span class="lbl">（編號 專輯名）</span><a class="same" href="/library-music-lab/…/" …>↗</a></li>
      （文字塞「現值」當 fallback，JS 載入後用 worklinks.json 覆寫 → 沒 JS 也看得到）
   2. 所有頁尾（</body> 前）加 <script src="…/worklinks.js"></script>
   3. 正本 = worklinks.json（bin/gen_worklinks.py 產生）；改曲目頁視窗 → 重跑 gen + JS 自動全站同步。
@@ -26,9 +26,9 @@ TB_RE = re.compile(r'(\s*)<a\b[^>]*>([^<]*)</a>')
 
 def key_of(u):
     u = html.unescape(u).split('#')[0].split('?')[0]
-    if not u.startswith('/Knowledge-platform.com/'):
+    if not u.startswith('/library-music-lab/'):
         return None
-    return urllib.parse.unquote(u).split('/Knowledge-platform.com/')[1].strip('/')
+    return urllib.parse.unquote(u).split('/library-music-lab/')[1].strip('/')
 
 
 def script_src(rel):

@@ -15,7 +15,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent          # repo root
 DATA_DIR = Path('/home/jasonlin/clawd/projects/罐頭音樂/圖書館音樂研究所')
 LIB = 'library-music-lab/圖書館音樂'
-SITE_PREFIX = '/Knowledge-platform.com/'
+SITE_PREFIX = '/library-music-lab/'
 LABEL_SLUG = 'the-diner'
 LABEL_NAME = 'The Diner'
 CSS_VER = '20261107c'

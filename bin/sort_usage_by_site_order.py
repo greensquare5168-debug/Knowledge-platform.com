@@ -9,7 +9,7 @@ BASE=os.getcwd()  # library-music-lab
 def norm(base,href):
     href=href.split('#')[0].split('?')[0]
     if href.startswith('http') or href.startswith('mailto:'): return None
-    if href.startswith('/Knowledge-platform.com/'): p=href[len('/Knowledge-platform.com/'):]
+    if href.startswith('/library-music-lab/'): p=href[len('/library-music-lab/'):]
     elif href.startswith('/'): return None
     else: p=os.path.join(os.path.dirname(base),href)
     p=os.path.normpath(urllib.parse.unquote(p).replace('\\','/'))
@@ -29,8 +29,8 @@ def build_rank():
     return rank
 rank=build_rank()
 def tolocal(href):
-    if not href.startswith('/Knowledge-platform.com/'): return None
-    q=urllib.parse.unquote(href.split('#')[0][len('/Knowledge-platform.com/'):])
+    if not href.startswith('/library-music-lab/'): return None
+    q=urllib.parse.unquote(href.split('#')[0][len('/library-music-lab/'):])
     if not q.endswith('index.html'): q=os.path.join(q,'index.html')
     return q
 def key(li):

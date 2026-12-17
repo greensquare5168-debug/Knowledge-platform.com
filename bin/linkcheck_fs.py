@@ -21,8 +21,8 @@ def check(href, page_dir, page_path):
     if not href:
         return None
     h = urllib.parse.unquote(href)
-    if h.startswith('/Knowledge-platform.com/'):
-        t = os.path.join(BASE, h[len('/Knowledge-platform.com/'):])
+    if h.startswith('/library-music-lab/'):
+        t = os.path.join(BASE, h[len('/library-music-lab/'):])
     elif h.startswith('/'):
         return None  # 站台根目錄外的絕對路徑，另計
     else:

@@ -48,8 +48,8 @@ def to_rel(href, base_file):
     href = htmllib.unescape(href).split('#')[0].split('?')[0]
     if not href or href.startswith(('http://', 'https://', 'mailto:', 'javascript:')):
         return None
-    if href.startswith('/Knowledge-platform.com/'):
-        p = href[len('/Knowledge-platform.com/'):]
+    if href.startswith('/library-music-lab/'):
+        p = href[len('/library-music-lab/'):]
     elif href.startswith('/'):
         p = href[1:]
     else:

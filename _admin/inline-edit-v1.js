@@ -619,7 +619,7 @@
     if (box) { if (em) box.title = '目前登入帳號：' + em; return; }
     var label = (em && em !== '(未登入/讀不到)') ? '🔑 登入中（' + em + '）但沒有編輯權限' : '🔑 站主登入後可編輯';
     var a = el('a', 'u4ie-login', label);
-    a.href = '/Knowledge-platform.com/login.html';
+    a.href = '/library-music-lab/login.html';
     a.title = '用站主帳號登入後，右上角會出現 ✏️ 就地編輯';
     document.body.appendChild(a);
   }

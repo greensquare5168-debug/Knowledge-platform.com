@@ -11,7 +11,7 @@
    ═══════════════════════════════════════════════════════════════ */
 (function(){
   var WL = null, CB = [];
-  var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
+  var HBASE = 'https://greensquare5168-debug.github.io/library-music-lab/';
   function base(){
     var s = document.querySelector('script[src*="worklinks.js"]');
     if(s){
@@ -64,7 +64,7 @@
       var s = liEl.querySelector('span.lbl');
       if(s && lbl){ s.textContent = lbl; }
       var same = liEl.querySelector('a.same');
-      if(same && !same.getAttribute('href')){ same.setAttribute('href', '/Knowledge-platform.com/' + tgt + '/'); }
+      if(same && !same.getAttribute('href')){ same.setAttribute('href', '/library-music-lab/' + tgt + '/'); }
     }
   }
   function load(cb){

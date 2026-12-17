@@ -1720,7 +1720,7 @@ body.u4ie-mode .yt-mini{display:none!important}
    先前靠 href 比對隱藏，但側欄那顆是「on」狀態、且部分頁 href 寫法不同 → 會漏掉，
    這裡改成：頁首內的 topnav / brandnav 一律不得出現這兩顆按鈕 */
 .site-head .topnav a.navbtn.on[href*="%E5%9C%96%E6%9B%B8%E9%A4%A8%E9%9F%B3%E6%A8%82"],
-.site-head .topnav a.navbtn[href*="/Knowledge-platform.com/"][href*="%E5%9C%96%E6%9B%B8%E9%A4%A8"],
+.site-head .topnav a.navbtn[href*="/library-music-lab/"][href*="%E5%9C%96%E6%9B%B8%E9%A4%A8"],
 .site-head .brandnav{display:none !important}
 .head-row .brandnav{display:flex;align-items:center;gap:8px;margin-left:14px}
 .head-row .brandnav .navbtn.on{background:var(--link);color:#fff;border-color:var(--link);font-weight:700}

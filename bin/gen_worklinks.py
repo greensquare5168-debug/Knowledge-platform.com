@@ -60,8 +60,8 @@ def main():
                 seg=li[hstart:sm0.start()]
                 pos0=sm0.end()
                 u=html.unescape(u).split('#')[0].split('?')[0]
-                if not u.startswith('/Knowledge-platform.com/'): continue
-                tgt=urllib.parse.unquote(u).split('/Knowledge-platform.com/')[1].strip('/')
+                if not u.startswith('/library-music-lab/'): continue
+                tgt=urllib.parse.unquote(u).split('/library-music-lab/')[1].strip('/')
                 one(seg,tgt)
     out={}
     for tgt,rec in info.items():

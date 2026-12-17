@@ -55,7 +55,7 @@ for prog in PROGS:
 
 
 def locate(u):
-    """從 /Knowledge-platform.com/library-music-lab/<節目>/…/<目標>/ 解析出 (節目, 目標資料夾)"""
+    """從 /library-music-lab/library-music-lab/<節目>/…/<目標>/ 解析出 (節目, 目標資料夾)"""
     parts = u.rstrip('/').split('/')
     for i in range(1, len(parts)):
         if parts[i - 1] in PROGSET:
@@ -91,7 +91,7 @@ print(f'站上正式名稱：{len(official)} 筆')
 
 # ---------- 3. 掃全站修正 ----------
 LI_RE = re.compile(
-    r'<li[^>]*>(?:(?!</li>).)*?<a href="(/Knowledge-platform.com/[^"]*?/)"[^>]*>([^<]{1,200})</a>'
+    r'<li[^>]*>(?:(?!</li>).)*?<a href="(/library-music-lab/[^"]*?/)"[^>]*>([^<]{1,200})</a>'
     r'(?:(?!</li>).)*?</li>', re.S)
 
 changed = files = 0

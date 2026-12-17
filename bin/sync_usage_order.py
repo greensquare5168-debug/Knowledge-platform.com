@@ -36,8 +36,8 @@ def norm(base, href):
     href = href.split('#')[0].split('?')[0]
     if href.startswith('http') or href.startswith('mailto:'):
         return None
-    if href.startswith('/Knowledge-platform.com/'):
-        p = href[len('/Knowledge-platform.com/'):]
+    if href.startswith('/library-music-lab/'):
+        p = href[len('/library-music-lab/'):]
     elif href.startswith('/'):
         return None
     else:
@@ -79,13 +79,13 @@ RANK = build_rank()
 
 
 def _rel_path(href, page=None):
-    """任何形式的 href（絕對 /Knowledge-platform.com/… 或相對 ../）→ 站根相對路徑"""
+    """任何形式的 href（絕對 /library-music-lab/… 或相對 ../）→ 站根相對路徑"""
     path = href.split('#')[0].split('?')[0]
     if path.startswith('http') or path.startswith('mailto:'):
         return None
-    if path.startswith('/Knowledge-platform.com/'):
+    if path.startswith('/library-music-lab/'):
         # 絕對站台路徑：直接對站根（不依頁面位置）
-        p = urllib.parse.unquote(path[len('/Knowledge-platform.com/'):])
+        p = urllib.parse.unquote(path[len('/library-music-lab/'):])
     elif path.startswith('/'):
         return None
     else:
@@ -106,13 +106,13 @@ def tolocal(href, page=None):
 
 
 def _old_tolocal(href):
-    if not href.startswith('/Knowledge-platform.com/'):
+    if not href.startswith('/library-music-lab/'):
         return None
-    q = urllib.parse.unquote(href.split('#')[0][len('/Knowledge-platform.com/'):])
+    q = urllib.parse.unquote(href.split('#')[0][len('/library-music-lab/'):])
     if not q.endswith('.html'):
         q = os.path.join(q, 'index.html')
     q = os.path.normpath(q)
-    # build_rank 的 key 是「站根相對（含 library-music-lab/）」；/Knowledge-platform.com/ 省略了這一層
+    # build_rank 的 key 是「站根相對（含 library-music-lab/）」；/library-music-lab/ 省略了這一層
     return q if os.path.exists(q) else os.path.join('library-music-lab', q)
 
 

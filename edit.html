@@ -117,7 +117,7 @@ import { OWNER_EMAILS } from './role.js';
 const OWNER = 'greensquare5168-debug';
 const REPO  = 'music-library';
 const BRANCH= 'master';
-// 用 GitHub Pages 網址反推站台根路徑（例 /Knowledge-platform.com/）
+// 用 GitHub Pages 網址反推站台根路徑（例 /library-music-lab/）
 const ROOT = location.pathname.replace(/edit\.html$/, '');
 const TOKEN_KEY = 'u4_gh_token_v1';
 
@@ -232,7 +232,7 @@ function loadRank(){
 function rankKey(href){
   if (!href || href.startsWith('http') || href.startsWith('mailto:')) return '';
   let p = href.split('#')[0].split('?')[0];
-  if (p.startsWith('/Knowledge-platform.com/')) p = p.slice('/Knowledge-platform.com/'.length);
+  if (p.startsWith('/library-music-lab/')) p = p.slice('/library-music-lab/'.length);
   else if (p.startsWith('/')) return '';
   p = decodeURIComponent(p).replace(/\\/g,'/');
   const parts = p.split('/').filter(x => x !== '' && x !== '.');
@@ -333,7 +333,7 @@ function loadSiteNames(){
 function nameKey(href){
   if (!href || href.startsWith('http') || href.startsWith('mailto:')) return '';
   let p = href.split('#')[0].split('?')[0];
-  if (p.startsWith('/Knowledge-platform.com/')) p = p.slice('/Knowledge-platform.com/'.length);
+  if (p.startsWith('/library-music-lab/')) p = p.slice('/library-music-lab/'.length);
   else if (p.startsWith('/')) return '';
   p = decodeURIComponent(p).replace(/\\/g,'/');
   const parts = p.split('/').filter(x => x !== '' && x !== '.');
@@ -420,7 +420,7 @@ async function search(){
       if (!hitT && !hitK && !hitP) continue;
       let p = decodeURIComponent((it.p || '').split('?')[0].split('#')[0]);
       p = p.replace(/^\.\.\//,'');
-      if (p.startsWith('Knowledge-platform.com/')) p = p.slice('Knowledge-platform.com/'.length);
+      if (p.startsWith('library-music-lab/')) p = p.slice('library-music-lab/'.length);
       if (!p) continue;
       if (!p.endsWith('index.html')) p = p.replace(/\/$/,'') + '/index.html';
       if (!p.startsWith('library-music-lab/')) continue;
@@ -482,7 +482,7 @@ function renderUsage(){
         <label>作品標題（存檔會自動改成站上正式名稱${u.siteFixed?' ✅已對到':' ⚠️未對到，請確認連結'}）</label>
         <input type="text" data-i="${i}" data-f="title" value="${esc(u.title||'')}"${u.siteFixed?' readonly style="background:#f6f8fb;color:#5c6675"':''}>
         <div style="height:6px"></div>
-        <label>連結（單集網址，/Knowledge-platform.com/… 開頭）</label>
+        <label>連結（單集網址，/library-music-lab/… 開頭）</label>
         <input type="text" data-i="${i}" data-f="href" value="${esc(u.href||'')}">
         <div style="height:6px"></div>
         <label>括號標記（可留空，例：兔子公主 哥哥姐姐）</label>

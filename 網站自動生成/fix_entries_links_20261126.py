@@ -58,8 +58,8 @@ for dirpath, _, fs in os.walk(ROOT):
                 continue
             href = am.group(1)
             target = None
-            if href.startswith('/Knowledge-platform.com/'):
-                target = urllib.parse.unquote(href[len('/Knowledge-platform.com/'):]).rstrip('/')
+            if href.startswith('/library-music-lab/'):
+                target = urllib.parse.unquote(href[len('/library-music-lab/'):]).rstrip('/')
                 abs_target = os.path.join(os.getcwd(), target)
             else:
                 target = os.path.normpath(os.path.join(page_rel, urllib.parse.unquote(href))).rstrip('/')
@@ -77,9 +77,9 @@ for dirpath, _, fs in os.walk(ROOT):
             if not rel_from_page.startswith('.'):
                 rel_from_page = './' + rel_from_page
             new_href = urllib.parse.quote(rel_from_page) + '/'
-            # 保留原始 href 風格（絕對 vs 相對）：原為 /Knowledge-platform.com/ 開頭就用絕對
-            if href.startswith('/Knowledge-platform.com/'):
-                new_href = '/Knowledge-platform.com/' + urllib.parse.quote(good) + '/'
+            # 保留原始 href 風格（絕對 vs 相對）：原為 /library-music-lab/ 開頭就用絕對
+            if href.startswith('/library-music-lab/'):
+                new_href = '/library-music-lab/' + urllib.parse.quote(good) + '/'
             new_li = li.replace(f'<a href="{href}"', f'<a href="{new_href}"', 1)
             new_body = new_body.replace(li, new_li, 1)
             touched += 1

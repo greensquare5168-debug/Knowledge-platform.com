@@ -4,7 +4,7 @@
 全站頁眉統一轉換（2026-12-07）
 把各頁面「寫死的 <header class="site-head">…</header>」換成
   <div id="u4h"></div><script src="<loader路徑>"></script>
-之後頁眉只由 Knowledge-platform.com/header.html 一份控制。
+之後頁眉只由 library-music-lab/header.html 一份控制。
 
 用法：
   python3 unify_header.py --dir <站台根目錄> --loader <loader 的絕對網址>
