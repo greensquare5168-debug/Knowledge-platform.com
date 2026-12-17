@@ -3809,12 +3809,20 @@ html body:not(.x) main.wrap .album-card .blankline + ul.entries{
   margin-top:13.4px !important;
 }
 
-/* ---- ⑦ 片頭曲／片尾曲列：框滿寬靠左、高度 36px、文字在框下 ---- */
+/* ---- ⑦ 片頭曲／片尾曲列：框滿寬靠左、高度 36px、文字在框下 ----
+   2026-12-17 孝瓏：「片尾曲變成這樣了，請改回標題在上，曲目在下，那個黑點也刪掉」
+   真因：有些頁面的 <li class="r-outro"> 被放在 <ul class="entries"> 之外（.album-card 直屬 li），
+        舊規則只寫 ul.entries > li.r-outro → 不 match → li 退回 UA 預設 list-item（黑點）＋同一行。
+   修法：把「.album-card 直屬 li.r-intro／r-outro」也列進同一套規則（並補 list-style:none）。 */
 html body .album-card ul.entries > li.r-intro,
 html body .album-card .entries > li.r-intro,
 html body .album-card ul.entries > li.r-outro,
-html body .album-card .entries > li.r-outro{
+html body .album-card .entries > li.r-outro,
+html body .album-card > li.r-intro,
+html body .album-card > li.r-outro{
   display:block !important;
+  list-style:none !important;
+  list-style-type:none !important;
   width:100% !important;
   min-height:0 !important;
   box-sizing:border-box !important;
@@ -7691,3 +7699,136 @@ html body .album-card .unit[data-label="香博士時間"] .hyl:not(#v406):not(#v
 html body .album-card .unit[data-label="香博士時間"] .hx:not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406){line-height:20px !important;}
 html body .album-card .unit[data-label="香博士時間"] .hb:not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406):not(#v406){line-height:20px !important;}
 /* 2026-12-17 香博士時間 反白重疊 v2 END */
+
+/* ==========================================================================
+   2026-12-17 19:2x【孝瓏：片尾曲變成「黑點＋片尾曲 曲目同一行」→ 改回標題在上、曲目在下、無黑點】
+   真因（Playwright + CDP getMatchedStylesForNode 實測）：
+     第10集等頁面的 <li class="r-outro"> 被放在 <ul class="entries"> 之外（.album-card 直屬 li），
+     而全站 r-outro／r-intro 的排版規則都寫成 "ul.entries > li.r-outro" → 一條都不 match，
+     li 退回 UA 預設 display:list-item（＝那個黑點）＋ line-height:0（框與曲目同一行）。
+     第29集示範：<div class="blankline">&nbsp;</div><ul class="entries"><li class="r-outro">… → 正常（標題在上、曲目在下、無黑點）。
+   修法：新增「.album-card 直屬 li.r-outro／r-intro」一套規則，內容與 ul.entries 內那套相同。
+   ========================================================================== */
+html body .album-card > li.r-outro,
+html body .album-card > li.r-intro,
+html body main.wrap .album-card > li.r-outro,
+html body main.wrap .album-card > li.r-intro,
+html body[data-show] main.wrap .album-card > li.r-outro,
+html body[data-show] main.wrap .album-card > li.r-intro,
+html body[data-show][data-season] main.wrap .album-card > li.r-outro,
+html body[data-show][data-season] main.wrap .album-card > li.r-intro{
+  display:block !important;
+  list-style:none !important;
+  list-style-type:none !important;
+  position:static !important;
+  width:100% !important;
+  min-height:0 !important;
+  height:auto !important;
+  box-sizing:border-box !important;
+  line-height:0 !important;
+  font-size:16px !important;
+  padding:0 !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  vertical-align:top !important;
+}
+html body .album-card > li.r-outro > div.unit,
+html body .album-card > li.r-outro > div.unit.sm,
+html body .album-card > li.r-intro > div.unit,
+html body .album-card > li.r-intro > div.unit.sm,
+html body main.wrap .album-card > li.r-outro > div.unit,
+html body main.wrap .album-card > li.r-outro > div.unit.sm,
+html body main.wrap .album-card > li.r-intro > div.unit,
+html body main.wrap .album-card > li.r-intro > div.unit.sm,
+html body[data-show] main.wrap .album-card > li.r-outro > div.unit,
+html body[data-show] main.wrap .album-card > li.r-outro > div.unit.sm,
+html body[data-show] main.wrap .album-card > li.r-intro > div.unit,
+html body[data-show] main.wrap .album-card > li.r-intro > div.unit.sm{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:100% !important;
+  min-width:0 !important;
+  height:36px !important;
+  min-height:36px !important;
+  max-height:36px !important;
+  margin:0 !important;
+  padding:0 14px !important;
+  box-sizing:border-box !important;
+  line-height:22.4px !important;
+  font-size:16px !important;
+  vertical-align:top !important;
+  text-align:left !important;
+}
+html body .album-card > li.r-outro > a:not(.same),
+html body .album-card > li.r-outro > span.lbl,
+html body .album-card > li.r-outro > span.role,
+html body .album-card > li.r-intro > a:not(.same),
+html body .album-card > li.r-intro > span.lbl,
+html body .album-card > li.r-intro > span.role{
+  display:inline-block !important;
+  line-height:27.2px !important;
+  font-size:16px !important;
+  vertical-align:baseline !important;
+  padding-left:0 !important;
+}
+html body .album-card > li.r-outro > a.same,
+html body .album-card > li.r-intro > a.same{
+  display:inline-block !important;
+  line-height:1 !important;
+  vertical-align:baseline !important;
+}
+/* 2026-12-17 片尾曲（.album-card 直屬 li）END */
+
+/* 2026-12-17 19:3x 同場加映：上面那套被 #v93b（24 個 :not）壓掉 → 用 40 個 :not(#zz2) 拉權重鎖回：
+   片尾曲/片頭曲小框＝block 滿寬、行盒 24px（與第29集正常頁一致），曲目列在下一行。 */
+html body .album-card > li.r-outro > div.unit:not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2),
+html body .album-card > li.r-intro > div.unit:not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2){
+  display:block !important;
+  float:none !important;
+  width:100% !important;
+  height:24px !important;
+  min-height:24px !important;
+  max-height:24px !important;
+  line-height:24px !important;
+  font-size:16px !important;
+  padding:0 !important;
+  margin:0 !important;
+  clip-path:none !important;
+  -webkit-clip-path:none !important;
+  overflow:visible !important;
+}
+html body .album-card > li.r-outro:not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2),
+html body .album-card > li.r-intro:not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2):not(#zz2){
+  display:block !important;
+  list-style:none !important;
+  list-style-type:none !important;
+  width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  line-height:0 !important;
+  font-size:16px !important;
+  padding:0 !important;
+  margin:0 !important;
+  box-sizing:border-box !important;
+}
+/* 2026-12-17 片尾曲 直屬 li（權重版）END */
+/* 2026-12-17 19:4x 同框：v26c 把 max-width 鎖成 max-content（框只包文字）→ 直屬 li 版要拉回 100%
+   （第29集正常頁 框寬＝914 滿寬），權重 45 個 :not(#zz3) */
+html body .album-card > li.r-outro > div.unit.sm:not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3),
+html body .album-card > li.r-intro > div.unit.sm:not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3):not(#zz3){
+  max-width:none !important;
+  width:100% !important;
+  float:none !important;
+  display:block !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  margin-top:0 !important;
+  margin-bottom:0 !important;
+  clip-path:none !important;
+  -webkit-clip-path:none !important;
+}
+/* 2026-12-17 片尾曲 直屬 li max-width END */
