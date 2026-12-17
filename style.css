@@ -7481,3 +7481,46 @@ html body .album-card ul.entries > li > span.lbl:not(#v394):not(#v394):not(#v394
    修法：gap 歸 0（香與博士時間緊貼）。 */
 .unit[data-label="香博士時間"] .hyl{gap:0 !important}
 /* 2026-12-17 香博士時間 間隙刪除 END */
+
+/* ==== 2026-12-17 11:2x【孝瓏：香博士時間「香」與「博士時間」要緊貼（截圖顯示藍底被拆成兩塊、中間白縫）】
+   真因：5031 行「④ 大框 .unit → background:none !important」把香博士時間字卡藍天綠地底圖洗掉，
+        且 .hyl 的 gap 仍是 8px（我的 gap 規則權重 0,2,0 輸給 0,3,0 的 html body .album-card .unit）。
+   修法：用最高權重把 香博士時間 卡片的底圖/內距/圓角補回，並把 .hyl gap 歸 0、字色還原。
+   注意：本規則用 id 疊加權重，放在檔尾。 */
+html body .album-card .unit[data-label="香博士時間"]:not(#v395):not(#v395):not(#v395):not(#v395){
+  background-color:#4aa3e0 !important;
+  background-image:linear-gradient(180deg,#2f8fd8 0%,#63b8ea 58%,#5cb84f 58%,#3f8f38 100%) !important;
+  border:none !important;
+  border-radius:10px !important;
+  padding:10px 14px !important;
+  min-height:56px !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  overflow:hidden !important;
+  position:relative !important;
+}
+html body .album-card .unit[data-label="香博士時間"] .hyl:not(#v395):not(#v395):not(#v395):not(#v395){
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:0 !important;
+  transform:none !important;
+}
+html body .album-card .unit[data-label="香博士時間"] .hx:not(#v395):not(#v395):not(#v395):not(#v395){
+  color:#e02b1d !important;
+  font-size:22px !important;
+  font-weight:900 !important;
+  line-height:1 !important;
+  display:inline-block !important;
+  transform:none !important;
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
+}
+html body .album-card .unit[data-label="香博士時間"] .hb:not(#v395):not(#v395):not(#v395):not(#v395){
+  color:#111 !important;
+  font-size:16px !important;
+  font-weight:800 !important;
+  letter-spacing:normal !important;
+  line-height:1 !important;
+}
+/* 2026-12-17 香博士時間 字卡底圖還原＋緊貼 END */
