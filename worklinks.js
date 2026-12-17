@@ -43,6 +43,9 @@
       var rec = WL[tgt];
       if(!rec) continue;
       var url = rec[0] || '', name = rec[1] || '', lbl = rec[2] || '';
+      var ovN = el.getAttribute('data-wl-name'), ovU = el.getAttribute('data-wl-url');
+      if(ovN) name = ovN;
+      if(ovU) url = ovU;
       var liEl = el.tagName === 'LI' ? el : (el.closest ? el.closest('li') : el.parentNode);
       if(!liEl) continue;
       var a = liEl.querySelector('a.wlname, a[data-wl]');
