@@ -11,8 +11,8 @@ def resolve(pdir, url):
     if not u:
         return None
     u = urllib.parse.unquote(u)
-    if u.startswith("/music-library/"):
-        p = os.path.join(BASE, u[len("/music-library/"):])
+    if u.startswith("/Knowledge-platform.com/"):
+        p = os.path.join(BASE, u[len("/Knowledge-platform.com/"):])
     elif u.startswith("/"):
         p = os.path.join(BASE, u.lstrip("/"))
     else:
@@ -40,7 +40,7 @@ for root, dirs, files in os.walk(BASE):
     rel = os.path.relpath(root, BASE)
     depth = 0 if rel == "." else len(rel.split(os.sep))
     ancestors = [] if rel == "." else rel.split(os.sep)
-    abs_prefix = "/music-library/" + urllib.parse.quote("/".join(ancestors) + "/") if ancestors else "/music-library/"
+    abs_prefix = "/Knowledge-platform.com/" + urllib.parse.quote("/".join(ancestors) + "/") if ancestors else "/Knowledge-platform.com/"
 
     # 1) 舊品牌名 Deep East Music → deep-east
     if "Deep%20East%20Music" in s:
@@ -57,7 +57,7 @@ for root, dirs, files in os.walk(BASE):
             if not url.startswith("%E7%8B%97"):   # 狗狗週記-
                 return m.group(0)
             fixed_rel += 1
-            return 'href="/music-library/%s"' % urllib.parse.quote(
+            return 'href="/Knowledge-platform.com/%s"' % urllib.parse.quote(
                 "罐頭音樂研究所/momo親子台/狗狗週記/" + urllib.parse.unquote(url))
         s = LINK.sub(fixdg, s)
 
@@ -81,14 +81,14 @@ for root, dirs, files in os.walk(BASE):
             if best is not None:
                 path = "/".join(ancestors[: best + 1]) + "/"
                 fixed_crumb += 1
-                return 'href="/music-library/%s"' % urllib.parse.quote(path)
+                return 'href="/Knowledge-platform.com/%s"' % urllib.parse.quote(path)
             # 退回：裁到最近存在層
             for k in range(len(ancestors), -1, -1):
                 path = "/".join(ancestors[:k]) + ("/" if k else "")
                 cand = os.path.join(BASE, path, "index.html")
                 if os.path.exists(cand):
                     fixed_crumb += 1
-                    return 'href="/music-library/%s"' % urllib.parse.quote(path)
+                    return 'href="/Knowledge-platform.com/%s"' % urllib.parse.quote(path)
             return mm.group(0)
         nb = re.sub(r'href="([^"]*)"(?:[^>]*)>([^<]*)</a>', fixcrumb, body)
         if nb != body:

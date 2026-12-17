@@ -97,8 +97,8 @@ PUB_BADGE = {
 
 def resolve(dp, href):
     d = unquote(href.split('?')[0].split('#')[0]).rstrip('/')
-    if d.startswith('/music-library/'):
-        d = d[len('/music-library/'):]
+    if d.startswith('/Knowledge-platform.com/'):
+        d = d[len('/Knowledge-platform.com/'):]
     elif d.startswith('/'):
         d = d.lstrip('/')
     if not d.startswith('罐頭音樂研究所'):

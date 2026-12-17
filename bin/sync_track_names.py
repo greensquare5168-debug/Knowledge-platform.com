@@ -25,8 +25,8 @@ def txt(s):
 
 def resolve(dp, href):
     path = href.split('?')[0].split('#')[0]
-    if path.startswith('/music-library/'):
-        fp = path[len('/music-library/'):]
+    if path.startswith('/Knowledge-platform.com/'):
+        fp = path[len('/Knowledge-platform.com/'):]
     else:
         fp = os.path.relpath(os.path.normpath(os.path.join(dp, path)), SITE)
     fp = urllib.parse.unquote(fp).rstrip('/')

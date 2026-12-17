@@ -413,7 +413,7 @@ function openWin(u){
 /* 站內搜尋：導覽列搜尋框（2026-10-28） */
 (function(){
   function go(inp){
-    var url=inp.getAttribute('data-go')||'/music-library/搜尋/index.html';
+    var url=inp.getAttribute('data-go')||'/Knowledge-platform.com/搜尋/index.html';
     location.href=url+'?q='+encodeURIComponent(inp.value.trim());
   }
   document.querySelectorAll('.navsearch').forEach(function(box){
@@ -545,7 +545,7 @@ function openWin(u){
     /* 2026-12-02 20:40 孝瓏：已登入時必須把頁首「登入／註冊」換成名字 → 只在『未登入』時才跳過 */
     if(hdr&&hdr.querySelector('a[href*="login.html"]') && !sbSession() && !(hdr.querySelector('.authchip.user'))) return;
     /* 2026-12-02 孝瓏：登入後要回「登入前那一頁」→ 靜態按鈕補上 next=目前頁面
-       root = app.js 所在目錄（例 https://…/music-library/ 或 …/music-library/罐頭音樂研究所/）
+       root = app.js 所在目錄（例 https://…/Knowledge-platform.com/ 或 …/Knowledge-platform.com/罐頭音樂研究所/）
        目前頁面相對站根的路徑 = root 路徑之後的那一串 */
     try{
       var cur=location.pathname||'/';
@@ -665,7 +665,7 @@ function openWin(u){
   try {
     var has = false;          /* 2026-11-25 再次確認：停用右下角聊天球 */
     try{ document.querySelectorAll('#u4chat-btn,#u4chat-panel').forEach(function(b){ b.remove(); }); }catch(e){}
-    if (has) import('/music-library/chat-owner.js').catch(function () {});
+    if (has) import('/Knowledge-platform.com/chat-owner.js').catch(function () {});
   } catch (e) {}
 })();
 
@@ -740,7 +740,7 @@ function openWin(u){
     // 以 app.js 的位置推算站台根目錄，再取得目前頁面的相對路徑
     var sc=document.currentScript;
     var arr=(sc&&sc.src)?new URL(sc.src).pathname.split('/'):[];
-    var root=arr.length?arr.slice(0,arr.length-1).join('/')+'/':'/music-library/';
+    var root=arr.length?arr.slice(0,arr.length-1).join('/')+'/':'/Knowledge-platform.com/';
     var here=location.pathname;
     var rel=(here.indexOf(root)===0)?here.slice(root.length):here.replace(/^\//,'');
     if(rel===''||rel.slice(-1)==='/') rel+='index.html';
@@ -756,7 +756,7 @@ function openWin(u){
       var _isLocal=_q.get('local')==='1' || sessionStorage.getItem('u4ie_local')==='1';
       if(_isLocal && !document.querySelector('.u4ie-btn') && !window.__U4IE_V2_LOADED){
         var _s=document.createElement('script');
-        _s.src='/music-library/_admin/inline-edit.js?local=1';
+        _s.src='/Knowledge-platform.com/_admin/inline-edit.js?local=1';
         _s.async=true; document.head.appendChild(_s);
         /* 本機站台（127.0.0.1:8899）→ 用相對路徑，避免路徑前綴不符 */
         if(location.hostname==='127.0.0.1' || location.hostname==='localhost'){
@@ -791,7 +791,7 @@ function openWin(u){
               break;
             }
           }
-          var u=(root||'/music-library/')+'_admin/inline-edit.js';
+          var u=(root||'/Knowledge-platform.com/')+'_admin/inline-edit.js';
           /* 2026-12-09 v108：本機編輯器站台 → 直接取編輯器自己供應的最新腳本（不必等 push） */
           try{
             if(location.hostname==='127.0.0.1'||location.hostname==='localhost'){

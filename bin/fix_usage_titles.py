@@ -15,10 +15,10 @@ DRY = '--dry' in sys.argv
 ALL = '--all' in sys.argv
 
 def local_path(href):
-    """把站內連結 /music-library/xxx 轉成檔案路徑"""
+    """把站內連結 /Knowledge-platform.com/xxx 轉成檔案路徑"""
     p = urllib.parse.unquote(href)
-    if p.startswith('/music-library/'):
-        p = p[len('/music-library/'):]
+    if p.startswith('/Knowledge-platform.com/'):
+        p = p[len('/Knowledge-platform.com/'):]
     full = os.path.join(ROOT, p)
     if os.path.isdir(full):
         full = os.path.join(full, 'index.html')
@@ -43,7 +43,7 @@ def txt_short(t):
     return re.sub(r'\s+', '', t)
 
 
-LI = re.compile(r'<li><a href="(/music-library/[^"]+)"([^>]*)>(.*?)</a>', re.S)
+LI = re.compile(r'<li><a href="(/Knowledge-platform.com/[^"]+)"([^>]*)>(.*?)</a>', re.S)
 
 changed_pages = 0
 changed_items = 0

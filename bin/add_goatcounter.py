@@ -8,7 +8,7 @@
   - 只處理 git 追蹤的 *.html
   - 已含 gc.zgo.at 者跳過
   - 插在第一個 </head> 前（沒有 </head> 就插在 <body> 前）
-  - 路徑一律用相對路徑 gc.js（GitHub Pages 在 /music-library/ 子目錄）
+  - 路徑一律用相對路徑 gc.js（GitHub Pages 在 /Knowledge-platform.com/ 子目錄）
 """
 import argparse
 import re

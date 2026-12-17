@@ -114,7 +114,7 @@ def main():
         if '童話世界 第' not in s or '哥哥姐姐' not in s:
             continue
         # 找每一個使用作品 li
-        for li in re.finditer(r'<li><a href="(/music-library/[^"]*)">([^<]*)</a><span class="lbl">（([^）]*)）</span></li>', s):
+        for li in re.finditer(r'<li><a href="(/Knowledge-platform.com/[^"]*)">([^<]*)</a><span class="lbl">（([^）]*)）</span></li>', s):
             href, title, lbl = li.group(1), li.group(2), li.group(3)
             if '童話世界 第' not in title:
                 continue

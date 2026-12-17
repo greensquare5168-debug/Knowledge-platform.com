@@ -24,8 +24,8 @@ def to_file(path):
     if not path.startswith('/'):
         return None
     fp = path.split('?')[0].split('#')[0]
-    if fp.startswith('/music-library/'):
-        fp = fp[len('/music-library/'):]
+    if fp.startswith('/Knowledge-platform.com/'):
+        fp = fp[len('/Knowledge-platform.com/'):]
     fp = urllib.parse.unquote(fp).rstrip('/')
     return fp if fp.endswith('.html') else fp + '/index.html'
 

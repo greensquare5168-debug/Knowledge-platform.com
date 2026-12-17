@@ -100,7 +100,7 @@ for d in dirs:
     m = re.search(r"<h1>(.*?) - (.*?)</h1>", s)
     t, c = m.group(1), m.group(2)
     used = t in ("Death Trap", "Bossa Cubana")
-    rows.append('<li><a class="row" href="/music-library/%s"><span class="rn">%s<span class="rnsub">%s</span></span>'
+    rows.append('<li><a class="row" href="/Knowledge-platform.com/%s"><span class="rn">%s<span class="rnsub">%s</span></span>'
                 '<span class="muted"></span>%s%s%s</a></li>' % (
                     urllib.parse.quote(SON + "/" + ADIR + "/" + d + "/"), t, c, MY if used else MX, YT, GO))
 alb = SON + "/" + ADIR + "/index.html"

@@ -2,8 +2,8 @@ import re, os, sys, urllib.parse, json
 ROOT='使用公司/index.html'
 def norm(base, href):
     href=href.split('#')[0]
-    if href.startswith('/music-library/'):
-        p=href[len('/music-library/'):]
+    if href.startswith('/Knowledge-platform.com/'):
+        p=href[len('/Knowledge-platform.com/'):]
     elif href.startswith('http'):
         return None
     else:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """全站連結總修（2026-11-26 孝瓏同意「開始」）
-1) 以 ../ 開頭的連結 → 依頁面實際位置解析成 /music-library/<repo 相對路徑>，
+1) 以 ../ 開頭的連結 → 依頁面實際位置解析成 /Knowledge-platform.com/<repo 相對路徑>，
    解析不到就往前少算 1~3 層（修層數多算），最後再試目錄改名對照表。
 2) 已知改名：on-jiten-2-jingle-bridge → on-jiten-vol2-jingle-bridge
 3) 站內 <a href="..."> 的 index.html 尾巴保留；?query / #hash 保留
@@ -81,10 +81,10 @@ for p in glob.glob(os.path.join(BASE, '**', 'index.html'), recursive=True):
         # 樣式表重複層數（../../style-...css 或 ../../../style.css）
         if re.search(r'(^|/)style(-[0-9]+)?\.css', href.split('?')[0]):
             newrel, tail = resolve(page_dir, href) if href.startswith('../') else (None, '')
-            if newrel and '/music-library/' not in href:
+            if newrel and '/Knowledge-platform.com/' not in href:
                 dirty[0] = True
                 stats['css_dup'] += 1
-                return m.group(1) + '/music-library/' + urllib.parse.quote(newrel).replace('%2F', '/') + tail + m.group(3)
+                return m.group(1) + '/Knowledge-platform.com/' + urllib.parse.quote(newrel).replace('%2F', '/') + tail + m.group(3)
             return m.group(0)
         if not href.startswith('../'):
             # 站內的 ./xxx/ 或 裸相對路徑且有改名需求
@@ -93,7 +93,7 @@ for p in glob.glob(os.path.join(BASE, '**', 'index.html'), recursive=True):
                 if newrel:
                     dirty[0] = True
                     stats['rename'] += 1
-                    return m.group(1) + '/music-library/' + urllib.parse.quote(newrel).replace('%2F', '/') + tail + m.group(3)
+                    return m.group(1) + '/Knowledge-platform.com/' + urllib.parse.quote(newrel).replace('%2F', '/') + tail + m.group(3)
             return m.group(0)
         org = os.path.normpath(os.path.join(page_dir, urllib.parse.unquote(href.split('?')[0].split('#')[0])))
         if path_ok(os.path.relpath(org, BASE)):
@@ -105,7 +105,7 @@ for p in glob.glob(os.path.join(BASE, '**', 'index.html'), recursive=True):
                 stats['rename'] += 1
             else:
                 stats['fixed'] += 1
-            return m.group(1) + '/music-library/' + urllib.parse.quote(newrel).replace('%2F', '/') + tail + m.group(3)
+            return m.group(1) + '/Knowledge-platform.com/' + urllib.parse.quote(newrel).replace('%2F', '/') + tail + m.group(3)
         stats['unresolved'] += 1
         unresolved[href] = unresolved.get(href, 0) + 1
         return m.group(0)

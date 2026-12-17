@@ -51,8 +51,8 @@ MUTED_RE = re.compile(r'<span class="muted"(?:\s[^>]*)?></span>')
 
 def norm_track(u):
     u = unquote(u).split('#')[0].split('?')[0]
-    if u.startswith('/music-library/'):
-        u = u[len('/music-library/'):]
+    if u.startswith('/Knowledge-platform.com/'):
+        u = u[len('/Knowledge-platform.com/'):]
     u = u.rstrip('/')
     if not u.endswith('.html'):
         u += '/index.html'
@@ -70,9 +70,9 @@ def track_has_usage(h):
     r"""曲目頁有沒有「使用作品」列。
 
     2026-12-15 修（USO-800 等 13 頁誤打 ✕ 的原因）：
-      舊寫法只認 `<li><a href="/music-library/...">` → 漏掉兩種實際存在的格式：
+      舊寫法只認 `<li><a href="/Knowledge-platform.com/...">` → 漏掉兩種實際存在的格式：
       ① <li><span class="u4line"><a …>  （dl-music jpx-pro-vol4/vol5）
-      ② href 是相對路徑（../../../../yoyotv/…），沒有 /music-library/
+      ② href 是相對路徑（../../../../yoyotv/…），沒有 /Knowledge-platform.com/
       ③ <ul class="entries"> 裡夾了 <div class="srccap"> 等雜內容，用 <ul>…</ul> 抓不到
     改法：h1 之後逐個 <li> 看，只要有 <a href>（排除 http/mailto 外連）就算有使用作品。
     """

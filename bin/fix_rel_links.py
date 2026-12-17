@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """修全站相對連結（2026-11-26，取代半調子的 fix_rel_links.py）
 規則：所有「以 ../ 開頭」的相對連結，一律依頁面實際位置解析成站台絕對路徑
-      /music-library/<repo 相對路徑>（含 ?query / #hash）
+      /Knowledge-platform.com/<repo 相對路徑>（含 ?query / #hash）
       若解析出的目標不存在（父層數多算），會往少算一層再試，最多差 3 層。
       目標不存在且無法修正 → 保留原樣並列入報告。
 用法：--apply
@@ -57,7 +57,7 @@ for p in glob.glob(os.path.join(BASE, '**', 'index.html'), recursive=True):
                     return m.group(0)  # 本來就對
                 changed[0] = True
                 stats['fixed'] += 1
-                return m.group(1) + '/music-library/' + urllib.parse.quote(newrel).replace('%2F', '/') + tail + m.group(3)
+                return m.group(1) + '/Knowledge-platform.com/' + urllib.parse.quote(newrel).replace('%2F', '/') + tail + m.group(3)
         stats['unresolvable'] += 1
         unres.add((href, rel))
         return m.group(0)
