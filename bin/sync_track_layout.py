@@ -193,7 +193,10 @@ def add_blank_before_units(src):
         # 是框：判斷上方
         need = False
         if prev is not None:
-            if prev.startswith('<ul'):
+            # 2026-12-17 修：前一個 token 是獨立空行 <li ...blankline>（不屬於任何 ul）→ 已補過，不要再補
+            if prev.startswith('<li') and 'blankline' in prev[:200]:
+                need = False
+            elif prev.startswith('<ul'):
                 # 前一個清單裡沒版面內容（只有空行 li）→ 不算一般文字
                 has_text = bool(re.search(r'<li(?![^>]*class="[^"]*blankline)[^>]*>', prev))
                 need = has_text
@@ -201,12 +204,12 @@ def add_blank_before_units(src):
                 if need and re.search(r'<li[^>]*blankline[^>]*>\s*(?:&nbsp;)?\s*</li>\s*</ul>\s*$', prev):
                     need = False
                 # 空行放在 </ul> 之後（<li class="blankline">）→ 也算已補過
-                if need and re.search(r'</ul>\s*<li class="blankline"', src[m.start() - len(prev):m.start()]):
+                if need and re.search(r'</ul>\s*<li[^>]*blankline', src[m.start() - len(prev):m.start()]):
                     need = False
             elif prev.startswith('<li'):
                 need = 'blankline' not in prev[:120]
                 # 這一頁很多頁面把空行放在 </ul> 之後（<li class="blankline">）→ 已補過就不重複
-                if need and re.search(r'</ul>\s*<li class="blankline"', src[m.start() - len(prev):m.start()]):
+                if need and re.search(r'</ul>\s*<li[^>]*blankline', src[m.start() - len(prev):m.start()]):
                     need = False
             elif prev.startswith('<div class="adsec'):
                 need = False
