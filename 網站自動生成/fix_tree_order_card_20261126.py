@@ -18,7 +18,7 @@ import sys
 import urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(BASE, 'library-music-lab')
+ROOT = os.path.join(BASE, 'music')
 DRY = '--dry-run' in sys.argv
 
 SUB_RE = re.compile(r'(<ul class="tree sub">)(.*?)(</ul>)', re.S)

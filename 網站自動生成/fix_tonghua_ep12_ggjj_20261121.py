@@ -9,7 +9,7 @@
 import re, sys, os, html as _html
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = os.path.join(BASE, 'library-music-lab/yoyotv/yoyo童話世界/yoyo童話世界-第12集-螢光森林花花找朋友/index.html')
+PAGE = os.path.join(BASE, 'music/yoyotv/yoyo童話世界/yoyo童話世界-第12集-螢光森林花花找朋友/index.html')
 
 EXPECT = ['Marching About', 'Playtime', 'Dark Planet', 'Village Playground', 'Village Playground',
           'Tune For Toon', "Swingin' George", 'Rainy Day']

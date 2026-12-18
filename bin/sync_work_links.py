@@ -16,7 +16,7 @@ import os, re, sys, html, urllib.parse
 from collections import Counter
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = 'library-music-lab'
+LIB = 'music'
 LI_RE = re.compile(r'<li[^>]*>\s*<a href="([^"]+)"([^>]*)>([\s\S]*?)</a>(\s*<span class="lbl">[^<]*</span>)?(\s*<a class="same" href="([^"]+)"[^>]*>↗</a>)?')
 
 

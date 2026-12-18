@@ -8,15 +8,15 @@
 import os, re, sys, urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VOL2 = os.path.join(BASE, 'library-music-lab', '圖書館音樂', 'dl-music', 'jpx-pro-vol2')
+VOL2 = os.path.join(BASE, 'music', '圖書館音樂', 'dl-music', 'jpx-pro-vol2')
 APPLY = '--apply' in sys.argv
 
 JOBS = [
     ('angels-wish-yamato-yuko',
-     'library-music-lab/yoyotv/yoyo點點名/yoyo點點名專輯/yoyo點點名專輯1-親子搖擺童樂會',
+     'music/yoyotv/yoyo點點名/yoyo點點名專輯/yoyo點點名專輯1-親子搖擺童樂會',
      '夜裡沒有小黑鬼'),
     ('exciting-adventure-team-yamato-yuko',
-     'library-music-lab/巧連智/快樂版/巧連智快樂版dvd/巧連智快樂版2009年02月號dvd',
+     'music/巧連智/快樂版/巧連智快樂版dvd/巧連智快樂版2009年02月號dvd',
      '培養專注力 一起來聽CD'),
 ]
 

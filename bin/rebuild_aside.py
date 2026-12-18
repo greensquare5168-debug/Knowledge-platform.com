@@ -4,7 +4,7 @@
 import json, os, re, sys, urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = "library-music-lab/圖書館音樂"
+LIB = "music/圖書館音樂"
 tl = json.load(open(os.path.join(BASE, "tree-lib.json"), encoding="utf-8"))
 root = tl[0]
 BRANDS = root["c"]

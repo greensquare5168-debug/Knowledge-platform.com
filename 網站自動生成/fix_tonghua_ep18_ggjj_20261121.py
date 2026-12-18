@@ -8,7 +8,7 @@
 import re, sys, os, html as _html
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = os.path.join(BASE, 'library-music-lab/yoyotv/yoyo童話世界/yoyo童話世界-第18集-大寶與二寶紅小鳥的魔豆/index.html')
+PAGE = os.path.join(BASE, 'music/yoyotv/yoyo童話世界/yoyo童話世界-第18集-大寶與二寶紅小鳥的魔豆/index.html')
 
 EXPECT = ['Frank Stamp', 'Alf And Edna', 'Dashing Desmond', 'Come And Play', 'Connemara Hills',
           'Booraye', 'Knockanore Hill', 'Village Scene', 'Lazybones', 'Spring Air', 'A Wee Dram',

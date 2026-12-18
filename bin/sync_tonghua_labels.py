@@ -36,7 +36,7 @@ except Exception:
     safe_write = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, 'library-music-lab')
+SITE = os.path.join(ROOT, 'music')
 SHOW_DIR = os.path.join(SITE, 'yoyotv', 'yoyo童話世界')
 LIB_DIR = os.path.join(SITE, '圖書館音樂')
 SHOW_PREFIX = 'YOYO童話世界'

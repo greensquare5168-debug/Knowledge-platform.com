@@ -15,7 +15,7 @@ import os, re, sys, html, urllib.parse
 from collections import Counter
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = 'library-music-lab'
+LIB = 'music'
 
 
 def txt(s):

@@ -33,7 +33,7 @@ except Exception:
     safe_write = None
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, 'library-music-lab')
+SITE = os.path.join(ROOT, 'music')
 
 TITLE_RE = re.compile(r'<h1[^>]*>(.*?)</h1>', re.S)
 ENTRIES_RE = re.compile(r'(<ul class="entries"[^>]*>)(.*?)(</ul>)', re.S)

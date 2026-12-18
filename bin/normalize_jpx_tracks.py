@@ -34,7 +34,7 @@ try:
 except Exception:
     safe_write = None
 
-BASE = os.path.join(SITE, 'library-music-lab/圖書館音樂/dl-music')
+BASE = os.path.join(SITE, 'music/圖書館音樂/dl-music')
 VOLS = ['jpx-pro-vol2', 'jpx-pro-vol4', 'jpx-pro-vol5']
 APPLY = '--apply' in sys.argv
 

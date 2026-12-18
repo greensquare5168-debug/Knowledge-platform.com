@@ -9,7 +9,7 @@
 import os, re, sys, urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = os.path.join(BASE, 'library-music-lab', '圖書館音樂', 'dl-music', 'jpx-pro-vol2',
+PAGE = os.path.join(BASE, 'music', '圖書館音樂', 'dl-music', 'jpx-pro-vol2',
                     'exciting-adventure-team-yamato-yuko', 'index.html')
 ORDER = ['yoyotv', '巧連智']  # 品牌優先序（由網站選單）
 DRY = '--dry' in sys.argv

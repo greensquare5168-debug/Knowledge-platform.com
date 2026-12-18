@@ -23,7 +23,7 @@ except Exception:
     safe_write = None
 
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = 'library-music-lab'
+LIB = 'music'
 CRUMB_RE = re.compile(r'<div class="crumb">([\s\S]*?)</div>')
 A_RE = re.compile(r'<a[^>]*>([^<]*)</a>')
 LI_RE = re.compile(r'(<li[^>]*>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)</a>)(\s*<span class="lbl">[^<]*</span>)?(\s*<a class="same" href="([^"]+)")')

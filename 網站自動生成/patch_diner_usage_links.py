@@ -33,7 +33,7 @@ MAP = {
 }
 
 changed = []
-files = list(Path(ROOT / 'library-music-lab' / '巧連智').rglob('index.html')) + \
+files = list(Path(ROOT / 'music' / '巧連智').rglob('index.html')) + \
         list(Path(ROOT / '使用公司').rglob('index.html'))
 
 for f in files:

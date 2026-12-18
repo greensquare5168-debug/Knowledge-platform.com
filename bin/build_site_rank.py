@@ -1,5 +1,5 @@
 import re, os, sys, urllib.parse, json
-ROOT='library-music-lab/company/index.html'
+ROOT='music/company/index.html'
 def norm(base, href):
     href=href.split('#')[0]
     if href.startswith('/Knowledge-platform.com/'):

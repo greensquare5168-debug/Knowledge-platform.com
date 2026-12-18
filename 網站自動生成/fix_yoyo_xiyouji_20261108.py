@@ -8,7 +8,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SHOW = ROOT / 'library-music-lab' / 'yoyotv' / 'yoyo嘻遊記'
+SHOW = ROOT / 'music' / 'yoyotv' / 'yoyo嘻遊記'
 
 PAIRS = [
     ('台中神攝手美照帶著走', '台中神攝手 美照帶著走'),

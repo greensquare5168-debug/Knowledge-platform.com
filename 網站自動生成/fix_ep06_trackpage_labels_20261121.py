@@ -6,7 +6,7 @@
 import os, re
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = os.path.join(BASE, 'library-music-lab/圖書館音樂')
+LIB = os.path.join(BASE, 'music/圖書館音樂')
 
 MAP = {
     'match/mat158-comedy-store/hat-cane-stephen-paul-martin': '自以為是的小波 哥哥姐姐',

@@ -5,7 +5,7 @@
    安全：
      - 只有站主帳號（OWNER_EMAILS）看得到 ✏️
      - 只提交白名單欄位（曲名／作者／使用作品／✓）
-     - 路徑一律由 U4 端 safe_page() 驗證（必須落在 library-music-lab 底下）
+     - 路徑一律由 U4 端 safe_page() 驗證（必須落在 music 底下）
      - 不 import 任何套件：直接讀 Supabase 存在 localStorage 的登入 session
 */
 (function () {
@@ -209,11 +209,11 @@
      節目頁（使用公司／品牌／節目／集）也要能就地編輯。
      這類頁面的「曲名／作者／使用作品」位於 .album-card 內的 h1 + ul.entries，
      與曲目頁同一套解析（pickText / pickArtist / pickUsage），所以直接放行。
-     仍然白名單制：只認 library-music-lab/ 底下、且頁面有 .album-card 的頁面。 */
+     仍然白名單制：只認 music/ 底下、且頁面有 .album-card 的頁面。 */
   var IS_PROGRAM = PATH.indexOf('/Knowledge-platform.com/') >= 0 && !!document.querySelector('.album-card');
   /* window.__U4IE_SERVER_READY 由 login.js / 本檔檢查設定：後端表存在才會是 true（預設 false） */
 
-  /* rel：從 GitHub Pages 根算起，例如 library-music-lab/圖書館音樂/<品牌>/<專輯>/<曲目>/index.html */
+  /* rel：從 GitHub Pages 根算起，例如 music/圖書館音樂/<品牌>/<專輯>/<曲目>/index.html */
   function relPath() {
     var i = PATH.lastIndexOf('/Knowledge-platform.com/');
     if (i < 0) return '';
@@ -248,7 +248,7 @@
       var title = (a.textContent || '').trim();
       if (!title || !href || /^(#|javascript:)/.test(href)) continue;
       var h = href; try { h = decodeURIComponent(href); } catch (e) {}
-      if (h.indexOf('library-music-lab') < 0) continue;
+      if (h.indexOf('music') < 0) continue;
       if (/\.(jpg|png|mp3|pdf)$/i.test(h)) continue;
       var key = href + '|' + title;
       if (seen[key]) continue;

@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 SITE = Path.home() / "clawd/projects/罐頭音樂/_site"
-P = SITE / "library-music-lab/yoyotv/yoyo點點名/單元/index.html"
+P = SITE / "music/yoyotv/yoyo點點名/單元/index.html"
 COVER_DIR = "assets/covers/yoyo-units"
 REL = "../../../../" + COVER_DIR  # 單元頁深度 4 層
 

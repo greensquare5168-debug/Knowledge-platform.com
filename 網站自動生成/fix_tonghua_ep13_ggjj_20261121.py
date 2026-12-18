@@ -8,7 +8,7 @@
 import re, sys, os, html as _html
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGE = os.path.join(BASE, 'library-music-lab/yoyotv/yoyo童話世界/yoyo童話世界-第13集-鴨媽媽的寶貝蛋小小姑娘/index.html')
+PAGE = os.path.join(BASE, 'music/yoyotv/yoyo童話世界/yoyo童話世界-第13集-鴨媽媽的寶貝蛋小小姑娘/index.html')
 
 # 允許的現況（修好前的舊結構 / 修好後的新結構）
 EXPECT = [

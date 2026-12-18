@@ -40,7 +40,7 @@ def main():
         if am and not rec['n']: rec['n']=html.unescape(re.sub(r'<[^>]+>','',am.group(2))).strip()
         if lm: rec['ls'][html.unescape(lm.group(1)).strip()]+=1
         if rec['tp'] is None:
-            tp=os.path.join(SITE,'library-music-lab/'+tgt.split('library-music-lab/')[1]+'/index.html') if 'library-music-lab/' in tgt else os.path.join(SITE,tgt,'index.html')
+            tp=os.path.join(SITE,'music/'+tgt.split('music/')[1]+'/index.html') if 'music/' in tgt else os.path.join(SITE,tgt,'index.html')
             rec['tp']=tp if os.path.isfile(tp) else ''
     for dp,ds,fs in os.walk(SITE):
         ds[:]=[d for d in ds if d not in SKIP and not d.startswith('.')]

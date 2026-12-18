@@ -29,7 +29,7 @@
   }
   function key(){
     var u = decodeURI(location.pathname);
-    var i = u.indexOf('library-music-lab/');
+    var i = u.indexOf('music/');
     var k = i >= 0 ? u.slice(i) : u.replace(/^\/+/, '');
     k = k.replace(/\/index\.html?$/i, '').replace(/\/+$/, '');
     return k;

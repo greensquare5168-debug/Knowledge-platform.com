@@ -24,7 +24,7 @@ try:
 except Exception:
     safe_write = None
 
-LIB = 'library-music-lab/圖書館音樂'
+LIB = 'music/圖書館音樂'
 
 SRCB_STYLE = ('position:relative;display:inline-flex;align-items:center;justify-content:center;'
               'width:43px;height:24px;flex:0 0 43px;margin-left:6px;margin-right:10px')
@@ -101,7 +101,7 @@ def resolve(dp, href):
         d = d[len('/Knowledge-platform.com/'):]
     elif d.startswith('/'):
         d = d.lstrip('/')
-    if not d.startswith('library-music-lab'):
+    if not d.startswith('music'):
         d = os.path.normpath(os.path.join(dp, d))
     d = os.path.normpath(d)
     return d if d.endswith('.html') else os.path.join(d, 'index.html')

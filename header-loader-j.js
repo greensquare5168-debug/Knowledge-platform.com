@@ -3,7 +3,7 @@
    用途：所有單元（music-library / multi-language / first-origins /
         animal-knowledge）都只放 <div id="u4h"></div>，
         由本檔去抓「唯一一份」header.html 注入。
-   → 改 library-music-lab/header.html 一次 = 全站同步。
+   → 改 music/header.html 一次 = 全站同步。
 
    各單元差異靠 <html data-u4pad="1"> 控制：
        有設 data-u4pad 的（例：語言學習區 body 有 padding:16px）

@@ -10,7 +10,7 @@
 import os, re, sys, urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VOL2 = os.path.join(BASE, 'library-music-lab', '圖書館音樂', 'dl-music', 'jpx-pro-vol2')
+VOL2 = os.path.join(BASE, 'music', '圖書館音樂', 'dl-music', 'jpx-pro-vol2')
 APPLY = '--apply' in sys.argv
 
 # slug → YouTube 影片 id（取自各曲目頁 ytframe）
@@ -33,7 +33,7 @@ print('YT ids:', YT)
 LI_RE = re.compile(r'<li><a href="(https://dl\.music-yamato\.jp/[^"]+)"([^>]*)>([^<]*)</a>(.*?)</li>', re.S)
 changed_files, changed_rows, skipped = 0, 0, 0
 
-for dp, dns, fs in os.walk(os.path.join(BASE, 'library-music-lab')):
+for dp, dns, fs in os.walk(os.path.join(BASE, 'music')):
     dns[:] = [d for d in dns if d != 'dl-music']
     if 'index.html' not in fs:
         continue

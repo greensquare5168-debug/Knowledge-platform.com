@@ -22,7 +22,7 @@ try:
 except Exception:
     safe_write = None
 
-LIB = 'library-music-lab'
+LIB = 'music'
 TPL = ('<iframe src="{URL}" title="{TITLE}" loading="lazy" referrerpolicy="no-referrer" '
        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
        'allowfullscreen></iframe>')

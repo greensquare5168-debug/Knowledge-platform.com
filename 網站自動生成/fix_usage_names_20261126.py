@@ -23,7 +23,7 @@ import urllib.parse
 import collections
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ROOT = os.path.join(BASE, 'library-music-lab')
+ROOT = os.path.join(BASE, 'music')
 DRY = '--dry-run' in sys.argv
 PROGS = [d for d in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, d))]
 PROGSET = set(PROGS)
@@ -55,7 +55,7 @@ for prog in PROGS:
 
 
 def locate(u):
-    """從 /Knowledge-platform.com/library-music-lab/<節目>/…/<目標>/ 解析出 (節目, 目標資料夾)"""
+    """從 /Knowledge-platform.com/music/<節目>/…/<目標>/ 解析出 (節目, 目標資料夾)"""
     parts = u.rstrip('/').split('/')
     for i in range(1, len(parts)):
         if parts[i - 1] in PROGSET:

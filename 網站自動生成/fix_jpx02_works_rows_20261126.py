@@ -5,7 +5,7 @@ import os,re,sys,urllib.parse
 
 APPLY='--apply' in sys.argv
 SITE='/Knowledge-platform.com/'
-BASE='library-music-lab/圖書館音樂/dl-music/jpx-pro-vol2'
+BASE='music/圖書館音樂/dl-music/jpx-pro-vol2'
 # 專輯頁曲名 → slug
 SLUG={
  'ピエロの帽子':'clown-hat-yamato-yuko',
@@ -40,7 +40,7 @@ row_re=re.compile(
  r'(?P<lbl><span class="lbl">（(?P<albl>[^<]*)）</span>)'
  r'(?P<tail></li>)')
 changed=0; pages=0; unk=set()
-for root,dirs,files in os.walk('library-music-lab'):
+for root,dirs,files in os.walk('music'):
     if 'index.html' not in files: continue
     if 'jpx-pro-vol2' in root: continue
     fp=os.path.join(root,'index.html')

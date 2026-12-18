@@ -3,7 +3,7 @@
    用途：所有單元（music-library / multi-language / first-origins /
         animal-knowledge）都只放 <div id="u4h"></div>，
         由本檔去抓「唯一一份」header.html 注入。
-   → 改 library-music-lab/header.html 一次 = 全站同步。
+   → 改 music/header.html 一次 = 全站同步。
 
    各單元差異靠 <html data-u4pad="1"> 控制：
        有設 data-u4pad 的（例：語言學習區 body 有 padding:16px）
@@ -17,7 +17,7 @@
 
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
-  var HV = '20261218a';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
+  var HV = '20261218b';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
@@ -272,7 +272,7 @@
         var old = document.querySelector('.crumb');
         if(!dc && !old) return;
         var HOME = HBASE + 'index.html';
-        var INST = HBASE + 'library-music-lab/';
+        var INST = HBASE + 'music/';
         var LIB  = INST + '%E5%9C%96%E6%9B%B8%E9%A4%A8%E9%9F%B3%E6%A8%82/';
         var out = [];
         function splitTxt(t){
@@ -297,10 +297,10 @@
 
         /* 補前綴：音樂圖書館單元一律 首頁 > 圖書館音樂研究所 [> 音樂圖書館] */
         var pp = decodeURIComponent(location.pathname);
-        var isLib = pp.indexOf('/圖書館音樂/') >= 0 || pp.indexOf('/使用公司/') >= 0 || pp.indexOf('/library-music-lab/company') >= 0 || pp.indexOf('/Knowledge-platform.com/') >= 0;
+        var isLib = pp.indexOf('/圖書館音樂/') >= 0 || pp.indexOf('/使用公司/') >= 0 || pp.indexOf('/music/company') >= 0 || pp.indexOf('/Knowledge-platform.com/') >= 0;
         if(isLib){
           var body = out.filter(function(x){ return x.text!=='首頁' && x.text!=='圖書館音樂研究所' && x.text!=='音樂圖書館'; });
-          if(pp.indexOf('/圖書館音樂/') >= 0 && !/\/library-music-lab\/?$/.test(pp)){
+          if(pp.indexOf('/圖書館音樂/') >= 0 && !/\/music\/?$/.test(pp)){
             body = body.filter(function(x){ return x.text!=='音樂圖書館'; });
             body.unshift({href:LIB, text:'音樂圖書館'});
           }

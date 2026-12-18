@@ -8,7 +8,7 @@
   4. 找不到對應的（外部連結、不在網站清單的作品）→ 排最後，彼此維持原相對次序
   5. 只搬「使用作品」的 <li>；來源連結（srccap/srcframe/ytframe）與空行（blankline）留在原位置
 
-用法（在 網站demo2/library-music-lab 下）：
+用法（在 網站demo2/music 下）：
   python3 ../../bin/sync_usage_order.py            # 預覽（dry-run）
   python3 ../../bin/sync_usage_order.py --apply    # 實際寫入（走 safe_html）
   python3 ../../bin/sync_usage_order.py --apply --from 圖書館音樂/cpm   # 只掃某子目錄
@@ -28,7 +28,7 @@ SUB = None
 if '--from' in sys.argv:
     SUB = sys.argv[sys.argv.index('--from') + 1]
 
-BASE = os.getcwd()  # library-music-lab
+BASE = os.getcwd()  # music
 RANK_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usage_order_rank.json')
 
 
@@ -53,7 +53,7 @@ def build_rank():
     rank, n = {}, [0]
     site = os.path.normpath(os.path.join(BASE, '..'))
     os.chdir(site)
-    roots = ['library-music-lab/company/index.html', 'index.html']
+    roots = ['music/company/index.html', 'index.html']
 
     def walk(rel, d=0):
         if rel in rank or d > 12 or not os.path.exists(rel):
@@ -98,11 +98,11 @@ def _rel_path(href, page=None):
 
 
 def tolocal(href, page=None):
-    """作品頁連結 → 站根相對路徑（含 library-music-lab/ 前綴，與 build_rank 的 key 對齊）"""
+    """作品頁連結 → 站根相對路徑（含 music/ 前綴，與 build_rank 的 key 對齊）"""
     q = _rel_path(href, page)
     if q is None:
         return None
-    return q if os.path.exists(q) else os.path.join('library-music-lab', q)
+    return q if os.path.exists(q) else os.path.join('music', q)
 
 
 def _old_tolocal(href):
@@ -112,8 +112,8 @@ def _old_tolocal(href):
     if not q.endswith('.html'):
         q = os.path.join(q, 'index.html')
     q = os.path.normpath(q)
-    # build_rank 的 key 是「站根相對（含 library-music-lab/）」；/Knowledge-platform.com/ 省略了這一層
-    return q if os.path.exists(q) else os.path.join('library-music-lab', q)
+    # build_rank 的 key 是「站根相對（含 music/）」；/Knowledge-platform.com/ 省略了這一層
+    return q if os.path.exists(q) else os.path.join('music', q)
 
 
 CURPAGE = [None]
@@ -172,8 +172,8 @@ def _brand_of(path):
     if not path:
         return None
     parts = path.split('/')
-    if 'library-music-lab' in parts:
-        i = parts.index('library-music-lab')
+    if 'music' in parts:
+        i = parts.index('music')
         if len(parts) > i + 1:
             return parts[i + 1]
     return None
@@ -212,11 +212,11 @@ def tile_key(li):
         parts = k.split('/')
         if len(parts) > 3:
             show = parts[3] if parts[2] == '圖書館音樂' else parts[3]
-    # 作品頁路徑：library-music-lab/<品牌>/<節目>/...
+    # 作品頁路徑：music/<品牌>/<節目>/...
     if k:
         seg = k.split('/')
-        if 'library-music-lab' in seg:
-            i = seg.index('library-music-lab')
+        if 'music' in seg:
+            i = seg.index('music')
             if len(seg) > i + 2:
                 brand = seg[i + 1]
                 show = seg[i + 2]
@@ -255,7 +255,7 @@ def tile_key(li):
 
 
 UL = re.compile(r'(<ul class="entries">)((?:(?!</ul>).)*)(</ul>)', re.S)
-pattern = 'library-music-lab/' + (SUB or '圖書館音樂') + '/**/index.html'
+pattern = 'music/' + (SUB or '圖書館音樂') + '/**/index.html'
 changed, checked = [], 0
 for p in sorted(glob.glob(pattern, recursive=True)):
     try:

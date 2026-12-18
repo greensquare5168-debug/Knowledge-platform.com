@@ -38,7 +38,7 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-SITE = os.path.join(ROOT, 'library-music-lab')
+SITE = os.path.join(ROOT, 'music')
 
 FRAME_CLS = ('ytframe', 'srcframe', 'srcwin')
 FRAME_RE = re.compile(r'<div class="(?:ytframe|srcframe|srcwin)"')

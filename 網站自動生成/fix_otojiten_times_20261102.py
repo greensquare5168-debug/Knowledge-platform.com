@@ -4,7 +4,7 @@
 import re, sys, unicodedata, subprocess, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ALBUM = ROOT / "library-music-lab/圖書館音樂/音・辞典/on-jiten-vol2-jingle-bridge"
+ALBUM = ROOT / "music/圖書館音樂/音・辞典/on-jiten-vol2-jingle-bridge"
 
 desc = subprocess.run(
     ["yt-dlp", "--skip-download", "--print", "description", "https://youtu.be/kCbaEsRiFhs"],

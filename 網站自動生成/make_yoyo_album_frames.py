@@ -6,7 +6,7 @@ from PIL import Image
 from pathlib import Path
 
 SITE = Path.home() / "clawd/projects/罐頭音樂/_site"
-BASE = SITE / "library-music-lab/yoyotv/yoyo點點名/yoyo點點名專輯"
+BASE = SITE / "music/yoyotv/yoyo點點名/yoyo點點名專輯"
 INB = Path.home() / ".openclaw/media/inbound"
 # 圖片來源（1~5 集）
 SRC = {

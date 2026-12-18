@@ -3,7 +3,7 @@
    用途：所有單元（music-library / multi-language / first-origins /
         animal-knowledge）都只放 <div id="u4h"></div>，
         由本檔去抓「唯一一份」header.html 注入。
-   → 改 library-music-lab/header.html 一次 = 全站同步。
+   → 改 music/header.html 一次 = 全站同步。
 
    各單元差異靠 <html data-u4pad="1"> 控制：
        有設 data-u4pad 的（例：語言學習區 body 有 padding:16px）
@@ -343,7 +343,7 @@
         var raw = old.innerHTML;         /* 各頁原本的麵包屑結構（作為資料來源） */
         var ROOT_HREF = HBASE;
         var home = ROOT_HREF + 'index.html';
-        var inst = ROOT_HREF + 'library-music-lab/';
+        var inst = ROOT_HREF + 'music/';
         var lib  = inst + '%E5%9C%96%E6%9B%B8%E9%A4%A8%E9%9F%B3%E6%A8%82/';
 
         /* 解析：把 <a>文字</a> 與純文字都收成項目陣列，內部「/」「›」分隔一律去掉 */
@@ -368,7 +368,7 @@
 
         /* 前綴：首頁 > 圖書館音樂研究所 >（音樂圖書館再加一層） */
         var out = [{href:home, text:'首頁'}, {href:inst, text:'圖書館音樂研究所'}];
-        if(!/\/library-music-lab\/?$/.test(p)){
+        if(!/\/music\/?$/.test(p)){
           if(items.length && items[0].text === '音樂圖書館') out.push({href:lib, text:'音樂圖書館'});
           else if(p.indexOf('/圖書館音樂/') >= 0) out.push({href:lib, text:'音樂圖書館'});
         }
