@@ -1232,3 +1232,25 @@ try{
                        return {top:Math.round(r.top), playing:looksPlaying(it)};})};}};
 }catch(e){ try{ console.warn('u4ytmini:',e); }catch(_){} }
 }
+
+/* 2026-12-18 孝瓏：「其它節目點進去都是這個畫面，鬼打牆」→
+   網址若帶亂碼（path 含 '?' 字元）GitHub Pages 會把 '?...' 當 query、安靜回上層索引頁，
+   使用者會一直看到同一頁卻不知道發生什麼事。偵測到就跳回正確頁面的路徑修正不了，
+   但至少明確告知＋給回首頁的路： */
+(function(){
+  try{
+    var bad=/[?]/.test(decodeURIComponent(location.pathname));
+    if(!bad) return;
+    var p=decodeURIComponent(location.pathname);
+    var base=p.replace(/[^/]*$/,'');            // 去掉亂碼那一段
+    var msg=document.createElement('div');
+    msg.style.cssText='position:relative;z-index:9998;margin:0 0 10px;padding:10px 14px;border:1px solid #f0c36d;background:#fff9e6;border-radius:8px;font-size:14px;color:#6b4b00;line-height:1.5';
+    msg.innerHTML='⚠️ 這個網址看起來有亂碼（連結是舊的或壞的），所以看到的還是一樣的頁面。<br>'+
+      '請回 <a href="'+base+'" style="color:#15803d;font-weight:700">上一層</a> 再點一次，'+
+      '或 <a href="/Knowledge-platform.com/" style="color:#15803d;font-weight:700">回首頁</a>。'+
+      '<button type="button" style="margin-left:8px;padding:2px 10px;border:1px solid #cfd8e3;background:#fff;border-radius:6px;cursor:pointer">回首頁</button>';
+    msg.querySelector('button').addEventListener('click',function(){ location.href='/Knowledge-platform.com/'; });
+    var ref=document.querySelector('main.wrap')||document.body;
+    ref.insertBefore(msg, ref.firstChild);
+  }catch(e){}
+})();
