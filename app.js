@@ -1233,24 +1233,57 @@ try{
 }catch(e){ try{ console.warn('u4ytmini:',e); }catch(_){} }
 }
 
-/* 2026-12-18 孝瓏：「其它節目點進去都是這個畫面，鬼打牆」→
-   網址若帶亂碼（path 含 '?' 字元）GitHub Pages 會把 '?...' 當 query、安靜回上層索引頁，
-   使用者會一直看到同一頁卻不知道發生什麼事。偵測到就跳回正確頁面的路徑修正不了，
-   但至少明確告知＋給回首頁的路： */
+/* 2026-12-18 孝瓏：「其它節目點進去都是這個畫面，鬼打牆」
+   原因是舊連結（%A1%C2 之類亂碼）被 GitHub Pages 當查詢字串 → 安靜回上層索引頁。
+   2026-12-19 改：不要只給「回首頁」→ 直接自動修正：
+   ① 用 ?q= 導回首頁（清掉亂碼查詢字串）
+   ② 首頁載入後若有 ?q=：拿關鍵字去搜尋索引比對，找到唯一最像的頁面就自動轉過去 */
 (function(){
   try{
-    if(!location.search || /[?&](q|v|mode|s|lang)=/.test(location.search)) return;
-    if(!/\/music\/company\//.test(location.pathname) && !/\/music\//.test(location.pathname)) return;
-    var p=decodeURIComponent(location.pathname);
-    var base=p.replace(/[^/]*$/,'');            // 去掉亂碼那一段
-    var msg=document.createElement('div');
-    msg.style.cssText='position:relative;z-index:9998;margin:0 0 10px;padding:10px 14px;border:1px solid #f0c36d;background:#fff9e6;border-radius:8px;font-size:14px;color:#6b4b00;line-height:1.5';
-    msg.innerHTML='⚠️ 這個網址看起來有亂碼（連結是舊的或壞的），所以看到的還是一樣的頁面。<br>'+
-      '請回 <a href="'+base+'" style="color:#15803d;font-weight:700">上一層</a> 再點一次，'+
-      '或 <a href="/Knowledge-platform.com/" style="color:#15803d;font-weight:700">回首頁</a>。'+
-      '<button type="button" style="margin-left:8px;padding:2px 10px;border:1px solid #cfd8e3;background:#fff;border-radius:6px;cursor:pointer">回首頁</button>';
-    msg.querySelector('button').addEventListener('click',function(){ location.href='/Knowledge-platform.com/'; });
-    var ref=document.querySelector('main.wrap')||document.body;
-    ref.insertBefore(msg, ref.firstChild);
+    if(!location.search) return;
+    if(/[?&](v|mode|s|lang|local|edit|ref)=/.test(location.search)) return;
+    var isMusic=/\/music\//.test(location.pathname);
+    var isHome=/^(\/Knowledge-platform\.com\/)?(index\.html)?$/.test(location.pathname)||/\/$/.test(location.pathname)&&!/\/music\//.test(location.pathname);
+    var q=new URLSearchParams(location.search);
+    if(isMusic){
+      /* 亂碼查詢字串 → 回首頁並帶著關鍵字（?q=）去找 */
+      var raw='';
+      try{ raw=decodeURIComponent(location.search.replace(/^\?/,'')); }catch(e){ raw=location.search.slice(1); }
+      if(/[^\x00-\x7F]/.test(raw)){ location.replace('/Knowledge-platform.com/?q='+encodeURIComponent(raw)+'&from='+encodeURIComponent(location.pathname)); return; }
+      return;
+    }
+    var qq=(q.get('q')||'').trim();
+    if(!qq) return;
+    /* 只留中文／字母／數字 */
+    var key=qq.replace(/[^\p{L}\p{N}]+/gu,'');
+    if(key.length<2) return;
+    fetch('/Knowledge-platform.com/search-index.json?v=20261219a').then(function(r){return r.json();}).then(function(j){
+      var list=Array.isArray(j)?j:(j.items||j.list||[]);
+      var best=null,bestScore=0;
+      list.forEach(function(x){
+        var t=(x.t||'').replace(/[^\p{L}\p{N}]+/gu,'');
+        if(!t) return;
+        var sc=0;
+        if(t===key) sc=100;
+        else if(t.indexOf(key)>=0) sc=80+key.length/Math.max(t.length,1)*10;
+        else if(key.indexOf(t)>=0) sc=70+t.length/Math.max(key.length,1)*10;
+        else{
+          /* 單字重疊率 */
+          var common=0; for(var i=0;i<key.length;i++){ if(t.indexOf(key[i])>=0) common++; }
+          sc=common/Math.max(key.length,t.length,1)*60;
+        }
+        if(sc>bestScore){ bestScore=sc; best=x; }
+      });
+      if(best&&bestScore>=65&&best.p){
+        var bar=document.createElement('div');
+        bar.style.cssText='position:relative;z-index:9998;margin:0 0 10px;padding:10px 14px;border:1px solid #cfe9d8;background:#f0faf3;border-radius:8px;font-size:14px;color:#14532d';
+        var _u=String(best.p||'');
+        if(_u.indexOf('../music/')===0) _u='/Knowledge-platform.com/music/'+_u.slice(9);
+        else if(_u.indexOf('../')===0) _u='/Knowledge-platform.com/'+_u.slice(3);
+        bar.innerHTML='原來的連結有亂碼，已幫你找到最像的頁面：<a href="'+_u+'" style="color:#15803d;font-weight:700">'+best.t+'</a>（2 秒後自動前往）';
+        document.body.insertBefore(bar,document.body.firstChild);
+        setTimeout(function(){ location.href=_u; },2000);
+      }
+    }).catch(function(){});
   }catch(e){}
 })();
