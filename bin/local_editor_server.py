@@ -893,9 +893,9 @@ class H(BaseHTTPRequestHandler):
         rel = unquote(path.lstrip("/"))
         if rel in ("music", "music/"):
             # 2026-12-09：這個資料夾沒有 index.html，但清單頁（含 ?local=1）要當轉運站 →
-            # 第一次進來就自動跳「圖書館音樂」單元頁，讓她一按 ?local=1 就能開始編輯
+            # 第一次進來就自動跳「library」單元頁，讓她一按 ?local=1 就能開始編輯
             self.send_response(302)
-            self.send_header("Location", quote("/Knowledge-platform.com/圖書館音樂/") + "?local=1")
+            self.send_header("Location", quote("/Knowledge-platform.com/library/") + "?local=1")
             self.send_header("Cache-Control", "no-store")
             self._cors()
             self.end_headers()

@@ -24,7 +24,7 @@ try:
 except Exception:
     safe_write = None
 
-LIB = 'music/圖書館音樂'
+LIB = 'music/library'
 
 SRCB_STYLE = ('position:relative;display:inline-flex;align-items:center;justify-content:center;'
               'width:43px;height:24px;flex:0 0 43px;margin-left:6px;margin-right:10px')

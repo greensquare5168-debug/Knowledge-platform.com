@@ -4,7 +4,7 @@
 import json, os, re, subprocess, urllib.parse, unicodedata
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SON = "music/圖書館音樂/sonoton"
+SON = "music/library/sonoton"
 ADIR = "scd262-lounge-exotica"
 FULL = os.path.join(BASE, SON, ADIR)
 

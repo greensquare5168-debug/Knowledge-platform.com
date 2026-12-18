@@ -75,7 +75,7 @@ def main():
     apply = '--apply' in sys.argv
     st = Counter(); samples = []
     for dp, ds, fs in os.walk(os.path.join(SITE, LIB)):
-        if '圖書館音樂' in dp or 'index.html' not in fs:
+        if 'library' in dp or 'index.html' not in fs:
             continue
         p = os.path.join(dp, 'index.html')
         h = open(p, encoding='utf-8', errors='ignore').read()

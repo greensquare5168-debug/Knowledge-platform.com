@@ -213,7 +213,7 @@ function openWin(u){
   if(idx>=0){
     var base='/'+rawseg.slice(0,idx).join('/')+(idx?'/':'');   // 抓 tree.json 用原始（已編碼）路徑
     var cur=segs.slice(idx).join('/')+'/';
-    var pathIsLib=/圖書館音樂\//.test(cur);
+    var pathIsLib=/\/library\//.test(cur);
     var OPENKEY='kmt_open_nodes_v1';
     var OPEN={};
     // 2026-11-09 孝瓏：重新整理後手動展開的要收起（不讀 localStorage），只留目前頁面的路徑展開
@@ -380,7 +380,7 @@ function openWin(u){
     }
     if(pathIsLib){
       // 音樂圖書館：改用 tree-lib.json（品牌 → 專輯 → 曲目）
-      linkBase=base+'music/圖書館音樂/';
+      linkBase=base+'music/library/';
       fetch(base+'tree-lib.json?v=20261128g',{cache:'no-store'}).then(function(r){return r.json();}).then(function(t){
         if(!build(t)) treeReady();
       }).catch(function(){ treeReady(); });
@@ -709,12 +709,12 @@ function openWin(u){
     })();
     var here=decodeURIComponent(location.pathname+location.search);
     var qm=location.search.match(/[?&]mode=([a-z]+)/); var qmode=qm?qm[1]:'';
-    var isLib=here.indexOf('圖書館音樂')>=0, isUse=(here.indexOf('使用公司')>=0 || here.indexOf('/music/company')>=0);
+    var isLib=/\/music\/library\b/.test(location.pathname)||here.indexOf('圖書館音樂')>=0, isUse=(here.indexOf('使用公司')>=0 || here.indexOf('/music/company')>=0);
     /* 2026-12-01 孝瓏：登入/註冊頁也要 highlight「音樂圖書館」（/login.html 不含字樣 → 補上） */
     if(!isLib && !isUse && /login\.html/.test(here)) isLib=true;
     var d=document.createElement('div');
     d.id='u4-sidebtns'; d.className='sidebtns';
-    d.innerHTML='<a class="navbtn'+(isLib?' on':'')+'" href="'+base+'/Knowledge-platform.com/music/%E5%9C%96%E6%9B%B8%E9%A4%A8%E9%9F%B3%E6%A8%82/">音樂圖書館</a>'
+    d.innerHTML='<a class="navbtn'+(isLib?' on':'')+'" href="'+base+'/Knowledge-platform.com/music/library/">音樂圖書館</a>'
       +'<a class="navbtn'+(isUse?' on':'')+'" href="'+base+'/Knowledge-platform.com/music/company/">使用公司</a>';
     document.body.appendChild(d);
   }

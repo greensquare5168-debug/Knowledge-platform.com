@@ -37,7 +37,7 @@ except Exception:
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'music')
 QLE_DIR = os.path.join(SITE, '巧連智')
-LIB_DIR = os.path.join(SITE, '圖書館音樂')
+LIB_DIR = os.path.join(SITE, 'library')
 
 TOKEN = re.compile(
     r'<div class="blankline"'
@@ -228,7 +228,7 @@ def main():
 
     plans = build_plans()
     print('作品頁解析：%d 頁' % len(plans))
-    # 只掃「曲目頁」：圖書館音樂/**/{專輯}/{曲目}/index.html（使用作品清單裡有巧連智連結者）
+    # 只掃「曲目頁」：library/**/{專輯}/{曲目}/index.html（使用作品清單裡有巧連智連結者）
     files = []
     for f in glob.glob(os.path.join(LIB_DIR, '**', 'index.html'), recursive=True):
         try:

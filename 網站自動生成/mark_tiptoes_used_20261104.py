@@ -12,7 +12,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-LIB = 'music/圖書館音樂'
+LIB = 'music/library'
 PAGE = 'music/巧連智/低年級版/巧連智低年級版cd/巧連智低年級版2012年11月號cd-一起去觀光農場'
 PAGE_NAME = '巧連智低年級版 2012年11月號 知識閱讀本CD 一起去觀光農場'
 TRACK_SLUG = 'tiptoes-robert-guerrier'

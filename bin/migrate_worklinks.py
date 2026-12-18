@@ -11,7 +11,7 @@
   2. 所有頁尾（</body> 前）加 <script src="…/worklinks.js"></script>
   3. 正本 = worklinks.json（bin/gen_worklinks.py 產生）；改曲目頁視窗 → 重跑 gen + JS 自動全站同步。
 
-⚠️ 只改「作品頁」（有 <div class="unit"> 的頁）；曲目頁（圖書館音樂）不動。
+⚠️ 只改「作品頁」（有 <div class="unit"> 的頁）；曲目頁（library）不動。
 用法：python3 bin/migrate_worklinks.py --check | --apply
 """
 import os, re, sys, html, json, urllib.parse

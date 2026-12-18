@@ -10,7 +10,7 @@
 import os, re, sys, urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VOL2 = os.path.join(BASE, 'music', '圖書館音樂', 'dl-music', 'jpx-pro-vol2')
+VOL2 = os.path.join(BASE, 'music', 'library', 'dl-music', 'jpx-pro-vol2')
 APPLY = '--apply' in sys.argv
 
 # slug → YouTube 影片 id（取自各曲目頁 ytframe）

@@ -38,7 +38,7 @@ except Exception:
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'music')
 SHOW_DIR = os.path.join(SITE, 'yoyotv', 'yoyo童話世界')
-LIB_DIR = os.path.join(SITE, '圖書館音樂')
+LIB_DIR = os.path.join(SITE, 'library')
 SHOW_PREFIX = 'YOYO童話世界'
 SKIP_LABELS = ('哥哥姐姐', '廣告後片段')
 HEAD_TAIL_LABELS = ('片頭曲', '片尾曲')

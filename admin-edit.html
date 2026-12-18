@@ -144,7 +144,7 @@ async function initPickers(){
   };
   $('track').onchange = () => {
     const b = lib[+$('brand').value], a = b && b.albums[+$('album').value], t = a && a.t[+$('track').value];
-    if(t) openPage('music/圖書館音樂/' + t.h + 'index.html');
+    if(t) openPage('music/library/' + t.h + 'index.html');
   };
 }
 
@@ -196,8 +196,8 @@ async function openPage(rel){
     if(!whoCard()) return;              // 沒登入就不載入（也擋掉亂用）
     $('editor').style.display='none';
     const url = rel.replace(/^\/+/, '').replace(/^music-library\//,'')
-                   .replace('music/圖書館音樂/','');
-    const r = await fetch(encodeURI('music/圖書館音樂/' + url) + '?v=' + Date.now(), {cache:'no-store'});
+                   .replace('music/library/','');
+    const r = await fetch(encodeURI('music/library/' + url) + '?v=' + Date.now(), {cache:'no-store'});
     if(!r.ok) throw new Error('開不了這一頁（HTTP ' + r.status + '）');
     const html = await r.text();
     const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -267,7 +267,7 @@ async function search(){
       for(const a of b.albums){
         for(const t of a.t){
           const hay = (t.n + ' ' + a.n + ' ' + b.n).toLowerCase().replace(/\s+/g,'');
-          if(hay.includes(q)) hits.push({rel:'music/圖書館音樂/' + t.h + 'index.html', title:t.n, sub:b.n + ' · ' + a.n});
+          if(hay.includes(q)) hits.push({rel:'music/library/' + t.h + 'index.html', title:t.n, sub:b.n + ' · ' + a.n});
           if(hits.length >= 40) break;
         }
         if(hits.length >= 40) break;

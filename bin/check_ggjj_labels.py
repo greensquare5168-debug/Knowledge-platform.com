@@ -103,7 +103,7 @@ def main():
     # 只處理「故事片段」的判定：某曲在該集只有 story 用途，卻在曲目頁標了哥哥姐姐
     # 建立 集數 -> 曲名 -> (type)
     changes = []
-    trackpages = os.path.join(ROOT, '圖書館音樂')
+    trackpages = os.path.join(ROOT, 'library')
     lbl_re = re.compile(r'<span class="lbl">（([^）]*)）</span>')
 
     for dirpath, _, files in os.walk(trackpages):

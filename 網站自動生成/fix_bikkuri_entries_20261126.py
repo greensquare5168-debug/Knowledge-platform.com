@@ -1,5 +1,5 @@
 import re, sys
-P='music/圖書館音樂/dl-music/jpx-pro-vol4/bikkuri-train-yamato-yuko/index.html'
+P='music/library/dl-music/jpx-pro-vol4/bikkuri-train-yamato-yuko/index.html'
 s=open(P,encoding='utf-8').read()
 orig=s
 

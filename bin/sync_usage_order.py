@@ -11,7 +11,7 @@
 用法（在 網站demo2/music 下）：
   python3 ../../bin/sync_usage_order.py            # 預覽（dry-run）
   python3 ../../bin/sync_usage_order.py --apply    # 實際寫入（走 safe_html）
-  python3 ../../bin/sync_usage_order.py --apply --from 圖書館音樂/cpm   # 只掃某子目錄
+  python3 ../../bin/sync_usage_order.py --apply --from library/cpm   # 只掃某子目錄
   python3 ../../bin/sync_usage_order.py --report   # 只統計：幾頁需要重排
 """
 import re, os, sys, glob, json, urllib.parse
@@ -211,7 +211,7 @@ def tile_key(li):
     if k:
         parts = k.split('/')
         if len(parts) > 3:
-            show = parts[3] if parts[2] == '圖書館音樂' else parts[3]
+            show = parts[3] if parts[2] == 'library' else parts[3]
     # 作品頁路徑：music/<品牌>/<節目>/...
     if k:
         seg = k.split('/')
@@ -255,7 +255,7 @@ def tile_key(li):
 
 
 UL = re.compile(r'(<ul class="entries">)((?:(?!</ul>).)*)(</ul>)', re.S)
-pattern = 'music/' + (SUB or '圖書館音樂') + '/**/index.html'
+pattern = 'music/' + (SUB or 'library') + '/**/index.html'
 changed, checked = [], 0
 for p in sorted(glob.glob(pattern, recursive=True)):
     try:

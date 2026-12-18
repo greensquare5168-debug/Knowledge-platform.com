@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""用 tree-lib.json 重建「圖書館音樂」各頁的靜態左欄（修 404：層數錯、幽靈專輯、舊品牌名）"""
+"""用 tree-lib.json 重建「library」各頁的靜態左欄（修 404：層數錯、幽靈專輯、舊品牌名）"""
 import json, os, re, sys, urllib.parse
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = "music/圖書館音樂"
+LIB = "music/library"
 tl = json.load(open(os.path.join(BASE, "tree-lib.json"), encoding="utf-8"))
 root = tl[0]
 BRANDS = root["c"]
@@ -15,7 +15,7 @@ def enc(p):
 ASIDE = re.compile(r'<aside class="treebox">.*?</aside>', re.S)
 
 def render(seg_path, base):
-    """seg_path: 目前頁面相對 圖書館音樂/ 的路徑片段 list"""
+    """seg_path: 目前頁面相對 library/ 的路徑片段 list"""
     items = []
     for b in BRANDS:
         bh = b["h"].rstrip("/")

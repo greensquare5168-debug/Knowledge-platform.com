@@ -8,7 +8,7 @@
 import os, re
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIB = os.path.join(BASE, 'music/圖書館音樂')
+LIB = os.path.join(BASE, 'music/library')
 EP13 = 'yoyo%E7%AB%A5%E8%A9%B1%E4%B8%96%E7%95%8C-%E7%AC%AC13%E9%9B%86'
 
 JOBS = [

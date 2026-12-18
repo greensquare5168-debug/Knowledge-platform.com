@@ -40,7 +40,7 @@ def key(li):
     return (r if r is not None else 10**9, re.sub('<[^>]+>','',li)[:60])
 UL=re.compile(r'(<ul class="entries">)(.*?)(</ul>)',re.S)
 changed=[]
-for p in glob.glob('圖書館音樂/**/index.html',recursive=True):
+for p in glob.glob('library/**/index.html',recursive=True):
     h=open(p,encoding='utf-8').read()
     if '<h1>' not in h: continue
     def fix(m):
