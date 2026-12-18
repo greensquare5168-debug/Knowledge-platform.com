@@ -1243,7 +1243,7 @@ try{
     if(!location.search) return;
     if(/[?&](v|mode|s|lang|local|edit|ref)=/.test(location.search)) return;
     var isMusic=/\/music\//.test(location.pathname);
-    var isHome=/^(\/Knowledge-platform\.com\/)?(index\.html)?$/.test(location.pathname)||/\/$/.test(location.pathname)&&!/\/music\//.test(location.pathname);
+    
     var q=new URLSearchParams(location.search);
     if(isMusic){
       /* 亂碼查詢字串 → 回首頁並帶著關鍵字（?q=）去找 */
