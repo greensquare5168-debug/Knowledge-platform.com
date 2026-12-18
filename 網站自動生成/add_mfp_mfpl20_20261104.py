@@ -94,7 +94,7 @@ def head(title, depth, with_filter=False):
 <header class="site-head"><div class="wrap head-row">
   <div><a class="brand" href="{up}index.html">圖書館音樂研究所</a></div>
   <nav class="topnav">
-    <a class="navbtn" href="{up}music/library/index.html">音樂圖書館</a>
+    <a class="navbtn" href="{up}music/library/">音樂圖書館</a>
     <a class="navbtn" href="{up}使用公司/index.html">使用公司</a>
   <span class="navsearch"><input class="navq" type="search" data-go="{up}搜尋/index.html" placeholder="搜尋…" style="font:inherit;font-size:13px;padding:5px 9px;border:1px solid #cfd8e3;border-radius:8px;width:150px"><button class="navgo" type="button" style="font:inherit;font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid #2f6feb;background:#2f6feb;color:#fff;cursor:pointer">搜尋</button></span></nav>
 </div></header>
