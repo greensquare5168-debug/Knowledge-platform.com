@@ -696,20 +696,19 @@ function openWin(u){
 (function(){
   function build(){
     if(document.getElementById('u4-sidebtns')) return;
-    /* 2026-12-01 22:24 孝瓏「疊在一起了」：頁面本來就有 inline .sidebtns（如首頁）→ 不再補一組，只把 on 狀態同步 */
-    /* 2026-12-02 13:55 孝瓏：左側兩顆只留在「圖書館音樂研究所的單元頁」→
-       頁面自帶的 .sidebtns 一律尊重（標了 hidden 就是不顯示），不再補第二組 */
-    var old=document.querySelector('.sidebtns:not(#u4-sidebtns)');
-    if(old){ return; }
-    /* 沒有 inline 的頁面：只有「音樂圖書館／使用公司／music」底下才補 */
+    /* 2026-12-18 22:5x 孝瓏：「yoyotv 頁裡的按鈕連結沒換」→
+       頁面內 inline 的 .sidebtns 只有「使用公司」一顆（少了「音樂圖書館」），
+       而且舊 app.js 看到 inline 就 return → 兩顆按鈕永遠補不進來。
+       修正：一律移除頁面 inline 的舊 .sidebtns（含 hidden 的空殼），由這裡統一建兩顆。 */
+    document.querySelectorAll('.sidebtns:not(#u4-sidebtns)').forEach(function(n){ try{ n.parentNode.removeChild(n); }catch(e){} });
+    /* 只在「圖書館音樂研究所」範圍內補：/music/ 底下（library、company、music 首頁）＋舊路徑 */
     var pth=decodeURIComponent(location.pathname);
-    if(pth.indexOf('/音樂圖書館/')<0 && pth.indexOf('/使用公司/')<0 && pth.indexOf('/music/company')<0 && pth.indexOf('/Knowledge-platform.com/')<0){ return; }
-    var base=(function(){
-      var m=location.pathname.match(/^(\/music-library)\//); return m?m[1]:'';
-    })();
+    if(pth.indexOf('/music/')<0 && pth.indexOf('/音樂圖書館/')<0 && pth.indexOf('/使用公司/')<0 && pth.indexOf('/Knowledge-platform.com/')<0){ return; }
+    var base='';
     var here=decodeURIComponent(location.pathname+location.search);
     var qm=location.search.match(/[?&]mode=([a-z]+)/); var qmode=qm?qm[1]:'';
     var isLib=/\/music\/library\b/.test(location.pathname)||here.indexOf('圖書館音樂')>=0, isUse=(here.indexOf('使用公司')>=0 || here.indexOf('/music/company')>=0);
+    if(!isLib && !isUse && /\/music\/?(index\.html)?$/.test(location.pathname)) isLib=true;
     /* 2026-12-01 孝瓏：登入/註冊頁也要 highlight「音樂圖書館」（/login.html 不含字樣 → 補上） */
     if(!isLib && !isUse && /login\.html/.test(here)) isLib=true;
     var d=document.createElement('div');
