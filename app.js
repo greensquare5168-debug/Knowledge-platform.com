@@ -168,7 +168,14 @@ function openWin(u){
     if(s.length<1){ box.innerHTML=''; return; }
     load().then(function(list){
       var hits=list.filter(function(x){return (x.t+' '+(x.k||'')).toLowerCase().includes(s);}).sort(function(a,b){return (b.t.toLowerCase().includes(s)?1:0)-(a.t.toLowerCase().includes(s)?1:0);}).slice(0,40);
-      box.innerHTML=hits.map(function(x){return '<a href="'+injectBase()+x.p+'">'+x.t+'</a>';}).join('')||'<span class="muted">無結果</span>';
+      box.innerHTML=hits.map(function(x){
+        var q0=String(x.p||'');
+        var u;
+        if(q0.indexOf('../library-music-lab/')===0){ u='/library-music-lab/library-music-lab/'+q0.slice('../library-music-lab/'.length); }
+        else if(q0.indexOf('../')===0){ u='/library-music-lab/'+q0.slice(3); }
+        else { u='/'+q0; }
+        return '<a href="'+u+'">'+x.t+'</a>';
+      }).join('')||'<span class="muted">無結果</span>';
     });
   });
 })();
