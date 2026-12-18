@@ -545,7 +545,7 @@ function openWin(u){
     /* 2026-12-02 20:40 孝瓏：已登入時必須把頁首「登入／註冊」換成名字 → 只在『未登入』時才跳過 */
     if(hdr&&hdr.querySelector('a[href*="login.html"]') && !sbSession() && !(hdr.querySelector('.authchip.user'))) return;
     /* 2026-12-02 孝瓏：登入後要回「登入前那一頁」→ 靜態按鈕補上 next=目前頁面
-       root = app.js 所在目錄（例 https://…/library-music-lab/ 或 …/library-music-lab/library-music-lab/）
+       root = app.js 所在目錄（例 https://…/library-music-lab/ 或 …/library-music-lab/）
        目前頁面相對站根的路徑 = root 路徑之後的那一串 */
     try{
       var cur=location.pathname||'/';
