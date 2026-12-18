@@ -1239,8 +1239,8 @@ try{
    但至少明確告知＋給回首頁的路： */
 (function(){
   try{
-    var bad=/[?]/.test(decodeURIComponent(location.pathname));
-    if(!bad) return;
+    if(!location.search || /[?&](q|v|mode|s|lang)=/.test(location.search)) return;
+    if(!/\/music\/company\//.test(location.pathname) && !/\/music\//.test(location.pathname)) return;
     var p=decodeURIComponent(location.pathname);
     var base=p.replace(/[^/]*$/,'');            // 去掉亂碼那一段
     var msg=document.createElement('div');
