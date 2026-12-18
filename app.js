@@ -208,7 +208,7 @@ function openWin(u){
   var rawseg=location.pathname.split('/').filter(Boolean);
   if(rawseg.length && rawseg[rawseg.length-1]==='index.html') rawseg.pop();
   var segs=rawseg.map(function(x){ try{ return decodeURIComponent(x); }catch(e){ return x; } });
-  var ROOTS=['library-music-lab','使用公司','知識補給站','語言學習區'], idx=-1;
+  var ROOTS=['library-music-lab','company','使用公司','知識補給站','語言學習區'], idx=-1;
   for(var i=0;i<segs.length;i++){ if(ROOTS.indexOf(segs[i])>=0){ idx=i; break; } }
   if(idx>=0){
     var base='/'+rawseg.slice(0,idx).join('/')+(idx?'/':'');   // 抓 tree.json 用原始（已編碼）路徑
@@ -703,19 +703,19 @@ function openWin(u){
     if(old){ return; }
     /* 沒有 inline 的頁面：只有「音樂圖書館／使用公司／library-music-lab」底下才補 */
     var pth=decodeURIComponent(location.pathname);
-    if(pth.indexOf('/音樂圖書館/')<0 && pth.indexOf('/使用公司/')<0 && pth.indexOf('/Knowledge-platform.com/')<0){ return; }
+    if(pth.indexOf('/音樂圖書館/')<0 && pth.indexOf('/使用公司/')<0 && pth.indexOf('/library-music-lab/company')<0 && pth.indexOf('/Knowledge-platform.com/')<0){ return; }
     var base=(function(){
       var m=location.pathname.match(/^(\/music-library)\//); return m?m[1]:'';
     })();
     var here=decodeURIComponent(location.pathname+location.search);
     var qm=location.search.match(/[?&]mode=([a-z]+)/); var qmode=qm?qm[1]:'';
-    var isLib=here.indexOf('圖書館音樂')>=0, isUse=here.indexOf('使用公司')>=0;
+    var isLib=here.indexOf('圖書館音樂')>=0, isUse=(here.indexOf('使用公司')>=0 || here.indexOf('/library-music-lab/company')>=0);
     /* 2026-12-01 孝瓏：登入/註冊頁也要 highlight「音樂圖書館」（/login.html 不含字樣 → 補上） */
     if(!isLib && !isUse && /login\.html/.test(here)) isLib=true;
     var d=document.createElement('div');
     d.id='u4-sidebtns'; d.className='sidebtns';
     d.innerHTML='<a class="navbtn'+(isLib?' on':'')+'" href="'+base+'/Knowledge-platform.com/library-music-lab/%E5%9C%96%E6%9B%B8%E9%A4%A8%E9%9F%B3%E6%A8%82/">音樂圖書館</a>'
-      +'<a class="navbtn'+(isUse?' on':'')+'" href="'+base+'/%E4%BD%BF%E7%94%A8%E5%85%AC%E5%8F%B8/">使用公司</a>';
+      +'<a class="navbtn'+(isUse?' on':'')+'" href="'+base+'/Knowledge-platform.com/library-music-lab/company/">使用公司</a>';
     document.body.appendChild(d);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();

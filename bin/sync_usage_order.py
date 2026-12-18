@@ -53,7 +53,7 @@ def build_rank():
     rank, n = {}, [0]
     site = os.path.normpath(os.path.join(BASE, '..'))
     os.chdir(site)
-    roots = ['使用公司/index.html', 'index.html']
+    roots = ['library-music-lab/company/index.html', 'index.html']
 
     def walk(rel, d=0):
         if rel in rank or d > 12 or not os.path.exists(rel):

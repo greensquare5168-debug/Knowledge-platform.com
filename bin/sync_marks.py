@@ -208,7 +208,7 @@ def main():
     for p in lists:
         rel = p.replace(os.sep, '/')
         # 入口頁本來就沒有勾叉
-        if rel.endswith('使用公司/index.html') or rel.endswith('library-music-lab/index.html'):
+        if rel.endswith('library-music-lab/company/index.html') or rel.endswith('library-music-lab/index.html'):
             continue
         # 使用公司分支（品牌/節目/集數頁）→ 跳過，不加任何標記
         if any(('library-music-lab/%s/' % b) in rel for b in BRANDS):

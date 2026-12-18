@@ -24,7 +24,7 @@ def build_rank():
         for href in re.findall(r'<a class="row" href="([^"]+)"',h):
             t=norm(rel,href)
             if t and t not in rank: walk(t,d+1)
-    for start in ['使用公司/index.html','使用公司/index.html'.replace('使用公司',''),'index.html']:
+    for start in ['library-music-lab/company/index.html','library-music-lab/company/index.html'.replace('使用公司',''),'index.html']:
         if os.path.exists(start): walk(start);break
     return rank
 rank=build_rank()
