@@ -19,7 +19,7 @@ JOBS = [
 for rel, old, new in JOBS:
     p = os.path.join(LIB, rel, 'index.html')
     h = open(p, encoding='utf-8').read()
-    pat = re.compile(r'(<li><a href="/library-music-lab/[^"]*' + EP13 + r'[^"]*"[^>]*>[^<]*</a>)<span class="lbl">([^<]*)</span>(</li>)')
+    pat = re.compile(r'(<li><a href="/Knowledge-platform.com/[^"]*' + EP13 + r'[^"]*"[^>]*>[^<]*</a>)<span class="lbl">([^<]*)</span>(</li>)')
     m = pat.search(h)
     if not m:
         print('找不到 ep13 列：', rel)

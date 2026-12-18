@@ -12,7 +12,7 @@
   3. 若大單元本身已含結尾的「過關畫面」（例 data-label="天界 過關畫面"）→ 直接用該 data-label，不再疊小單元
   4. 片頭曲／片尾曲 → 標「片頭曲」／「片尾曲」
   5. 同一首歌在一頁出現多次 → 全部列出、用「、」分隔、照頁面出現次序（重複者只留一次）
-  6. 只改「指向巧連智作品頁」的 <li>（href 開頭 /library-music-lab/…/巧連智/）；其他節目／外部連結不動
+  6. 只改「指向巧連智作品頁」的 <li>（href 開頭 /Knowledge-platform.com/…/巧連智/）；其他節目／外部連結不動
   7. 頁面解析：作品頁目錄（巧連智/**）→ 從 href 解析出對應作品頁（含 english-lesson 等子頁）
 
 用法（在 網站demo2/ 下）：
@@ -155,8 +155,8 @@ def build_plans(only=None):
 def rel_target(href):
     """href → 相對 SITE 的 index.html 路徑"""
     href = html.unescape(href).split('#')[0].split('?')[0]
-    if href.startswith('/library-music-lab/'):
-        p = href[len('/library-music-lab/'):]
+    if href.startswith('/Knowledge-platform.com/'):
+        p = href[len('/Knowledge-platform.com/'):]
     elif href.startswith('../../') or href.startswith('../'):
         p = None
     else:

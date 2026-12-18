@@ -48,8 +48,8 @@ def album_of(ptrack):
 
 def to_file(same, file):
     href = html.unescape(same).split('#')[0].split('?')[0]
-    if href.startswith('/library-music-lab/'):
-        p = href[len('/library-music-lab/'):]
+    if href.startswith('/Knowledge-platform.com/'):
+        p = href[len('/Knowledge-platform.com/'):]
     elif href.startswith('/'):
         p = href[1:]
     else:

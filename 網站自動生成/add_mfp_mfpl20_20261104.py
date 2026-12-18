@@ -19,7 +19,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent          # 網站demo2/
 LIB = 'library-music-lab/圖書館音樂'
-SITE_PREFIX = '/library-music-lab/'
+SITE_PREFIX = '/Knowledge-platform.com/'
 LABEL_SLUG = 'music-for-productions'
 LABEL_NAME = 'Music For Productions'
 ALBUM_SLUG = 'mfpl-20-best-of-film-scores'

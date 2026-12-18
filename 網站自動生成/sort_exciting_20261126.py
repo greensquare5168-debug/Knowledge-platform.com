@@ -18,7 +18,7 @@ DRY = '--dry' in sys.argv
 def brand_rank(href):
     u = urllib.parse.unquote(href)
     for i, b in enumerate(ORDER):
-        if '/library-music-lab/%s/' % b in u:
+        if '/Knowledge-platform.com/%s/' % b in u:
             return i
     return 99
 
@@ -29,7 +29,7 @@ m = re.search(r'(<ul class="entries">)(.*?)(</ul>)', s, re.S)
 matches = list(re.finditer(r'(<ul class="entries">)(.*?)(</ul>)', s, re.S))
 tgt = None
 for mm in matches:
-    if re.search(r'<a href="/library-music-lab/', mm.group(2)):
+    if re.search(r'<a href="/Knowledge-platform.com/', mm.group(2)):
         tgt = mm
 assert tgt, '找不到使用作品區'
 items = re.findall(r'<li[^>]*>.*?</li>', tgt.group(2), re.S)

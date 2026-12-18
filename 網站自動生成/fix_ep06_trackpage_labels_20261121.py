@@ -20,7 +20,7 @@ EP06 = 'yoyo%E7%AB%A5%E8%A9%B1%E4%B8%96%E7%95%8C-%E7%AC%AC06%E9%9B%86'
 for rel, label in MAP.items():
     p = os.path.join(LIB, rel, 'index.html')
     h = open(p, encoding='utf-8').read()
-    pat = re.compile(r'(<li><a href="/library-music-lab/[^"]*' + EP06 + r'[^"]*"[^>]*>[^<]*</a>)(<span class="lbl">（[^<]*）</span>)?(</li>)')
+    pat = re.compile(r'(<li><a href="/Knowledge-platform.com/[^"]*' + EP06 + r'[^"]*"[^>]*>[^<]*</a>)(<span class="lbl">（[^<]*）</span>)?(</li>)')
     m = pat.search(h)
     if not m:
         print('找不到 ep06 列：', rel)

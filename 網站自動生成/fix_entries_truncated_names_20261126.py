@@ -69,8 +69,8 @@ for dirpath, _, fs in os.walk(ROOT):
         name = strip_tags(inner)
         if not name:
             continue
-        if href.startswith('/library-music-lab/'):
-            rel = urllib.parse.unquote(href[len('/library-music-lab/'):]).rstrip('/')
+        if href.startswith('/Knowledge-platform.com/'):
+            rel = urllib.parse.unquote(href[len('/Knowledge-platform.com/'):]).rstrip('/')
             absdir = os.path.join(os.getcwd(), rel)
         elif href.startswith('http'):
             continue

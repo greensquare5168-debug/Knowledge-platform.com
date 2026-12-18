@@ -16,7 +16,7 @@
   if(!box) return;
 
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
-  var HBASE = 'https://greensquare5168-debug.github.io/library-music-lab/';
+  var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218a';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
@@ -136,7 +136,7 @@
         if(p.indexOf('/multi-language/') >= 0) sec = 'lang';
         else if(/\/origin\//.test(p)) sec = 'origin';
         else if(/\/nature\//.test(p)) sec = 'nature';
-        else if(p.indexOf('/library-music-lab/') >= 0) sec = 'lib';
+        else if(p.indexOf('/Knowledge-platform.com/') >= 0) sec = 'lib';
       }
       if(sec){
         var cur = hdr.querySelector('.topnav a[data-sec="'+sec+'"]')
@@ -297,7 +297,7 @@
 
         /* 補前綴：音樂圖書館單元一律 首頁 > 圖書館音樂研究所 [> 音樂圖書館] */
         var pp = decodeURIComponent(location.pathname);
-        var isLib = pp.indexOf('/圖書館音樂/') >= 0 || pp.indexOf('/使用公司/') >= 0 || pp.indexOf('/library-music-lab/') >= 0;
+        var isLib = pp.indexOf('/圖書館音樂/') >= 0 || pp.indexOf('/使用公司/') >= 0 || pp.indexOf('/Knowledge-platform.com/') >= 0;
         if(isLib){
           var body = out.filter(function(x){ return x.text!=='首頁' && x.text!=='圖書館音樂研究所' && x.text!=='音樂圖書館'; });
           if(pp.indexOf('/圖書館音樂/') >= 0 && !/\/library-music-lab\/?$/.test(pp)){

@@ -18,7 +18,7 @@ PAGE_NAME = '巧連智低年級版 2012年11月號 知識閱讀本CD 一起去�
 TRACK_SLUG = 'tiptoes-robert-guerrier'
 ALBUM = 'music-for-productions/mfpl-20-best-of-film-scores'
 
-abs_p = lambda *parts: '/library-music-lab/' + '/'.join(quote(p) for p in parts) + '/'
+abs_p = lambda *parts: '/Knowledge-platform.com/' + '/'.join(quote(p) for p in parts) + '/'
 page_abs = abs_p(*PAGE.split('/'))
 track_abs = abs_p(LIB, *ALBUM.split('/'), TRACK_SLUG)
 

@@ -24,7 +24,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent          # 網站demo2/
 DATA_DIR = ROOT.parent / '圖書館音樂研究所'
 LIB = 'library-music-lab/圖書館音樂'
-SITE_PREFIX = '/library-music-lab/'
+SITE_PREFIX = '/Knowledge-platform.com/'
 LABEL_SLUG = 'wasei'
 LABEL_NAME = 'WaSei'
 CSS_VER = '20261104c'

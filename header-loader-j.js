@@ -16,7 +16,7 @@
   if(!box) return;
 
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
-  var HBASE = 'https://greensquare5168-debug.github.io/library-music-lab/';
+  var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261207j';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
 
   /* ① 樣式：所有單元共用同一份 style.css，確保頁眉外觀一致 */
@@ -64,7 +64,7 @@
         if(p.indexOf('/multi-language/') >= 0) sec = 'lang';
         else if(/\/origin\//.test(p)) sec = 'origin';
         else if(/\/nature\//.test(p)) sec = 'nature';
-        else if(p.indexOf('/library-music-lab/') >= 0) sec = 'lib';
+        else if(p.indexOf('/Knowledge-platform.com/') >= 0) sec = 'lib';
       }
       if(sec){
         var cur = hdr.querySelector('.topnav a[data-sec="'+sec+'"]');

@@ -16,8 +16,8 @@ def target_ok(page_dir, url):
     if not u:
         return True
     u = urllib.parse.unquote(u)
-    if u.startswith("/library-music-lab/"):
-        p = os.path.join(BASE, u[len("/library-music-lab/"):])
+    if u.startswith("/Knowledge-platform.com/"):
+        p = os.path.join(BASE, u[len("/Knowledge-platform.com/"):])
     elif u.startswith("/"):
         p = os.path.join(BASE, u.lstrip("/"))
     else:

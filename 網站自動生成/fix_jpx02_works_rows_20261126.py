@@ -4,7 +4,7 @@
 import os,re,sys,urllib.parse
 
 APPLY='--apply' in sys.argv
-SITE='/library-music-lab/'
+SITE='/Knowledge-platform.com/'
 BASE='library-music-lab/圖書館音樂/dl-music/jpx-pro-vol2'
 # 專輯頁曲名 → slug
 SLUG={

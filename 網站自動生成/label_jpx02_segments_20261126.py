@@ -24,7 +24,7 @@ for slug, target, label in JOBS:
     p = os.path.join(VOL2, slug, 'index.html')
     h = open(p, encoding='utf-8').read()
     enc = urllib.parse.quote(target)
-    pat = re.compile(r'<li><a href="/library-music-lab/' + re.escape(enc) +
+    pat = re.compile(r'<li><a href="/Knowledge-platform.com/' + re.escape(enc) +
                      r'/"[^>]*>[^<]*</a>(<span class="lbl">（[^<]*）</span>)?</li>')
     m = pat.search(h)
     if not m:
@@ -34,7 +34,7 @@ for slug, target, label in JOBS:
         print('已有標記，跳過:', slug, m.group(1))
         continue
     name = re.search(r'>([^<]*)</a>', m.group(0)).group(1)
-    new_li = ('<li><a href="/library-music-lab/%s/">%s</a>'
+    new_li = ('<li><a href="/Knowledge-platform.com/%s/">%s</a>'
               '<span class="lbl">（%s）</span></li>' % (enc, name, label))
     h2 = h[:m.start()] + new_li + h[m.end():]
     if APPLY:

@@ -25,7 +25,7 @@
   var PATH = (function () { try { return decodeURIComponent(location.pathname); } catch (e) { return location.pathname; } })();
 
   function relPath() {
-    var i = PATH.lastIndexOf('/library-music-lab/');
+    var i = PATH.lastIndexOf('/Knowledge-platform.com/');
     if (i < 0) return '';
     var r = PATH.slice(i + 1);
     if (r === '' || r.slice(-1) === '/') r += 'index.html';

@@ -136,8 +136,8 @@ def fix_page(path):
             continue
         href = am.group(1)
         total += 1
-        if href.startswith('/library-music-lab/'):
-            target = os.path.join(os.getcwd(), urllib.parse.unquote(href[len('/library-music-lab/'):]).rstrip('/'))
+        if href.startswith('/Knowledge-platform.com/'):
+            target = os.path.join(os.getcwd(), urllib.parse.unquote(href[len('/Knowledge-platform.com/'):]).rstrip('/'))
         else:
             target = os.path.normpath(os.path.join(page_rel, urllib.parse.unquote(href))).rstrip('/')
         loc = locate(target)
