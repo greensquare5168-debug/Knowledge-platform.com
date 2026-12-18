@@ -702,10 +702,10 @@ function openWin(u){
        修正：一律移除頁面 inline 的舊 .sidebtns（含 hidden 的空殼），由這裡統一建兩顆。 */
     document.querySelectorAll('.sidebtns:not(#u4-sidebtns)').forEach(function(n){ try{ n.parentNode.removeChild(n); }catch(e){} });
     /* 只在「圖書館音樂研究所」範圍內補：/music/ 底下（library、company、music 首頁）＋舊路徑 */
-    var pth=decodeURIComponent(location.pathname);
+    var pth; try{ pth=decodeURIComponent(location.pathname); }catch(e){ pth=location.pathname; }
     if(pth.indexOf('/music/')<0 && pth.indexOf('/音樂圖書館/')<0 && pth.indexOf('/使用公司/')<0 && pth.indexOf('/Knowledge-platform.com/')<0){ return; }
     var base='';
-    var here=decodeURIComponent(location.pathname+location.search);
+    var here; try{ here=decodeURIComponent(location.pathname+location.search); }catch(e){ here=location.pathname+location.search; }
     var qm=location.search.match(/[?&]mode=([a-z]+)/); var qmode=qm?qm[1]:'';
     var isLib=/\/music\/library\b/.test(location.pathname)||here.indexOf('圖書館音樂')>=0, isUse=(here.indexOf('使用公司')>=0 || here.indexOf('/music/company')>=0);
     if(!isLib && !isUse && /\/music\/?(index\.html)?$/.test(location.pathname)) isLib=true;
@@ -1245,10 +1245,16 @@ try{
     
     var q=new URLSearchParams(location.search);
     if(isMusic){
-      /* 亂碼查詢字串 → 回首頁並帶著關鍵字（?q=）去找 */
+      /* 亂碼查詢字串 → 回首頁並帶著關鍵字（?q=）去找
+         2026-12-18 23:30 修：URL 裡的 %A1（單獨的 %xx 無法解）→ decodeURIComponent 會丟 URIError
+         → 整個 app.js 後面的區塊死掉，回首頁那段根本沒跑（鬼打牆沒被修正）
+         → 改成先 try decode，失敗就退回原始字串 */
       var raw='';
-      try{ raw=decodeURIComponent(location.search.replace(/^\?/,'')); }catch(e){ raw=location.search.slice(1); }
+      try{ raw=decodeURIComponent(location.search.replace(/^\?/,'')); }catch(e){ raw=location.search.slice(1).replace(/%[0-9A-Fa-f]{2}/g,''); }
       if(/[^\x00-\x7F]/.test(raw)){ location.replace('/Knowledge-platform.com/?q='+encodeURIComponent(raw)+'&from='+encodeURIComponent(location.pathname)); return; }
+      /* 解不出中文的純 ASCII 亂碼（例 ??%A1%B1????%A2X???%80???/）→ 沒關鍵字可查
+         → 直接回首頁（?from= 記著來源），不再停在這裡鬼打牆 */
+      if(/[?%]/.test(raw)){ location.replace('/Knowledge-platform.com/?garbled=1&from='+encodeURIComponent(location.pathname)); return; }
       return;
     }
     var qq=(q.get('q')||'').trim();
