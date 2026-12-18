@@ -6,7 +6,7 @@
 import re, shutil
 from pathlib import Path
 
-BASE = Path.home() / "clawd/projects/罐頭音樂/_site/music/yoyotv/yoyo點點名"
+BASE = Path.home() / "clawd/projects/罐頭音樂/_site/music/company/yoyotv/yoyo點點名"
 INDEX = BASE / "index.html"
 
 SEASONS = ["第02季", "第03季", "第04季", "第08季", "第21季"]

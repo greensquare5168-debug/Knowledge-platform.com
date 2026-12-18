@@ -153,7 +153,9 @@ def _check_file(p):
     if "<body" not in t:
         bad.append("缺少 <body>")
     if len(t) < 1500:
-        bad.append(f"檔案只有 {len(t)} bytes（疑似截斷）")
+        # 2026-12-18：空頁（無使用作品）本來就只有 ~1.4KB → 不再當異常；只剩「檔案幾乎為空」才算
+        if len(t) < 400:
+            bad.append(f"檔案只有 {len(t)} bytes（疑似截斷）")
     return bad
 
 

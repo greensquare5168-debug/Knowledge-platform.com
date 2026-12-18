@@ -3,7 +3,7 @@
 """YOYO點點名專輯：五個專輯頁最上面加封面框（2026-11-29 孝瓏：「yoyo點點名專輯五個用框」）"""
 from pathlib import Path
 
-BASE = Path.home() / "clawd/projects/罐頭音樂/_site/music/yoyotv/yoyo點點名/yoyo點點名專輯"
+BASE = Path.home() / "clawd/projects/罐頭音樂/_site/music/company/yoyotv/yoyo點點名/yoyo點點名專輯"
 NAMES = {1: "yoyo-album1", 2: "yoyo-album2", 3: "yoyo-album3", 4: "yoyo-album4", 5: "yoyo-album5"}
 DIRS = {
     1: "yoyo點點名專輯1-親子搖擺童樂會",

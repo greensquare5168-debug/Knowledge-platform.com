@@ -204,7 +204,9 @@ def main():
     plans = []          # (page, want, note)
     # 2026-12-13 孝瓏定案：勾叉只在「音樂圖書館」（有專輯曲目的部分）。
     # 「使用公司」分支（品牌／節目／集數頁）一律不加標記 → 同步器不得補回。
-    BRANDS = ('yoyotv', '巧連智', '公視', 'momo親子台', '古古食')
+    # 2026-12-18：公司頁搬家 → /music/company/<品牌>/（舊 music/<品牌>/ 也要認）
+    BRANDS = ('yoyotv', '巧連智', '公視', 'momo親子台', '古古食',
+              'company/yoyotv', 'company/巧連智', 'company/公視', 'company/momo親子台', 'company/古古食')
     for p in lists:
         rel = p.replace(os.sep, '/')
         # 入口頁本來就沒有勾叉
