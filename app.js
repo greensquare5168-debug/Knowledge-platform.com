@@ -713,8 +713,8 @@ function openWin(u){
     if(!isLib && !isUse && /login\.html/.test(here)) isLib=true;
     var d=document.createElement('div');
     d.id='u4-sidebtns'; d.className='sidebtns';
-    d.innerHTML='<a class="navbtn'+(isLib?' on':'')+'" href="'+base+'/Knowledge-platform.com/music/library/">音樂圖書館</a>'
-      +'<a class="navbtn'+(isUse?' on':'')+'" href="'+base+'/Knowledge-platform.com/music/company/">使用公司</a>';
+    d.innerHTML='<a class="navbtn'+(isLib?' on':'')+'" href="'+base+'/Knowledge-platform.com/music/library">音樂圖書館</a>'
+      +'<a class="navbtn'+(isUse?' on':'')+'" href="'+base+'/Knowledge-platform.com/music/company">使用公司</a>';
     document.body.appendChild(d);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
