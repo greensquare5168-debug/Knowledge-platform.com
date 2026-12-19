@@ -13,7 +13,7 @@
 import argparse, re, os, sys
 from urllib.parse import unquote
 
-TITLE = {'yoyo點點名': 'YOYO點點名', 'yoyo嘻遊記': 'YOYO嘻遊記', '大頭小狀元': '大頭小狀元'}
+TITLE = {'YOYO-Roll-Call': 'YOYO點點名', 'yoyo嘻遊記': 'YOYO嘻遊記', '大頭小狀元': '大頭小狀元'}
 
 
 def site_title(dirpath):

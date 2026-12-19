@@ -367,8 +367,8 @@ body[data-show="大頭小狀元"][data-season] .entries li{border-bottom:none}
 .unit[data-label="廣告後片段"]{text-align:center}
 
 /* 孝瓏 2026-10-13：YOYO點點名 魔法ABC →「單字」那首（Cat & Mouse）要跟下面的音樂分開（留一個空行） */
-body[data-show="yoyo點點名"][data-season="yoyo點點名-魔法abc"] .unit[data-label*=" "] + .entries > li:first-child{padding-bottom:22px}
-body[data-show="yoyo點點名"][data-season="yoyo點點名-魔法abc"] .unit[data-label*=" "] + .entries + .entries{margin-top:22px}
+body[data-show="YOYO-Roll-Call"][data-season="YOYO-Roll-Call-魔法abc"] .unit[data-label*=" "] + .entries > li:first-child{padding-bottom:22px}
+body[data-show="YOYO-Roll-Call"][data-season="YOYO-Roll-Call-魔法abc"] .unit[data-label*=" "] + .entries + .entries{margin-top:22px}
 
 /* 孝瓏 2026-10-14：全站所有標題統一左緣（文字一律距容器左緣 14px，與大頭小狀元字卡一致） */
 .unit{padding-left:14px;padding-right:14px}
@@ -761,8 +761,8 @@ body[data-show="大頭小狀元"][data-season] .entries li{border-bottom:none}
 .unit[data-label="廣告後片段"]{text-align:center}
 
 /* 孝瓏 2026-10-13：YOYO點點名 魔法ABC →「單字」那首（Cat & Mouse）要跟下面的音樂分開（留一個空行） */
-body[data-show="yoyo點點名"][data-season="yoyo點點名-魔法abc"] .unit[data-label*=" "] + .entries > li:first-child{padding-bottom:22px}
-body[data-show="yoyo點點名"][data-season="yoyo點點名-魔法abc"] .unit[data-label*=" "] + .entries + .entries{margin-top:22px}
+body[data-show="YOYO-Roll-Call"][data-season="YOYO-Roll-Call-魔法abc"] .unit[data-label*=" "] + .entries > li:first-child{padding-bottom:22px}
+body[data-show="YOYO-Roll-Call"][data-season="YOYO-Roll-Call-魔法abc"] .unit[data-label*=" "] + .entries + .entries{margin-top:22px}
 
 /* 孝瓏 2026-10-14：全站所有標題統一左緣（文字一律距容器左緣 14px，與大頭小狀元字卡一致） */
 .unit{padding-left:14px;padding-right:14px}
@@ -1758,20 +1758,20 @@ body[data-show="原來如此食物的由來"] .album-card .unit:not(.sm):not(.ad
 }
 
 /* 2026-11-29 孝瓏：YOYO點點名專輯 五個專輯頁最上面加「封面框」（灰邊圓角、置中、長邊 460px、不裁切） */
-html body[data-season="yoyo點點名專輯"] .album-card > .entryimg{margin:6px 0 20px;text-align:center}
-html body[data-season="yoyo點點名專輯"] .album-card > .entryimg img{max-width:460px;max-height:460px;width:auto;height:auto;object-fit:contain;display:inline-block;background:#fff;border:1px solid #e3ecf3;border-radius:10px;padding:6px;box-sizing:border-box}
+html body[data-season="YOYO-Roll-Call專輯"] .album-card > .entryimg{margin:6px 0 20px;text-align:center}
+html body[data-season="YOYO-Roll-Call專輯"] .album-card > .entryimg img{max-width:460px;max-height:460px;width:auto;height:auto;object-fit:contain;display:inline-block;background:#fff;border:1px solid #e3ecf3;border-radius:10px;padding:6px;box-sizing:border-box}
 
 /* 2026-11-29 孝瓏：YOYO點點名專輯 index 頁方框卡片 → 封面完整顯示不變形（contain + 白底，垂直置中） */
-html body[data-show="yoyo點點名"] .albumlist.cards .cover[style*="yoyo-albums"]{background-color:#fff !important;background-size:contain !important;background-position:center center !important;background-repeat:no-repeat !important;border-bottom:1px solid #eef1f6}
+html body[data-show="YOYO-Roll-Call"] .albumlist.cards .cover[style*="yoyo-albums"]{background-color:#fff !important;background-size:contain !important;background-position:center center !important;background-repeat:no-repeat !important;border-bottom:1px solid #eef1f6}
 
 /* 2026-11-29 孝瓏：YOYO點點名 單元 index 方框卡片（比照專輯頁；無封面用問號佔位，不出現黑塊） */
-html body[data-season="yoyo點點名 單元"] .albumlist.cards .cover{background-color:#eef2f8 !important;background-size:cover !important;background-position:center center !important;background-repeat:no-repeat !important;border-bottom:1px solid #eef1f6}
-html body[data-season="yoyo點點名 單元"] .albumlist.cards .rn{min-height:2.84em;-webkit-line-clamp:2}
+html body[data-season="YOYO-Roll-Call 單元"] .albumlist.cards .cover{background-color:#eef2f8 !important;background-size:cover !important;background-position:center center !important;background-repeat:no-repeat !important;border-bottom:1px solid #eef1f6}
+html body[data-season="YOYO-Roll-Call 單元"] .albumlist.cards .rn{min-height:2.84em;-webkit-line-clamp:2}
 /* 2026-11-29 孝瓏：YOYO點點名 index 三類分隔標題（季集／圖像單元／單元）→ 橫線標題，與片尾曲同款 */
-html body[data-show="yoyo點點名"] .album-card > .unit.ad.ycat{font-size:16px !important;font-weight:500 !important;text-align:left;
+html body[data-show="YOYO-Roll-Call"] .album-card > .unit.ad.ycat{font-size:16px !important;font-weight:500 !important;text-align:left;
   padding:2px 0 5px !important;margin:10px 0 0 !important;border-bottom:2px solid #8fa3bd;border-radius:0 !important;background:none !important;
   color:#33455e !important;-webkit-text-stroke:0 !important;letter-spacing:.02em;min-height:0 !important;display:block !important}
-html body[data-show="yoyo點點名"] .album-card > .unit.ad.ycat + .albumlist{margin-top:6px !important}
+html body[data-show="YOYO-Roll-Call"] .album-card > .unit.ad.ycat + .albumlist{margin-top:6px !important}
 
 /* 2026-11-29 孝瓏：單元頁（單元卡片）封面圖 → 完整顯示不變形 */
 .albumlist.cards .cover.photo{background:#fff;display:flex;align-items:center;justify-content:center;padding:6px}
