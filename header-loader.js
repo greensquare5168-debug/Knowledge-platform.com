@@ -18,7 +18,7 @@
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218c';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
-  var CV = '20261219f';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
+  var CV = '20261219h';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
@@ -376,32 +376,43 @@
            修法：把補段留到「套 crumbs.json」時一起做（那時目錄名都有了），補完再重算對位。 */
         function relayout(){
           var cmap = window.__u4crumbs || null;
-          /* 1) 段數不足 → 前補「body 缺的那幾段」
-             ⚠️ 2026-12-19 22:3x 修 bug（孝瓏：麵包屑變成
-                首頁 > 圖書館音樂研究所 > 使用公司 > 圖書館音樂研究所 > 使用公司 > … 重複）
-             舊寫法 for(p1=0..need) 用 _chain.slice(0,p1+1) → 不管 body 有幾段，
-             都從目錄鏈第 0 段（music/…）開始補 → 補出「music、music/company、music/company/…」
-             正好就是 圖書館音樂研究所／使用公司／圖書館音樂研究所 的重複段。
-             正解：body 是目錄鏈的「尾端N段」，缺的是前段 head = _chain.slice(0, _chain.length - bodyN)。
-             而且「首頁」「圖書館音樂研究所」已經在前面 → 補段表要扣掉前綴，不重複補。 */
+          /* 1) 段數不足 → 前補「body 前面缺的目錄段」（只用 crumbs 有名字的目錄）
+             ⚠️ 2026-12-19 連踩兩次（孝瓏報說麵包屑變 首頁 > 圖書館音樂研究所 > 使用公司 > 圖書館音樂研究所 > 使用公司 > …）
+             第一次：for(p1=0..need) 用 _chain.slice(0,p1+1) 從目錄鏈第 0 段開始補 → 不管 body 有幾段，
+               會把 music、music/company 再補一次（＝圖書館音樂研究所／使用公司 重複）。
+             第二次（22:5x）：改補「目錄鏈前 need 段」並只按名稱排除前綴 →
+               目錄鏈是 music / music/company / music/company/YOYOTV / …
+               「music」名＝圖書館音樂研究所（在畫面上）、「music/company」名＝使用公司（也在畫面上）
+               再補一次 → 出現 圖書館音樂研究所 > 使用公司 重複；且補段後 body 與尾端對位錯開 → YOYOTV > YOYOTV。
+             正解（22:5x 第二次）：
+               ① 目錄鏈中「對應到畫面上已畫的前綴」的那幾段（music、music/company）→ 直接跳過，不進補段表、
+                 也不讓 body 跟它對位
+               ② 補段只補「剩下來、body 前面缺的那幾段」；名稱一律用 crumbs.json，沒名字就別補（免得補 slug）
+               ③ body 尾端對齊目錄鏈尾端（原本就是這個意思），對位重算後不要再偏移 */
           var bodyN = out.length - _body0;
           if(bodyN > 0 && _chain.length > bodyN){
-            var need = _chain.length - bodyN;
+            /* 畫面上已畫的前綴目錄（music＝圖書館音樂研究所、music/company＝使用公司）先扣掉 */
+            var _skip = 0;
+            for(var s1=0; s1<_chain.length - bodyN; s1++){
+              var _sd = _chain.slice(0, s1+1).join('/');
+              var _sn = (cmap && cmap[_sd]) || '';
+              if(_sn === '圖書館音樂研究所' || _sn === '音樂圖書館' || _sn === '使用公司'){ _skip = s1+1; continue; }
+              break;
+            }
+            var need = (_chain.length - bodyN) - _skip;
             var padA = [];
-            for(var p1=0; p1<need; p1++){
+            for(var p1=_skip; p1<_skip+need; p1++){
               var pd = _chain.slice(0, p1+1).join('/');
               var nm = (cmap && cmap[pd]) || '';
-              /* 前綴已在（首頁／圖書館音樂研究所／音樂圖書館／使用公司）→ 不重複補 */
-              var t0 = (nm || pd.split('/').pop());
-              if(t0 === '圖書館音樂研究所' || t0 === '音樂圖書館' || t0 === '使用公司') continue;
-              padA.push({href: HBASE + pd + '/', text: t0});
+              if(!nm) continue;                     /* 沒名字 → 不補，免得補出 slug */
+              padA.push({href: HBASE + pd + '/', text: nm});
             }
             if(padA.length){
               out = out.slice(0, _body0).concat(padA, out.slice(_body0));
               _body0 += padA.length;
             }
           }
-          /* 2) 尾端對位重算 */
+          /* 2) 尾端對位重算（body 的每一段對到目錄鏈尾端） */
           for(var k in _dirMap) delete _dirMap[k];
           for(var i=_body0; i<out.length; i++){
             var kk = _chain.length - (out.length - i);
