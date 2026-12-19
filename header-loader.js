@@ -18,6 +18,7 @@
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218c';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
+  var CV = '20261219a';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
@@ -119,6 +120,24 @@
     ].join('\n');
     document.head.appendChild(css);
   }
+
+  /* ② 麵包屑共用表： crumbs.json（一筆 = 一個共用區塊；2026-12-19 孝瓏）
+     先抓（不阻塞頁眉）→ 抓到就觸發 u4crumbs:ready，讓 ⑧ 換成共用名稱 */
+  (function(){
+    var CK = 'u4crumbs_v1';
+    try{
+      var c = sessionStorage.getItem(CK);
+      if(c){ window.__u4crumbs = JSON.parse(c); return; }
+    }catch(e){}
+    fetch(HBASE + 'crumbs.json?v=' + CV, {cache:'no-cache'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        if(!j) return;
+        window.__u4crumbs = j;
+        try{ sessionStorage.setItem(CK, JSON.stringify(j)); }catch(e){}
+        try{ window.dispatchEvent(new Event('u4crumbs:ready')); }catch(e){}
+      }).catch(function(){});
+  })();
 
   /* ② 頁眉本體 */
   fetch(HBASE + 'header.html?v=' + HV, {cache:'no-cache'})
@@ -295,6 +314,10 @@
         out = out.filter(function(x){ return x.text; });
         if(!out.length) return;
 
+        /* 2026-12-19 孝瓏：麵包屑「同樣的區塊共用」
+           → 上方的文字先用頁面自己的 .crumb，但等一下會用 crumbs.json（共用表，一筆 = 一個區塊）
+             把每一段的文字換成共用名稱（改一處全站一起變）。 */
+
         /* 補前綴：音樂圖書館單元一律 首頁 > 圖書館音樂研究所 [> 音樂圖書館] */
         var pp = decodeURIComponent(location.pathname);
         var isLib = pp.indexOf('/library/') >= 0 || pp.indexOf('/使用公司/') >= 0 || pp.indexOf('/music/company') >= 0 || pp.indexOf('/Knowledge-platform.com/') >= 0;
@@ -311,6 +334,61 @@
         }
         if(!out.length) return;
         out[out.length-1].cur = true;
+
+        /* 2026-12-19 孝瓏：麵包屑共用表（crumbs.json）
+           每一段如果對到某個站目錄 → 名稱改用共用表那一份；連結也改成該目錄的絕對路徑。
+           （重整／改名稱：只改 crumbs.json → 全站同區塊一起變） */
+        var _absDir = function(href){
+          try{
+            var u = new URL(href, location.href);
+            var p = decodeURIComponent(u.pathname).replace(/^\/+|\/+$/g,'');
+            if(p.indexOf('Knowledge-platform.com/')===0) p = p.slice('Knowledge-platform.com/'.length);
+            return p;
+          }catch(e){ return ''; }
+        };
+        var _hereDir = decodeURIComponent(location.pathname).replace(/\/index\.html$/,'').replace(/\/+$/,'').replace(/^\/+/,'');
+        if(_hereDir.indexOf('Knowledge-platform.com/')===0) _hereDir = _hereDir.slice('Knowledge-platform.com/'.length);
+        /* 目錄對位（2026-12-19）：用「頁面目錄鏈的尾端」對位，不用 href
+           （有些頁面 crumb 的相對 href 層數寫錯 → 依 href 會對到錯區塊） */
+        var _chain = _hereDir ? _hereDir.split('/') : [];
+        var _dirMap = {};
+        /* 前綴（首頁 / 圖書館音樂研究所 / 音樂圖書館）不是目錄 → 先算 body 的起點 */
+        var _body0 = 0;
+        for(var _bi=0; _bi<out.length; _bi++){
+          var _t = out[_bi].text;
+          if(_t==='首頁' || _t==='圖書館音樂研究所' || _t==='音樂圖書館') { _body0 = _bi+1; continue; }
+          break;
+        }
+        var _bn = out.length - _body0;
+        for(var _pi=0; _pi<_body0 && _pi<out.length; _pi++){
+          var _pd = out[_pi].href ? _absDir(out[_pi].href) : '';
+          if(_pd) _dirMap[_pi] = _pd;      /* 前綴段（首頁/圖書館音樂研究所/音樂圖書館）用它的連結對目錄 */
+        }
+        for(var _i=_body0; _i<out.length; _i++){
+          var _k = _chain.length - (out.length - _i);   /* 從尾端對位：最後一段 = 目前目錄 */
+          if(_k >= 0 && _k < _chain.length) _dirMap[_i] = _chain.slice(0, _k+1).join('/');
+        }
+        var shareMap = null;
+        try{
+          if(window.__u4crumbs) shareMap = window.__u4crumbs;
+        }catch(e){}
+        function applyCrumbs(map){
+          if(!map) return false;
+          var ch = false;
+          out.forEach(function(it,i){
+            var d = _dirMap[i];
+            if(!d || !Object.prototype.hasOwnProperty.call(map, d)) return;
+            if(it.text !== map[d]){ it.text = map[d]; ch = true; }
+            if(!it.cur) it.href = HBASE + d + '/';
+          });
+          return ch;
+        }
+        if(shareMap){ if(applyCrumbs(shareMap)) paint(); }
+        else{
+          window.addEventListener('u4crumbs:ready', function(){
+            try{ if(applyCrumbs(window.__u4crumbs)) paint(); }catch(e){}
+          });
+        }
 
         if(!document.getElementById('u4crumb-css')){
           var st = document.createElement('style');
@@ -330,18 +408,21 @@
           document.head.appendChild(st);
         }
 
-        var h = '';
-        out.forEach(function(it,i){
-          if(i) h += '<span class="sep">&gt;</span>';
-          var lbl = it.text.replace(/</g,'&lt;');
-          if(it.cur) h += '<span class="cur" aria-current="page">'+lbl+'</span>';
-          else if(it.href) h += '<a href="'+it.href+'">'+lbl+'</a>';
-          else h += '<span>'+lbl+'</span>';
-        });
         var nav = document.createElement('nav');
         nav.className = 'u4crumb';
         nav.setAttribute('aria-label','麵包屑導航');
-        nav.innerHTML = h;
+        function paint(){
+          var h = '';
+          out.forEach(function(it,i){
+            if(i) h += '<span class="sep">&gt;</span>';
+            var lbl = it.text.replace(/</g,'&lt;');
+            if(it.cur) h += '<span class="cur" aria-current="page">'+lbl+'</span>';
+            else if(it.href) h += '<a href="'+it.href+'">'+lbl+'</a>';
+            else h += '<span>'+lbl+'</span>';
+          });
+          nav.innerHTML = h;
+        }
+        paint();
         var bar = document.createElement('div');
         bar.className = 'u4crumbbar';
         bar.setAttribute('data-u4bar','1');
