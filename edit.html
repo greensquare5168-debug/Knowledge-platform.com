@@ -266,7 +266,7 @@ function isUsageLi(it){
 function parseUsageItems(inner){
   const lis = (inner.match(/<li[^>]*>[\s\S]*?<\/li>/g) || []).filter(isUsageLi);
   return lis.map(it => {
-    const a = it.match(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/);
+    const a = it.match(/<a href="([^/"]*)"[^>]*>([\s\S]*?)<\/a>/);
     const lbl = it.match(/<span class="lbl">([\s\S]*?)<\/span>/);
     return {
       href: a ? unesc(a[1]) : '',
@@ -380,7 +380,7 @@ async function saveAlbumMark(trackRel, checked){
   const trackDir = trackRel.replace(/\/index\.html$/,'').split('/').pop();
   const albumPath = trackRel.replace(/\/[^/]+\/index\.html$/,'/index.html');
   const { sha, text } = await ghGetFile(albumPath);
-  const re = new RegExp('(<li><a class="row"[^>]*href="[^"]*/' + trackDir.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '/">)([\\s\\S]*?)(</a></li>)');
+  const re = new RegExp('(<li><a class="row"[^>]*href="[^/"]*/' + trackDir.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '/">)([\\s\\S]*?)(</a></li>)');
   const m = text.match(re);
   if (!m) throw new Error('專輯頁找不到這首的列');
   const row = m[2];
