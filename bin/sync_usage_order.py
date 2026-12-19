@@ -137,9 +137,10 @@ SHOW_ORDER = {
     # yoyo小狀元是大頭小狀元的集數 → 直接併入大頭小狀元（同節目相鄰）
     # 2026-12-15 孝瓏（Puppy Puppy 曲目頁）：順序應是 大頭小狀元 → 健康即時通 → 料理甜甜圈
     #   → 依 yoyotv 節目頁實際排法（yoyotv/index.html 的 a 連結次序）重排
-    'YOYOTV': ['YOYO-Roll-Call', '超級總動員', '黑蕉fun輕鬆', '大頭小狀元', '健康即時通',
-               'yoyo嘻遊記', 'yoyo童話世界', '料理甜甜圈', '阿迪牯遊客記', '科學偵探團',
-               '好好玩自然', '原來如此食物的由來', '就是要play', 'sosm大樂隊', '原來如此客語教學'],
+    # 2026-12-19 孝瓏：節目目錄英文化（健康即時通→Health-Instant-Messenger、yoyo嘻遊記→YOYO-Fun-Travelogue 等）
+    'YOYOTV': ['YOYO-Roll-Call', 'Super-Talent-Show', 'Black-Banana-Fun-Easy', 'Bighead-Little-Champion', 'Health-Instant-Messenger',
+               'YOYO-Fun-Travelogue', 'YOYO-World-of-Fairy-Tale', 'Cuisine-Donut', 'A-Di-Gu-Visitor-Chronicles', 'Scientific-Detective-Regiment',
+               'Fun-Nature', 'Origins-of-Food', 'Just-Wanna-Play', 'SOS&M-Big-Band', 'Origins-of-Haka'],
     # 2026-12-15 孝瓏（Twilight Waltz 曲目頁）：巧連智使用公司裡的次序要照
     #   巧連智/index.html 的實際 a.row 次序（abc-bubbles → 寶寶版 → 幼幼版 → 快樂版 → 成長版 → 學習版 → 低年級版 → 中年級版 → 奇酷網）
     #   ⚠ 2026-12-15 教訓（同 yoyotv）：這張手寫表只是 fallback；主排序是 build_rank() 實走使用公司的 RANK。
