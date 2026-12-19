@@ -61,7 +61,7 @@ def main():
 
     need_del, need_add, skipped_empty = [], [], []
     n_track = n_used = 0
-    for p in glob.glob(os.path.join(ROOT, 'music', '**', 'index.html'), recursive=True):
+    for p in glob.glob(os.path.join(ROOT, 'music', 'library', '**', 'index.html'), recursive=True):
         p = os.path.normpath(p)
         if a.show and a.show not in p:
             continue
@@ -117,7 +117,30 @@ def main():
             ad += 1
         print(f'✅ 已修正：刪 {d} 頁、補 {ad} 頁')
 
-    sys.exit(1 if (need_del or need_add) else 0)
+    # 2026-12-19 21:24 孝瓏：「使用公司裡不用寫（尚未發現使用作品）」→ company 頁一律清掉
+    comp = []
+    for p in glob.glob(os.path.join(ROOT, 'music', 'company', '**', 'index.html'), recursive=True):
+        try:
+            h = open(p, encoding='utf-8').read()
+        except Exception:
+            continue
+        if 'has-no-use' in h or '尚未發現使用作品' in h:
+            comp.append(p)
+    print(f'③ 使用公司頁殘留「尚未發現使用作品」：{len(comp)}')
+    if a.apply:
+        cc = 0
+        for p in comp:
+            h = open(p, encoding='utf-8').read()
+            new = NO_USE_RE.sub('', h)
+            new = re.sub(r'<p[^>]*muted[^>]*>（尚未發現使用作品）</p>', '', new)
+            new = re.sub(r'\s*<li[^>]*has-no-use[^>]*>.*?</li>', '', new, flags=re.S)
+            if new != h:
+                safe_write(p, new, tag_tolerance=0.0)
+                cc += 1
+        print(f'   已清 {cc} 頁')
+        if cc:
+            need_del = need_del or [p]
+    sys.exit(1 if (need_del or need_add or comp) else 0)
 
 
 if __name__ == '__main__':
