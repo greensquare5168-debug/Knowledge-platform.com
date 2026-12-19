@@ -327,6 +327,19 @@ def main():
                 head_fixed += 1
         print(f'✅ 已修正：逐列 {fixed} 個、品牌頁 {head_fixed} 個')
 
+    # ---- 5. 連帶跑「（尚未發現使用作品）」同步（孝瓏 2026-12-19：有作品就不要有那行）----
+    # 只在 --apply 時跑；standalone 也可單獨跑 bin/sync_has_no_use.py
+    if a.apply:
+        try:
+            import subprocess
+            r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                            'sync_has_no_use.py'), '--apply'],
+                               capture_output=True, text=True)
+            tail = [x for x in (r.stdout or '').strip().splitlines() if x.startswith('✅')]
+            print('   ↳ has-no-use 同步：' + (tail[0] if tail else 'ok'))
+        except Exception as e:  # pragma: no cover
+            print('   ↳ has-no-use 同步失敗：', e)
+
     sys.exit(1 if (fixes or head_bad or broken) else 0)
 
 

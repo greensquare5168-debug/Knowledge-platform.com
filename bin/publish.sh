@@ -33,6 +33,9 @@ if [ "$SYNC_RC" != "0" ]; then
   exit 5
 fi
 
+echo "④b2 尚未發現使用作品同步（有作品就不該有那行；2026-12-19 孝瓏要求）…"
+python3 bin/sync_has_no_use.py --apply | tail -2
+
 echo "④c 名稱同步（頁面改名 → 曲目頁使用作品連結文字跟著更新；2026-12-11 孝瓏要求）…"
 python3 bin/sync_names.py --apply
 python3 bin/sync_track_layout.py --apply | head -3
