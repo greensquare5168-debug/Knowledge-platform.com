@@ -79,6 +79,17 @@ def main():
         if not lbl and a: lbl='（%s）'%a
         name=rec['n'] or (h1+(' - '+ar if ar else ''))
         out[tgt]=[w, name, lbl]
+    # 2026-12-19 補：作品頁沒寫名稱（或 only 空）→ 用曲目頁 h1 + albumartist 當名稱
+    for tgt,rec in info.items():
+        v=out.get(tgt)
+        if not v: continue
+        if (v[1] or '').strip(): continue
+        tp=rec['tp']
+        if not tp: continue
+        h=open(tp,encoding='utf-8',errors='ignore').read()
+        m=H1.search(h); h1=T(m.group(1)) if m else ''
+        m=ART.search(h); ar=T(m.group(1)) if m else ''
+        if h1: v[1]=h1+(' - '+ar if ar else '')
     json.dump(out,open(os.path.join(SITE,'worklinks.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     print('worklinks.json:',len(out),'筆',os.path.getsize(os.path.join(SITE,'worklinks.json')),'bytes')
 if __name__=='__main__': main()

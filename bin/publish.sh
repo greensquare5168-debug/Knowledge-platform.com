@@ -40,6 +40,10 @@ echo "④c 名稱同步（頁面改名 → 曲目頁使用作品連結文字跟�
 python3 bin/sync_names.py --apply
 python3 bin/sync_track_layout.py --apply | head -3
 
+# ④c1 作品頁曲目列三件套（曲名-作者＋（編號 專輯名）＋↗；2026-12-19 孝瓏要求）
+python3 bin/gen_worklinks.py | tail -1
+python3 bin/sync_wl_row.py --apply | tail -2
+
 # ④c2 框尺寸同步（大框 1.286cm／小框 36px／框下間距 3px；2026-12-12 孝瓏要求）
 python3 bin/sync_unit_sizes.py --apply | tail -2
 

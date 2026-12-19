@@ -30,6 +30,8 @@ jobs:
       - name: 執行同步器（勾叉／名稱／曲目頁結構／使用作品排序／框尺寸）
         run: |
           python3 bin/sync_marks.py --apply || true
+          python3 bin/gen_worklinks.py || true
+          python3 bin/sync_wl_row.py --apply || true
           python3 bin/sync_names.py --apply || true
           python3 bin/sync_track_layout.py --apply || true
           ( cd music && python3 ../bin/sync_usage_order.py --apply || true )
