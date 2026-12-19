@@ -18,7 +18,7 @@
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218c';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
-  var CV = '20261219h';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
+  var CV = '20261219i';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
@@ -375,48 +375,70 @@
            集數頁（S1/EP01…）頁面 crumb 少了「使用公司」那段 → 尾端對位會整串左移一格、名稱套錯。
            修法：把補段留到「套 crumbs.json」時一起做（那時目錄名都有了），補完再重算對位。 */
         function relayout(){
+          /* 2026-12-19 22:3x~22:5x 孝瓏報：麵包屑變 首頁 > 圖書館音樂研究所 > 使用公司 > 圖書館音樂研究所 > 使用公司 > …
+             連踩三次的根因：靠「補段」去湊目錄鏈，但頁面的 crumb 缺的可能是中間一層（例 YOYOMAN-Theater/S2/EP07 沒寫 S2）
+             → 補尾端永遠對不齊、還多出 YOYOTV > YOYOTV。
+             正解：改成「以目錄鏈為骨架」，把頁面 body 各段對到目錄鏈的位置：
+               ① 每段先看 href 對到目錄鏈哪一格；對不到就用名字在同名格裡挑
+               ② 目錄鏈上有名字、頁面卻沒有的格 → 補在該位置（沒名字就不要補，免得補出 slug）
+               ③ 畫面最前面已有 首頁 > 圖書館音樂研究所 [> 使用公司] → 目錄鏈前兩格（music / music/company）略過
+             最後再依「尾端對齊」算 _dirMap 換上 crumbs.json 的共用名稱。 */
           var cmap = window.__u4crumbs || null;
-          /* 1) 段數不足 → 前補「body 前面缺的目錄段」（只用 crumbs 有名字的目錄）
-             ⚠️ 2026-12-19 連踩兩次（孝瓏報說麵包屑變 首頁 > 圖書館音樂研究所 > 使用公司 > 圖書館音樂研究所 > 使用公司 > …）
-             第一次：for(p1=0..need) 用 _chain.slice(0,p1+1) 從目錄鏈第 0 段開始補 → 不管 body 有幾段，
-               會把 music、music/company 再補一次（＝圖書館音樂研究所／使用公司 重複）。
-             第二次（22:5x）：改補「目錄鏈前 need 段」並只按名稱排除前綴 →
-               目錄鏈是 music / music/company / music/company/YOYOTV / …
-               「music」名＝圖書館音樂研究所（在畫面上）、「music/company」名＝使用公司（也在畫面上）
-               再補一次 → 出現 圖書館音樂研究所 > 使用公司 重複；且補段後 body 與尾端對位錯開 → YOYOTV > YOYOTV。
-             正解（22:5x 第二次）：
-               ① 目錄鏈中「對應到畫面上已畫的前綴」的那幾段（music、music/company）→ 直接跳過，不進補段表、
-                 也不讓 body 跟它對位
-               ② 補段只補「剩下來、body 前面缺的那幾段」；名稱一律用 crumbs.json，沒名字就別補（免得補 slug）
-               ③ body 尾端對齊目錄鏈尾端（原本就是這個意思），對位重算後不要再偏移 */
-          var bodyN = out.length - _body0;
-          if(bodyN > 0 && _chain.length > bodyN){
-            /* 畫面上已畫的前綴目錄（music＝圖書館音樂研究所、music/company＝使用公司）先扣掉 */
-            var _skip = 0;
-            for(var s1=0; s1<_chain.length - bodyN; s1++){
-              var _sd = _chain.slice(0, s1+1).join('/');
-              var _sn = (cmap && cmap[_sd]) || '';
-              if(_sn === '圖書館音樂研究所' || _sn === '音樂圖書館' || _sn === '使用公司'){ _skip = s1+1; continue; }
+          if(_chain.length && out.length > _body0){
+            var used = {};            /* 目錄鏈 index → true */
+            var posOf = {};           /* out index → 目錄鏈 index */
+            /* 2026-12-19 22:5x：畫面最前面已經有「使用公司」（＝目錄鏈 music/company 那格）
+               → 那一格視為已佔用，免得 body 裡那一段的 href 又對到它 → 出現 使用公司 > 使用公司 */
+            for(var pc=0; pc<_chain.length; pc++){
+              if(_chain.slice(0,pc+1).join('/') === 'music/company'){ used[pc] = true; break; }
+            }
+            for(var i=_body0; i<out.length; i++){
+              var it = out[i], idx = -1;
+              var d = it.href ? _absDir(it.href) : '';
+              if(d){
+                for(var c=0; c<_chain.length; c++){
+                  if(_chain.slice(0,c+1).join('/') === d){ idx = c; break; }
+                }
+              }
+              if(idx < 0){
+                for(var c2=0; c2<_chain.length; c2++){
+                  if(used[c2]) continue;
+                  var cd = _chain.slice(0,c2+1).join('/');
+                  if(cmap && cmap[cd] === it.text){ idx = c2; break; }
+                }
+              }
+              if(idx >= 0){ used[idx] = true; posOf[i] = idx; }
+            }
+            /* 補段：目錄鏈上有名字、頁面缺的格（music / music/company 已在畫面最前面 → 略過） */
+            var prefSkip = 0;
+            for(var s0=0; s0<_chain.length; s0++){
+              var sd = _chain.slice(0,s0+1).join('/'), sn = cmap ? (cmap[sd]||'') : '';
+              if(sn === '圖書館音樂研究所' || sn === '音樂圖書館' || sn === '使用公司'){ prefSkip = s0+1; continue; }
               break;
             }
-            var need = (_chain.length - bodyN) - _skip;
-            var padA = [];
-            for(var p1=_skip; p1<_skip+need; p1++){
-              var pd = _chain.slice(0, p1+1).join('/');
-              var nm = (cmap && cmap[pd]) || '';
-              if(!nm) continue;                     /* 沒名字 → 不補，免得補出 slug */
-              padA.push({href: HBASE + pd + '/', text: nm});
+            var body = [];
+            var nextPad = prefSkip;
+            for(var bi=_body0; bi<out.length; bi++){
+              var tgt = (posOf[bi] !== undefined) ? posOf[bi] : -1;
+              if(tgt >= 0){
+                for(var cc=nextPad; cc<tgt; cc++){
+                  if(used[cc]) continue;
+                  var ccd = _chain.slice(0,cc+1).join('/'), ccn = cmap ? (cmap[ccd]||'') : '';
+                  if(cc < prefSkip || !ccn) continue;
+                  body.push({href: HBASE + ccd + '/', text: ccn});
+                  used[cc] = true;
+                }
+                nextPad = Math.max(nextPad, tgt+1);
+              }
+              body.push(out[bi]);
             }
-            if(padA.length){
-              out = out.slice(0, _body0).concat(padA, out.slice(_body0));
-              _body0 += padA.length;
-            }
+            if(body.length) out = out.slice(0, _body0).concat(body);
           }
-          /* 2) 尾端對位重算（body 的每一段對到目錄鏈尾端） */
+          /* 對位重算：body 每段對到目錄鏈（尾端對齊） */
           for(var k in _dirMap) delete _dirMap[k];
-          for(var i=_body0; i<out.length; i++){
-            var kk = _chain.length - (out.length - i);
-            if(kk >= 0 && kk < _chain.length) _dirMap[i] = _chain.slice(0, kk+1).join('/');
+          for(var i2=_body0; i2<out.length; i2++){
+            var kk = _chain.length - (out.length - i2);
+            if(kk >= 0 && kk < _chain.length) _dirMap[i2] = _chain.slice(0, kk+1).join('/');
           }
         }
         relayout();
