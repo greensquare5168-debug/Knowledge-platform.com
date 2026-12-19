@@ -18,7 +18,7 @@
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218c';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
-  var CV = '20261219k';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
+  var CV = '20261219l';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
@@ -469,7 +469,12 @@
         function applyCrumbs(map){
           if(!map) return false;
           var ch = false;
+          /* 2026-12-19 22:5x 修 race：relayout 補段（out 變長）也要重畫，
+             否則 crumbs 晚到（sessionStorage 快取／網路慢）時補的那段（例 YOYOMAN小劇場 第1季）不會出現；
+             applyCrumbs 只比對文字有變才 paint → ch 恆 false → 少一段。 */
+          var _olen = out.length;
           if(out.length - _body0 !== _chain.length) relayout();
+          if(out.length !== _olen) ch = true;
           out.forEach(function(it,i){
             var d = _dirMap[i];
             if(!d || !Object.prototype.hasOwnProperty.call(map, d)) return;
