@@ -140,10 +140,10 @@ SHOW_ORDER = {
     # 2026-12-19 孝瓏：節目目錄英文化（健康即時通→Health-Instant-Messenger、yoyo嘻遊記→YOYO-Fun-Travelogue 等）
     # 2026-12-19 孝瓏（Naughty Alice 曲目頁）：YOYO小狀元 是獨立節目（YOYO-Little-Champion 目錄），
     #   要排在 童話世界 前面 → 照 YOYOTV/index.html a.row 實際次序更新（黑蕉→YOYO FUN→大頭→小狀元→健康…）
-    # 2026-12-19 孝瓏（Naughty Alice 第二版）：童話世界 要排在 YOYO小狀元 前面
-    #   → YOYO小狀元 移到 YOYO-World-of-Fairy-Tale 之後
+    # 2026-12-19 孝瓏（Naughty Alice 第三版，20:00）：YOYO小狀元 要在 童話世界 前面
+    #   → 回到小狀元在 YOYO-World-of-Fairy-Tale 之前（19:51 那版改錯方向）
     'YOYOTV': ['YOYO-Roll-Call', 'Super-Talent-Show', 'Black-Banana-Fun-Easy', 'YOYO-Fun-Easy', 'Bighead-Little-Champion',
-               'Health-Instant-Messenger', 'YOYO-Fun-Travelogue', 'YOYO-World-of-Fairy-Tale', 'YOYO-Little-Champion',
+               'YOYO-Little-Champion', 'Health-Instant-Messenger', 'YOYO-Fun-Travelogue', 'YOYO-World-of-Fairy-Tale',
                'Cuisine-Donut', 'YOYOMAN-Theater', 'A-Di-Gu-Visitor-Chronicles', 'Scientific-Detective-Regiment',
                'Fun-Nature', 'Origins-of-Food', 'Just-Wanna-Play', 'SOS&M-Big-Band', 'Origins-of-Haka'],
     # 2026-12-15 孝瓏（Twilight Waltz 曲目頁）：巧連智使用公司裡的次序要照
