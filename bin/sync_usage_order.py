@@ -143,6 +143,7 @@ SHOW_ORDER = {
     # 2026-12-15 孝瓏（Twilight Waltz 曲目頁）：巧連智使用公司裡的次序要照
     #   巧連智/index.html 的實際 a.row 次序（abc-bubbles → 寶寶版 → 幼幼版 → 快樂版 → 成長版 → 學習版 → 低年級版 → 中年級版 → 奇酷網）
     #   ⚠ 2026-12-15 教訓（同 yoyotv）：這張手寫表只是 fallback；主排序是 build_rank() 實走使用公司的 RANK。
+    'Benesse': ['abc-bubbles', '寶寶版', '幼幼版', '快樂版', '成長版', '學習版', '低年級版', '中年級版', 'Benesse奇酷網', '巧連智奇酷網'],
     '巧連智': ['abc-bubbles', '寶寶版', '幼幼版', '快樂版', '成長版', '學習版', '低年級版', '中年級版', '巧連智奇酷網'],
 }
 # 節目別名 → 併入同一個節目（排序時視為同一節目）
@@ -151,7 +152,8 @@ SHOW_MERGE = {
 }
 
 # 品牌（＝使用公司清單第一層）→ 次序
-BRANDS = ['公視', 'YOYOTV', 'momo親子台', '巧連智', '古古食']  # 預設值；實際由 _load_brands() 從使用公司頁覆寫
+BRANDS = ['PTS', 'YOYOTV', 'Momokids', 'Benesse', 'Good-Good-Food']  # 預設值；實際由 _load_brands() 從使用公司頁覆寫
+# 2026-12-19 公司目錄改英文名：公視→PTS momo親子台→Momokids 巧連智→Benesse 古古食→Good-Good-Food
 BRAND_RANK = {b: i for i, b in enumerate(BRANDS)}
 
 
@@ -177,6 +179,9 @@ _load_brands()
 BRAND_ALIAS = {
     'YOYOTV': ['YOYO點點名', 'YOYO童話世界', 'YOYO嘻遊記', 'YOYO小狀元', 'YOYO',
                '狗狗週記', '料理甜甜圈'],
+    'PTS': ['公視'], 'Momokids': ['momo', 'MOMO親子台'], 'Benesse': ['巧連智'],
+    'Good-Good-Food': ['古古食'],
+    # 舊名保留（保險）
     '公視': ['公視'], 'momo親子台': ['momo'], '巧連智': ['巧連智'], '古古食': ['古古食'],
 }
 
@@ -265,7 +270,7 @@ def tile_key(li):
         #   RANK（實走使用公司頁的順序）才是正本 → 有 RANK 就先用 RANK 當第二層鍵；
         #   手寫 SHOW_ORDER 只在「兩者都認不到 RANK」時當 fallback。
         #   （巧連智 快樂版 2102 < 成長版 2127；之前 show_rank 用手寫表把成長版排前面 → 錯）
-        if r is not None and brand in ('巧連智',):
+        if r is not None and brand in ('Benesse', '巧連智'):
             show_key = rk
         else:
             show_key = show_rank
