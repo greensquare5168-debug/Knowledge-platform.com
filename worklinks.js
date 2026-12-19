@@ -71,7 +71,7 @@
     if(WL){ cb(WL); return; }
     CB.push(cb);
     if(CB.length > 1) return;
-    fetch(base() + 'worklinks.json?v=' + (window.WL_VER || '20261217a'), {cache:'no-cache'})
+    fetch(base() + 'worklinks.json?v=' + (window.WL_VER || '20261219a'), {cache:'no-cache'})
       .then(function(r){ return r.ok ? r.json() : null; })
       .then(function(j){ WL = j || {}; CB.forEach(function(f){ try{ f(WL); }catch(e){} }); CB = []; })
       .catch(function(){ CB = []; });
