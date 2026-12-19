@@ -18,7 +18,7 @@
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218c';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
-  var CV = '20261219l';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
+  var CV = '20261219m';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
@@ -124,7 +124,7 @@
   /* ② 麵包屑共用表： crumbs.json（一筆 = 一個共用區塊；2026-12-19 孝瓏）
      先抓（不阻塞頁眉）→ 抓到就觸發 u4crumbs:ready，讓 ⑧ 換成共用名稱 */
   (function(){
-    var CK = 'u4crumbs_v1';
+    var CK = 'u4crumbs_v2';
     try{
       var c = sessionStorage.getItem(CK);
       if(c){ window.__u4crumbs = JSON.parse(c);
@@ -480,6 +480,31 @@
             if(!d || !Object.prototype.hasOwnProperty.call(map, d)) return;
             if(it.text !== map[d]){ it.text = map[d]; ch = true; }
             if(!it.cur) it.href = HBASE + d + '/';
+          });
+          /* 2026-12-19 23:2x 孝瓏「首頁>圖書館音樂研究所>使用公司>YOYOTV>YOYOMAN小劇場>第2季>第01集，網址才用簡寫」
+             → 目錄簡寫（S2／EP01）只放 href；顯示文字一律換成全名（第N季／第NN集）。
+             頁面 crumb 的 EP 段常是「EP01 標題」或只剩標題 → 這裡補回「第NN集」+ 標題。 */
+          var _epTxt = function(txt){
+            var m1 = /^EP\s*0*(\d+)\s*(.*)$/i.exec(txt);
+            if(m1) return '第' + ('0' + m1[1]).slice(-2) + '集' + (m1[2] ? ' ' + m1[2] : '');
+            var m2 = /^第\s*0*(\d+)\s*集\s*(.*)$/.exec(txt);
+            if(m2) return '第' + ('0' + m2[1]).slice(-2) + '集' + (m2[2] ? ' ' + m2[2] : '');
+            return txt;
+          };
+          out.forEach(function(it,i){
+            if(i < _body0) return;
+            var d = _dirMap[i] || '';
+            if(!d && i === out.length - 1){
+              /* 頁面 crumb 少了季層／EP 段對不到目錄（最後一段是頁名）→ 用頁面目錄鏈補正 */
+              for(var lc = _chain.length - 1; lc >= 0; lc--){
+                if(/\/EP\d+$/.test(_chain[lc])){ d = _chain[lc]; break; }
+              }
+            }
+            if(/\/EP\d+$/.test(d)){
+              var nt = _epTxt(it.text);
+              if(nt !== it.text){ it.text = nt; ch = true; }
+              if(!it.cur && !it.href) it.href = HBASE + d + '/';
+            }
           });
           return ch;
         }
