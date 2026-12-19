@@ -13,7 +13,7 @@
 import re, json, sys, html, glob, os
 
 base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    'music/yoyotv/yoyo童話世界')
+                    'music/YOYOTV/yoyo童話世界')
 TOKEN = re.compile(r'<div class="blankline"|<div class="unit[^>]*data-label="([^"]*)"|>([^<>]+ - [^<>]+)</a><span class="lbl">')
 SKIP_LABELS = ('哥哥姐姐', '廣告後片段')
 

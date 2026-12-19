@@ -137,7 +137,7 @@ SHOW_ORDER = {
     # yoyo小狀元是大頭小狀元的集數 → 直接併入大頭小狀元（同節目相鄰）
     # 2026-12-15 孝瓏（Puppy Puppy 曲目頁）：順序應是 大頭小狀元 → 健康即時通 → 料理甜甜圈
     #   → 依 yoyotv 節目頁實際排法（yoyotv/index.html 的 a 連結次序）重排
-    'yoyotv': ['YOYO-Roll-Call', '超級總動員', '黑蕉fun輕鬆', '大頭小狀元', '健康即時通',
+    'YOYOTV': ['YOYO-Roll-Call', '超級總動員', '黑蕉fun輕鬆', '大頭小狀元', '健康即時通',
                'yoyo嘻遊記', 'yoyo童話世界', '料理甜甜圈', '阿迪牯遊客記', '科學偵探團',
                '好好玩自然', '原來如此食物的由來', '就是要play', 'sosm大樂隊', '原來如此客語教學'],
     # 2026-12-15 孝瓏（Twilight Waltz 曲目頁）：巧連智使用公司裡的次序要照
@@ -151,7 +151,7 @@ SHOW_MERGE = {
 }
 
 # 品牌（＝使用公司清單第一層）→ 次序
-BRANDS = ['公視', 'yoyotv', 'momo親子台', '巧連智', '古古食']  # 預設值；實際由 _load_brands() 從使用公司頁覆寫
+BRANDS = ['公視', 'YOYOTV', 'momo親子台', '巧連智', '古古食']  # 預設值；實際由 _load_brands() 從使用公司頁覆寫
 BRAND_RANK = {b: i for i, b in enumerate(BRANDS)}
 
 
@@ -175,7 +175,7 @@ def _load_brands():
 _load_brands()
 # 品牌顯示名（給「使用作品」列的標題文字比對用）
 BRAND_ALIAS = {
-    'yoyotv': ['YOYO點點名', 'YOYO童話世界', 'YOYO嘻遊記', 'YOYO小狀元', 'YOYO',
+    'YOYOTV': ['YOYO點點名', 'YOYO童話世界', 'YOYO嘻遊記', 'YOYO小狀元', 'YOYO',
                '狗狗週記', '料理甜甜圈'],
     '公視': ['公視'], 'momo親子台': ['momo'], '巧連智': ['巧連智'], '古古食': ['古古食'],
 }

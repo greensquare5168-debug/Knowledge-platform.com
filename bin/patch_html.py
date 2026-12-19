@@ -7,7 +7,7 @@
 
 用法：
   # 1) 先預覽（不寫檔）
-  python3 bin/patch_html.py --glob 'music/yoyotv/大頭小狀元/**/index.html' \
+  python3 bin/patch_html.py --glob 'music/YOYOTV/大頭小狀元/**/index.html' \
       --dry-run --py 'lambda t: t.replace("A","B")'
 
   # 2) 確認筆數正確再真跑

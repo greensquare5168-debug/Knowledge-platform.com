@@ -6,7 +6,7 @@
 import re
 from pathlib import Path
 
-P = (Path.home() / "clawd/projects/罐頭音樂/_site/music/company/yoyotv/yoyo點點名"
+P = (Path.home() / "clawd/projects/罐頭音樂/_site/music/company/YOYOTV/yoyo點點名"
      / "yoyo點點名專輯/index.html")
 COVER = "../../../../assets/covers/yoyo-albums/yoyo-album{}.jpg"
 

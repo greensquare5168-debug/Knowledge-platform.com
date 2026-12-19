@@ -18,7 +18,7 @@ from collections import defaultdict
 DEBUG = False
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.join(BASE, 'music')
-EPDIR = os.path.join(ROOT, 'yoyotv', 'yoyo童話世界')
+EPDIR = os.path.join(ROOT, 'YOYOTV', 'yoyo童話世界')
 
 UNIT_RE = re.compile(r'<div class="unit([^"]*)"[^>]*>([^<]*)</div>|<li([^>]*)>(.*?)</li>', re.S)
 

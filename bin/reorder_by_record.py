@@ -11,7 +11,7 @@ import subprocess, re, glob, html, sys, os
 
 OLDCOMMIT = '8f65d69d80b4'
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = sorted(glob.glob(os.path.join(BASE, 'music/yoyotv/yoyo童話世界/*/index.html')))
+PAGES = sorted(glob.glob(os.path.join(BASE, 'music/YOYOTV/yoyo童話世界/*/index.html')))
 SKIP = {'01', '02'}          # 孝瓏指定：第 1、2 集不動
 BLANK = '<li class="blankline" style="list-style:none;border:0;padding:0">&nbsp;</li>'
 BLANK_DIV = '<div class="blankline">&nbsp;</div>'
