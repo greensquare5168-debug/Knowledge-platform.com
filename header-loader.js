@@ -18,7 +18,7 @@
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218c';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
-  var CV = '20261219e';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
+  var CV = '20261219f';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
@@ -376,17 +376,30 @@
            修法：把補段留到「套 crumbs.json」時一起做（那時目錄名都有了），補完再重算對位。 */
         function relayout(){
           var cmap = window.__u4crumbs || null;
-          /* 1) 段數不足 → 前補（只用有名字的目錄，名字拿不到就別補） */
-          if(out.length - _body0 > 0 && _chain.length > (out.length - _body0)){
-            var need = _chain.length - (out.length - _body0);
+          /* 1) 段數不足 → 前補「body 缺的那幾段」
+             ⚠️ 2026-12-19 22:3x 修 bug（孝瓏：麵包屑變成
+                首頁 > 圖書館音樂研究所 > 使用公司 > 圖書館音樂研究所 > 使用公司 > … 重複）
+             舊寫法 for(p1=0..need) 用 _chain.slice(0,p1+1) → 不管 body 有幾段，
+             都從目錄鏈第 0 段（music/…）開始補 → 補出「music、music/company、music/company/…」
+             正好就是 圖書館音樂研究所／使用公司／圖書館音樂研究所 的重複段。
+             正解：body 是目錄鏈的「尾端N段」，缺的是前段 head = _chain.slice(0, _chain.length - bodyN)。
+             而且「首頁」「圖書館音樂研究所」已經在前面 → 補段表要扣掉前綴，不重複補。 */
+          var bodyN = out.length - _body0;
+          if(bodyN > 0 && _chain.length > bodyN){
+            var need = _chain.length - bodyN;
             var padA = [];
             for(var p1=0; p1<need; p1++){
               var pd = _chain.slice(0, p1+1).join('/');
               var nm = (cmap && cmap[pd]) || '';
-              padA.push({href: HBASE + pd + '/', text: nm || pd.split('/').pop()});
+              /* 前綴已在（首頁／圖書館音樂研究所／音樂圖書館／使用公司）→ 不重複補 */
+              var t0 = (nm || pd.split('/').pop());
+              if(t0 === '圖書館音樂研究所' || t0 === '音樂圖書館' || t0 === '使用公司') continue;
+              padA.push({href: HBASE + pd + '/', text: t0});
             }
-            out = out.slice(0, _body0).concat(padA, out.slice(_body0));
-            _body0 += padA.length;
+            if(padA.length){
+              out = out.slice(0, _body0).concat(padA, out.slice(_body0));
+              _body0 += padA.length;
+            }
           }
           /* 2) 尾端對位重算 */
           for(var k in _dirMap) delete _dirMap[k];
