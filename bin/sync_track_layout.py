@@ -200,6 +200,12 @@ def add_blank_before_units(src):
                 # 前一個清單裡沒版面內容（只有空行 li）→ 不算一般文字
                 has_text = bool(re.search(r'<li(?![^>]*class="[^"]*blankline)[^>]*>', prev))
                 need = has_text
+                # 2026-12-19 21:24 孝瓏：「如果上方有窗口文字區，頂端不需空行」
+                # 前一個清單之前（或之中）就是影片窗口（ytframe/srcframe）→ 不補空行
+                if need and ('ytframe' in prev or 'srcframe' in prev
+                             or 'ytframe' in src[max(0, m.start() - len(prev) - 600):m.start()]
+                             or 'srcframe' in src[max(0, m.start() - len(prev) - 600):m.start()]):
+                    need = False
                 # 清單末端已在 ul 內放了空行（u4-before-unit blankline 或一般 blankline）→ 已補過
                 if need and re.search(r'<li[^>]*blankline[^>]*>\s*(?:&nbsp;)?\s*</li>\s*</ul>\s*$', prev):
                     need = False
