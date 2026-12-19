@@ -309,7 +309,7 @@
             if(i) h0 += '<span class="sep">&gt;</span>';
             var lbl = t.replace(/</g,'&lt;');
             if(i === parts.length-1) h0 += '<span class="cur" aria-current="page">'+lbl+'</span>';
-            else if(t === '首頁') h0 += '<a href="'+HBASE+'index.html">'+lbl+'</a>';
+            else if(t === '首頁') h0 += '<a href="'+HBASE+'">'+lbl+'</a>';
             else h0 += '<span>'+lbl+'</span>';
           });
           box0.innerHTML = h0;
@@ -342,7 +342,7 @@
         }
         var raw = old.innerHTML;         /* 各頁原本的麵包屑結構（作為資料來源） */
         var ROOT_HREF = HBASE;
-        var home = ROOT_HREF + 'index.html';
+        var home = ROOT_HREF;
         var inst = ROOT_HREF + 'music/';
         var lib  = inst + 'library/';
 
@@ -443,7 +443,7 @@
           if(i) h0 += '<span class="sep">&gt;</span>';
           var lbl = t.replace(/</g,'&lt;');
           if(i === parts.length-1) h0 += '<span class="cur" aria-current="page">'+lbl+'</span>';
-          else if(t === '首頁') h0 += '<a href="'+HBASE+'index.html">'+lbl+'</a>';
+          else if(t === '首頁') h0 += '<a href="'+HBASE+'">'+lbl+'</a>';
           else h0 += '<span>'+lbl+'</span>';
         });
         box0.innerHTML = h0;

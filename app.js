@@ -420,7 +420,7 @@ function openWin(u){
 /* 站內搜尋：導覽列搜尋框（2026-10-28） */
 (function(){
   function go(inp){
-    var url=inp.getAttribute('data-go')||'/Knowledge-platform.com/搜尋/index.html';
+    var url=inp.getAttribute('data-go')||'/Knowledge-platform.com/搜尋/';
     location.href=url+'?q='+encodeURIComponent(inp.value.trim());
   }
   document.querySelectorAll('.navsearch').forEach(function(box){

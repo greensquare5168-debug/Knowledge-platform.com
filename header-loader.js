@@ -271,7 +271,7 @@
                  (document.documentElement && document.documentElement.getAttribute('data-crumb'));
         var old = document.querySelector('.crumb');
         if(!dc && !old) return;
-        var HOME = HBASE + 'index.html';
+        var HOME = HBASE;
         var INST = HBASE + 'music/';
         var LIB  = INST + 'library/';
         var out = [];
