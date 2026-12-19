@@ -28,14 +28,21 @@ SUB = None
 if '--from' in sys.argv:
     SUB = sys.argv[sys.argv.index('--from') + 1]
 
-BASE = os.getcwd()  # music
+BASE = os.path.join(os.getcwd(), 'music') if os.path.basename(os.getcwd()) != 'music' else os.getcwd()  # music
 RANK_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usage_order_rank.json')
 
 
 def norm(base, href):
     href = href.split('#')[0].split('?')[0]
-    if href.startswith('http') or href.startswith('mailto:'):
-        return None
+    # 2026-12-19 修：yoyotv（等站內重整過的頁）連結變成「完整網址」
+    #   https://greensquare5168-debug.github.io/Knowledge-platform.com/music/company/...
+    #   → 舊寫法當外連丟掉 → build_rank 走不進 yoyotv 分支（RANK 只有 1 筆）
+    #   → Funky Dude 等 YOYO 作品的排序全掉到 unknown
+    if href.startswith('http'):
+        m = re.match(r'https?://[^/]+(/Knowledge-platform\.com/.*)$', href)
+        if not m:
+            return None
+        href = m.group(1)
     if href.startswith('/Knowledge-platform.com/'):
         p = href[len('/Knowledge-platform.com/'):]
     elif href.startswith('/'):
@@ -81,8 +88,14 @@ RANK = build_rank()
 def _rel_path(href, page=None):
     """任何形式的 href（絕對 /Knowledge-platform.com/… 或相對 ../）→ 站根相對路徑"""
     path = href.split('#')[0].split('?')[0]
-    if path.startswith('http') or path.startswith('mailto:'):
+    if path.startswith('mailto:'):
         return None
+    if path.startswith('http'):
+        # 2026-12-19：站內完整網址（yoyotv 等頁用 https://…github.io/Knowledge-platform.com/…）→ 轉站內路徑
+        m = re.match(r'https?://[^/]+(/Knowledge-platform\.com/.*)$', path)
+        if not m:
+            return None
+        path = m.group(1)
     if path.startswith('/Knowledge-platform.com/'):
         # 絕對站台路徑：直接對站根（不依頁面位置）
         p = urllib.parse.unquote(path[len('/Knowledge-platform.com/'):])
@@ -102,7 +115,7 @@ def tolocal(href, page=None):
     q = _rel_path(href, page)
     if q is None:
         return None
-    return q if os.path.exists(q) else os.path.join('music', q)
+    return q if (q.startswith('music/') or os.path.exists(q)) else os.path.join('music', q)
 
 
 def _old_tolocal(href):
@@ -113,7 +126,7 @@ def _old_tolocal(href):
         q = os.path.join(q, 'index.html')
     q = os.path.normpath(q)
     # build_rank 的 key 是「站根相對（含 music/）」；/Knowledge-platform.com/ 省略了這一層
-    return q if os.path.exists(q) else os.path.join('music', q)
+    return q if (q.startswith('music/') or os.path.exists(q)) else os.path.join('music', q)
 
 
 CURPAGE = [None]
@@ -206,26 +219,34 @@ def tile_key(li):
     txt = re.sub('<[^>]+>', '', li).strip()
 
     # ── ① 先認作品頁的實際位置（最可靠）
-    brand = _brand_of(k) if k else None
-    show = None
-    if k:
-        parts = k.split('/')
-        if len(parts) > 3:
-            show = parts[3] if parts[2] == 'library' else parts[3]
-    # 作品頁路徑：music/<品牌>/<節目>/...
-    if k:
-        seg = k.split('/')
-        if 'music' in seg:
-            i = seg.index('music')
-            if len(seg) > i + 2:
-                brand = seg[i + 1]
-                show = seg[i + 2]
+    # 2026-12-19 修（孝瓏 Funky Dude）：公司頁搬家後路徑變成
+    #   music/company/<品牌>/<節目>/<季>/<集>/  → 舊寫法取 seg[i+1] 拿到 'company'、seg[i+2] 拿到品牌
+    #   → 全部落進 unknown，等於沒有排序（Funky Dude 順序錯的根因）
+    seg = k.split('/') if k else []
+    if 'music' in seg:
+        i = seg.index('music')
+        rest = seg[i + 1:]
+        if rest and rest[0] == 'company':
+            rest = rest[1:]          # 去掉 company 這層
+        brand = rest[0] if len(rest) > 0 else None
+        show = rest[1] if len(rest) > 1 else None
+    else:
+        brand = None
+        show = None
 
     # ── ② 認不到就用標題文字比對品牌別名
     if brand not in BRAND_RANK:
         for b, aliases in BRAND_ALIAS.items():
             if any(txt.startswith(a) or a == txt[:len(a)] for a in aliases):
                 brand = b
+                break
+    if not show:
+        for b, aliases in BRAND_ALIAS.items():
+            for a in aliases:
+                if txt.startswith(a) and len(txt) > len(a):
+                    show = txt[len(a):].split()[0]
+                    break
+            if show:
                 break
 
     if brand in BRAND_RANK:
