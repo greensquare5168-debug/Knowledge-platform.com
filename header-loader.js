@@ -18,7 +18,7 @@
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218c';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
-  var CV = '20261219b';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
+  var CV = '20261219c';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
@@ -127,7 +127,9 @@
     var CK = 'u4crumbs_v1';
     try{
       var c = sessionStorage.getItem(CK);
-      if(c){ window.__u4crumbs = JSON.parse(c); return; }
+      if(c){ window.__u4crumbs = JSON.parse(c);
+        try{ window.dispatchEvent(new Event('u4crumbs:ready')); }catch(e){}
+        return; }
     }catch(e){}
     fetch(HBASE + 'crumbs.json?v=' + CV, {cache:'no-cache'})
       .then(function(r){ return r.ok ? r.json() : null; })
@@ -322,7 +324,12 @@
         var pp = decodeURIComponent(location.pathname);
         var isLib = pp.indexOf('/library/') >= 0 || pp.indexOf('/使用公司/') >= 0 || pp.indexOf('/music/company') >= 0 || pp.indexOf('/Knowledge-platform.com/') >= 0;
         if(isLib){
-          var body = out.filter(function(x){ return x.text!=='首頁' && x.text!=='圖書館音樂研究所' && x.text!=='音樂圖書館'; });
+          /* 2026-12-19 深夜孝瓏：「麵包屑共用的話應該在同個位置」
+             公司頁多數從「使用公司」起頭，少數頁面（YOYOMAN-Theater 集數頁等）crumb 少了這段
+             → 以後端目錄鏈為準：凡鏈上有 music/company → 一律補上「使用公司」這段 */
+          var _comp = (pp.indexOf('/music/company') >= 0) ? {href: HBASE + 'music/company/', text:'使用公司'} : null;
+          var body = out.filter(function(x){ return x.text!=='首頁' && x.text!=='圖書館音樂研究所' && x.text!=='音樂圖書館' && x.text!=='使用公司'; });
+          if(_comp) body.unshift(_comp);
           if(pp.indexOf('/library/') >= 0 && !/\/music\/?$/.test(pp)){
             body = body.filter(function(x){ return x.text!=='音樂圖書館'; });
             body.unshift({href:LIB, text:'音樂圖書館'});
@@ -356,7 +363,7 @@
         var _body0 = 0;
         for(var _bi=0; _bi<out.length; _bi++){
           var _t = out[_bi].text;
-          if(_t==='首頁' || _t==='圖書館音樂研究所' || _t==='音樂圖書館') { _body0 = _bi+1; continue; }
+          if(_t==='首頁' || _t==='圖書館音樂研究所' || _t==='音樂圖書館' || _t==='使用公司') { _body0 = _bi+1; continue; }
           break;
         }
         var _bn = out.length - _body0;
@@ -364,17 +371,54 @@
           var _pd = out[_pi].href ? _absDir(out[_pi].href) : '';
           if(_pd) _dirMap[_pi] = _pd;      /* 前綴段（首頁/圖書館音樂研究所/音樂圖書館）用它的連結對目錄 */
         }
-        for(var _i=_body0; _i<out.length; _i++){
-          var _k = _chain.length - (out.length - _i);   /* 從尾端對位：最後一段 = 目前目錄 */
-          if(_k >= 0 && _k < _chain.length) _dirMap[_i] = _chain.slice(0, _k+1).join('/');
+        /* 2026-12-19 22:5x 孝瓏：「YOYOMAN小劇場作品頁麵包屑跟別頁不同」
+           集數頁（S1/EP01…）頁面 crumb 少了「使用公司」那段 → 尾端對位會整串左移一格、名稱套錯。
+           修法：把補段留到「套 crumbs.json」時一起做（那時目錄名都有了），補完再重算對位。 */
+        function relayout(){
+          var cmap = window.__u4crumbs || null;
+          /* 1) 段數不足 → 前補（只用有名字的目錄，名字拿不到就別補） */
+          if(out.length - _body0 > 0 && _chain.length > (out.length - _body0)){
+            var need = _chain.length - (out.length - _body0);
+            var padA = [];
+            for(var p1=0; p1<need; p1++){
+              var pd = _chain.slice(0, p1+1).join('/');
+              var nm = (cmap && cmap[pd]) || '';
+              padA.push({href: HBASE + pd + '/', text: nm || pd.split('/').pop()});
+            }
+            out = out.slice(0, _body0).concat(padA, out.slice(_body0));
+            _body0 += padA.length;
+          }
+          /* 2) 尾端對位重算 */
+          for(var k in _dirMap) delete _dirMap[k];
+          for(var i=_body0; i<out.length; i++){
+            var kk = _chain.length - (out.length - i);
+            if(kk >= 0 && kk < _chain.length) _dirMap[i] = _chain.slice(0, kk+1).join('/');
+          }
         }
+        relayout();
         var shareMap = null;
         try{
           if(window.__u4crumbs) shareMap = window.__u4crumbs;
         }catch(e){}
+        var nav = document.createElement('nav');
+        nav.className = 'u4crumb';
+        nav.setAttribute('aria-label','麵包屑導航');
+        function paint(){
+          var h = '';
+          out.forEach(function(it,i){
+            if(i) h += '<span class="sep">&gt;</span>';
+            var lbl = it.text.replace(/</g,'&lt;');
+            if(it.cur) h += '<span class="cur" aria-current="page">'+lbl+'</span>';
+            else if(it.href) h += '<a href="'+it.href+'">'+lbl+'</a>';
+            else h += '<span>'+lbl+'</span>';
+          });
+          nav.innerHTML = h;
+        }
+
         function applyCrumbs(map){
           if(!map) return false;
           var ch = false;
+          if(out.length - _body0 !== _chain.length) relayout();
           out.forEach(function(it,i){
             var d = _dirMap[i];
             if(!d || !Object.prototype.hasOwnProperty.call(map, d)) return;
@@ -383,12 +427,18 @@
           });
           return ch;
         }
-        if(shareMap){ if(applyCrumbs(shareMap)) paint(); }
+        if(shareMap){ applyCrumbs(shareMap); }
         else{
           window.addEventListener('u4crumbs:ready', function(){
             try{ if(applyCrumbs(window.__u4crumbs)) paint(); }catch(e){}
           });
         }
+
+        /* ⚠️ 2026-12-19 21:5x 修 race：
+           這一段在拿到 header 後才跑，但 crumbs.json（shareMap）有可能還沒回來 → 上面 applyCrumbs→paint
+           會用到尚未建立的 nav → TypeError 被 .catch() 吞掉 → 整塊 ⑧ 沒跑、麵包屑留在頁面原位
+           （也就是孝瓏看到的「YOYOMAN 小劇場作品頁麵包屑位置跟別頁不同」）。
+           修法：paint 前先確保 nav 已建立（把建立 nav 的工作拉到此處之前），並把事件綁在建立之後。 */
 
         if(!document.getElementById('u4crumb-css')){
           var st = document.createElement('style');
@@ -408,20 +458,6 @@
           document.head.appendChild(st);
         }
 
-        var nav = document.createElement('nav');
-        nav.className = 'u4crumb';
-        nav.setAttribute('aria-label','麵包屑導航');
-        function paint(){
-          var h = '';
-          out.forEach(function(it,i){
-            if(i) h += '<span class="sep">&gt;</span>';
-            var lbl = it.text.replace(/</g,'&lt;');
-            if(it.cur) h += '<span class="cur" aria-current="page">'+lbl+'</span>';
-            else if(it.href) h += '<a href="'+it.href+'">'+lbl+'</a>';
-            else h += '<span>'+lbl+'</span>';
-          });
-          nav.innerHTML = h;
-        }
         paint();
         var bar = document.createElement('div');
         bar.className = 'u4crumbbar';
