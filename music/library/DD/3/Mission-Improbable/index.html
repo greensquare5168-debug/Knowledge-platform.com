@@ -58,14 +58,13 @@
   empty.style.display=(f==='used'&&n===0)?'':'none';
   [].forEach.call(bar.querySelectorAll('.afbtn'),function(b){b.classList.toggle('active',b.getAttribute('data-f')===f);});
   if(cur)cur.textContent=(f==='used')?'已使用':'全部';
-  try{localStorage.setItem(key,f);}catch(e){}
  }
  bar.addEventListener('click',function(e){
    var b=e.target.closest?e.target.closest('.afbtn'):null; if(!b)return;
    apply(b.getAttribute('data-f')); setOpen(false);
  });
  document.addEventListener('click',function(e){ if(!bar.contains(e.target)) setOpen(false); });
- var f='all'; try{f=localStorage.getItem(key)||'all';}catch(e){}
+ var f='all'; /* 2026-12-19 孝瓏：刷新後一律回全部 */
  apply(f); setOpen(false);
 })();
 </script></body></html>

@@ -41,20 +41,18 @@
  function setOpen(o){bar.classList.toggle('open',o);if(tgl)tgl.setAttribute('aria-expanded',o?'true':'false');}
  if(tgl)tgl.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setOpen(!bar.classList.contains('open'));});
  var empty=document.createElement('li'); empty.className='afempty'; empty.style.display='none'; empty.textContent='（目前沒有已使用的專輯）'; ul.appendChild(empty);
- var key='af:'+location.pathname;
  function apply(f){
   rows.forEach(function(r){r.style.display=(f==='used'&&!used(r))?'none':'';});
   empty.style.display=(f==='used'&&n===0)?'':'none';
   [].forEach.call(bar.querySelectorAll('.afbtn'),function(b){b.classList.toggle('active',b.getAttribute('data-f')===f);});
   if(cur)cur.textContent=(f==='used')?'已使用':'全部';
-  try{localStorage.setItem(key,f);}catch(e){}
  }
  bar.addEventListener('click',function(e){
    var b=e.target.closest?e.target.closest('.afbtn'):null; if(!b)return;
    apply(b.getAttribute('data-f')); setOpen(false);
  });
  document.addEventListener('click',function(e){ if(!bar.contains(e.target)) setOpen(false); });
- var f='all'; try{f=localStorage.getItem(key)||'all';}catch(e){}
+ var f='all'; /* 2026-12-19 孝瓏：刷新後一律回全部，不再記住上次篩選 */
  apply(f); setOpen(false);
 })();
 </script></body></html>

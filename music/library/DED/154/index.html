@@ -28,10 +28,9 @@
  function apply(f){
   rows.forEach(function(r){r.style.display=(f==='used'&&!used(r))?'none':'';});
   [].forEach.call(bar.querySelectorAll('.afbtn'),function(b){b.classList.toggle('active',b.getAttribute('data-f')===f);});
-  try{localStorage.setItem(key,f);}catch(e){}
  }
  [].forEach.call(bar.querySelectorAll('.afbtn'),function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-f'));});});
- var f='all'; try{f=localStorage.getItem(key)||'all';}catch(e){}
+ var f='all'; /* 2026-12-19 孝瓏：刷新後一律回全部 */
  apply(f);
 })();
 </script></body></html>

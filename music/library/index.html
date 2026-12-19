@@ -50,7 +50,6 @@
   var shown=0;
   rows.forEach(function(r){var ok=(k==='all'||key(r)===k);r.style.display=ok?'':'none';if(ok)shown++;});
   [].forEach.call(bar.querySelectorAll('.azbtn'),function(b){b.classList.toggle('active',b.getAttribute('data-k')===k);});
-  try{localStorage.setItem('az:'+location.pathname,k);}catch(e){}
  }
  var tgl=bar.querySelector('.aztoggle'), cur=bar.querySelector('.azcur');
  function setOpen(o){bar.classList.toggle('open',o);if(tgl)tgl.setAttribute('aria-expanded',o?'true':'false');}
@@ -65,7 +64,7 @@
  document.addEventListener('click',function(e){
    if(!bar.contains(e.target)) setOpen(false);
  });
- var k='all'; try{k=localStorage.getItem('az:'+location.pathname)||'all';}catch(e){}
+ var k='all'; /* 2026-12-19 孝瓏：刷新後一律回全部 */
  apply(k);
  var tgl0=bar.querySelector('.aztoggle'), cur0=bar.querySelector('.azcur');
  if(cur0) cur0.textContent=(k==='all')?'全部':k;
