@@ -143,10 +143,10 @@ def main():
             continue
 
     # 2026-12-13：使用公司分支（品牌/節目/集數頁）不加勾叉 → 這裡就不收進 lists
-    BRANDS_EARLY = ('yoyotv', '巧連智', '公視', 'momo親子台', '古古食')
+    # 2026-12-19：整個 music/company/ 分支都算（含未來新公司）
     def _is_brand_branch(path):
         rel = path.replace(os.sep, '/')
-        return any(('music/%s/' % b) in rel for b in BRANDS_EARLY)
+        return rel.startswith('music/company/')
 
     tracks, albums, lists = {}, [], []
     for p, h in pages.items():
@@ -213,7 +213,7 @@ def main():
         if rel.endswith('music/company/index.html') or rel.endswith('music/index.html'):
             continue
         # 使用公司分支（品牌/節目/集數頁）→ 跳過，不加任何標記
-        if any(('music/%s/' % b) in rel for b in BRANDS):
+        if rel.startswith('music/company/') or any(('music/%s/' % b) in rel for b in BRANDS):
             continue
         h = pages[p]
         rows = [norm_track(os.path.join(os.path.dirname(p), x)) for x in ROW_A.findall(h)]
