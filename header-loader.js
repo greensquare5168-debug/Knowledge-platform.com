@@ -18,7 +18,7 @@
   /* 共用的 header.html 永遠在 music-library 站根（唯一正本） */
   var HBASE = 'https://greensquare5168-debug.github.io/Knowledge-platform.com/';
   var HV = '20261218c';   /* 改 header.html 後把這個版本號 +1，強迫瀏覽器重抓 */
-  var CV = '20261219j';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
+  var CV = '20261219k';   /* 改 crumbs.json（麵包屑共用表）後把這個版本號 +1 */
 
   /* ① 樣式：頁面自己已經載入 style.css（本地／同 repo）→ 不再重複注入 HBASE（GitHub Pages）版本。
      2026-12-12 修正：原本注入線上 style.css?v=196 會「後蓋前」把本地新版框/空行樣式整個壓掉，
