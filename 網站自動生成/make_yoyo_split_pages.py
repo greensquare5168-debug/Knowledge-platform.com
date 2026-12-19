@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""YOYO點點名：新增兩層分類 —「YOYO點點名 季集」／「YOYO點點名 單元」兩個分類頁
-2026-11-29 孝瓏：「是 YOYO點點名 季集，點進去才是第幾季，單元也是 YOYO點點名 單元 點進去才是各單元」
+"""YOYO點點名：新增兩層分類 —「YOYO點點名 集數」／「YOYO點點名 單元」兩個分類頁
+2026-11-29 孝瓏：「是 YOYO點點名 集數，點進去才是第幾季，單元也是 YOYO點點名 單元 點進去才是各單元」
 """
 import re, shutil
 from pathlib import Path
@@ -60,10 +60,10 @@ def build(kind, rows):
 
 
 # --- 季集頁 ---
-p_sea = BASE / "季集"
+p_sea = BASE / "episode"
 p_sea.mkdir(exist_ok=True)
-tpl_sea = build("季集", sea)
-# 修正標題顯示（tbody 標題已是「YOYO點點名 季集」；清單項名已是「YOYO點點名 第0X季」ok）
+tpl_sea = build("集數", sea)  # 顯示名 季集→集數（2026-12-19 孝瓏）
+# 修正標題顯示（tbody 標題已是「YOYO點點名 集數」；清單項名已是「YOYO點點名 第0X季」ok）
 (p_sea / "index.html").write_text(tpl_sea, encoding="utf-8")
 
 # --- 單元頁 ---
@@ -77,7 +77,7 @@ CARD = ('<li><a class="row" href="{h}"><span class="rn">{n}</span><span class="m
         '<span class="ytbadge ytempty" aria-hidden="true">▶</span><span class="go" '
         'style="display:inline-flex;align-items:center;justify-content:center;height:18px;'
         'line-height:1;transform:translateY(0.5px)">›</span></a></li>')
-top = (CARD.format(h="./季集/", n="YOYO點點名 季集") +
+top = (CARD.format(h="./episode/", n="YOYO點點名 集數") +
        CARD.format(h="./單元/", n="YOYO點點名 單元"))
 news = s[:m.start()] + f'<div class="album-card"><h1>{title}</h1><ul class="albumlist">' + \
        top + "</ul></div></div></div>" + s[m.end():]

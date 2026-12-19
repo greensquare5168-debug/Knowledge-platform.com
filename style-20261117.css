@@ -1767,7 +1767,7 @@ html body[data-show="YOYO-Roll-Call"] .albumlist.cards .cover[style*="yoyo-album
 /* 2026-11-29 孝瓏：YOYO點點名 單元 index 方框卡片（比照專輯頁；無封面用問號佔位，不出現黑塊） */
 html body[data-season="YOYO-Roll-Call 單元"] .albumlist.cards .cover{background-color:#eef2f8 !important;background-size:cover !important;background-position:center center !important;background-repeat:no-repeat !important;border-bottom:1px solid #eef1f6}
 html body[data-season="YOYO-Roll-Call 單元"] .albumlist.cards .rn{min-height:2.84em;-webkit-line-clamp:2}
-/* 2026-11-29 孝瓏：YOYO點點名 index 三類分隔標題（季集／圖像單元／單元）→ 橫線標題，與片尾曲同款 */
+/* 2026-11-29 孝瓏：YOYO點點名 index 三類分隔標題（集數／圖像單元／單元）→ 橫線標題，與片尾曲同款 */
 html body[data-show="YOYO-Roll-Call"] .album-card > .unit.ad.ycat{font-size:16px !important;font-weight:500 !important;text-align:left;
   padding:2px 0 5px !important;margin:10px 0 0 !important;border-bottom:2px solid #8fa3bd;border-radius:0 !important;background:none !important;
   color:#33455e !important;-webkit-text-stroke:0 !important;letter-spacing:.02em;min-height:0 !important;display:block !important}
