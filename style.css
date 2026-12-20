@@ -7854,3 +7854,76 @@ html body:not(.x) .album-card a.same[style]{
   padding-right:0 !important;
 }
 /* 2026-12-17 箭頭 margin-left 0 END */
+
+/* ==== 2026-12-20 15:4x【孝瓏：「大頭小狀元每頁變成這樣了，不要那些灰框」】
+   現象：大頭小狀元每一頁都多出一個淺灰藍圓角外框（#8fa3bd），把「簡介〜狀元小常識」整區框住。
+   依 2026-10-13 定案「大頭小狀元全系列灰線都去掉」→ 這一節目一律不再有框：
+   標題（.unit / .unit.sm）純文字不加框，.adsec 外框也歸零。
+   只作用在 body[data-show="大頭小狀元"]，其他節目（灰框白底統一外觀）不受影響。 */
+html body[data-show="大頭小狀元"] .album-card .unit:not(#v412),
+html body[data-show="大頭小狀元"] .album-card .unit.sm:not(#v412),
+html body[data-show="大頭小狀元"] .album-card .unit.ad:not(#v412),
+html body[data-show="大頭小狀元"][data-season] .album-card .unit:not(#v412),
+html body[data-show="大頭小狀元"][data-season] .album-card .unit.sm:not(#v412),
+html body[data-show="大頭小狀元"] main.wrap .album-card .unit:not(#v412),
+html body[data-show="大頭小狀元"][data-season] main.wrap .album-card .unit:not(#v412),
+html body[data-show="大頭小狀元"][data-season] main.wrap .album-card .unit.sm:not(#v412){
+  border:0 !important;
+  border-top:0 !important;
+  border-bottom:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+html body[data-show="大頭小狀元"] .album-card .adsec:not(#v412),
+html body[data-show="大頭小狀元"][data-season] .album-card .adsec:not(#v412),
+html body[data-show="大頭小狀元"] main.wrap .album-card .adsec:not(#v412),
+html body[data-show="大頭小狀元"][data-season] main.wrap .album-card .adsec:not(#v412){
+  border:0 !important;
+  border-radius:0 !important;
+}
+/* 2026-12-20 大頭小狀元 去灰框(v412) END */
+/* 2026-12-20 15:4x 孝瓏（同一則指示）：「大頭小狀元每頁變成這樣了，不要那些灰框」——
+   實際截圖那頁是 YOYO小狀元 第2季 第03集（同一系列，舊名）→ 這條把「YOYO小狀元」也一併去框（.adsec 外框＋標題框）。
+   只作用在 data-show="YOYO小狀元"，其他節目不受影響。 */
+html body[data-show="YOYO小狀元"] .album-card .adsec:not(#v413),
+html body[data-show="YOYO小狀元"][data-season] .album-card .adsec:not(#v413),
+html body[data-show="YOYO小狀元"] main.wrap .album-card .adsec:not(#v413),
+html body[data-show="YOYO小狀元"][data-season] main.wrap .album-card .adsec:not(#v413){
+  border:0 !important;
+  border-radius:0 !important;
+}
+html body[data-show="YOYO小狀元"] .album-card .unit:not(#v413),
+html body[data-show="YOYO小狀元"] .album-card .unit.sm:not(#v413),
+html body[data-show="YOYO小狀元"] .album-card .unit.ad:not(#v413),
+html body[data-show="YOYO小狀元"][data-season] .album-card .unit:not(#v413),
+html body[data-show="YOYO小狀元"][data-season] .album-card .unit.sm:not(#v413),
+html body[data-show="YOYO小狀元"] main.wrap .album-card .unit:not(#v413),
+html body[data-show="YOYO小狀元"][data-season] main.wrap .album-card .unit:not(#v413),
+html body[data-show="YOYO小狀元"][data-season] main.wrap .album-card .unit.sm:not(#v413){
+  border:0 !important;
+  border-top:0 !important;
+  border-bottom:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+/* 2026-12-20 YOYO小狀元 去灰框(v413) END */
+/* 2026-12-20 15:5x 孝瓏：「大頭小狀元每頁變成這樣了，不要那些灰框」→ 同一系列舊名 YOYO小狀元 也去掉
+   「框下第一行那條灰線、標題框上緣灰線、卡片外框灰線」，這一節目一律無框無線。 */
+html body[data-show="大頭小狀元"] .album-card .entries li:not(#v414),
+html body[data-show="大頭小狀元"][data-season] .album-card .entries li:not(#v414),
+html body[data-show="YOYO小狀元"] .album-card .entries li:not(#v414),
+html body[data-show="YOYO小狀元"][data-season] .album-card .entries li:not(#v414){
+  border-top:0 !important;
+  border-bottom:0 !important;
+  border-left:0 !important;
+  border-right:0 !important;
+}
+html body[data-show="大頭小狀元"] .album-card:not(#v414),
+html body[data-show="大頭小狀元"][data-season] .album-card:not(#v414),
+html body[data-show="YOYO小狀元"] .album-card:not(#v414),
+html body[data-show="YOYO小狀元"][data-season] .album-card:not(#v414){
+  border:0 !important;
+}
+/* 2026-12-20 大頭/YOYO小狀元 灰線全清(v414) END */
+
+
