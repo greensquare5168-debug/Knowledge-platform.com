@@ -3185,7 +3185,7 @@ body[data-show] main.wrap .album-card .unit + ul,
 body[data-show][data-season] main.wrap .album-card .unit + .entries,
 body[data-show][data-season] main.wrap .album-card .unit + ul{margin-top:3px !important;padding-top:0 !important}
 
-/* 2026-12-12 18:3x 破口 4（實測：料理甜甜圈／流言追追追 等頁面殘 5px）
+/* 2026-12-12 18:3x 破口 4（實測：料理甜甜圈／Buzz-Go-Go-Go 等頁面殘 5px）
    這些頁把框（.unit）直接放在 <li> 最前面當「行內起頭」→ li.line-height:1.7 讓框下多出 5px 基線空隙。
    解法：曲目列裡的框一律「脫離行內流」（float → 但會影響斷行）改用 display:block + 讓 li 的 line-height 不影響它：
    ── 實測可行：把「li 內的框」改成 display:flex（自成一塊、不吃基線），框下方兄弟元素 margin 3px。 */
