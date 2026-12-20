@@ -7927,3 +7927,24 @@ html body[data-show="YOYO小狀元"][data-season] .album-card:not(#v414){
 /* 2026-12-20 大頭/YOYO小狀元 灰線全清(v414) END */
 
 
+
+/* 2026-12-20 孝瓏（15:53）：「還是有框」→ 大頭小狀元／YOYO小狀元 連「白色圓角卡片＋淺灰底」這個框也不要：
+   整塊內容不再做白卡片圓角浮在灰底上，底色與頁面同一個白，卡片邊界/圓角/陰影全歸零。 */
+html body[data-show="大頭小狀元"] .album-card:not(#v415),
+html body[data-show="大頭小狀元"][data-season] .album-card:not(#v415),
+html body[data-show="YOYO小狀元"] .album-card:not(#v415),
+html body[data-show="YOYO小狀元"][data-season] .album-card:not(#v415),
+html body[data-show="大頭小狀元"] main.wrap .content:not(#v415),
+html body[data-show="YOYO小狀元"] main.wrap .content:not(#v415){
+  background:#fff !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+html body[data-show="大頭小狀元"]:not(#v415),
+html body[data-show="YOYO小狀元"]:not(#v415){
+  background:#fff !important;
+}
+/* 2026-12-20 大頭/YOYO小狀元 白卡片框也去除(v415) END */
