@@ -50,6 +50,9 @@ python3 bin/sync_unit_sizes.py --apply | tail -2
 # ④c3 品牌頁專輯卡片「依編號排序」（2026-12-19 孝瓏要求：NS-C805 應排最前）
 python3 bin/sort_albums_by_code.py --apply | tail -2
 
+# ④c4 專輯頁頁眉同步器（封面→專輯名→編號；不寫風格；2026-12-20 孝瓏要求）
+python3 bin/sync_album_header.py --apply | tail -2
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
