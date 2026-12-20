@@ -6,9 +6,12 @@
 規則（孝瓏 2026-12-16 19:19~19:30 連續指正後定案，以作品頁實際排版為唯一依據）：
   1. 段落由作品頁的「故事名 unit（div.unit[data-label]）」決定；
      data-label 是「哥哥姐姐」「廣告後片段」時不算換故事。
-  2. 「哥哥姐姐」片段：只有在 data-label="哥哥姐姐" 的框之後、到下一個「空行（div.blankline）」
-     為止的曲目，才是哥哥姐姐片段 → 標記「故事名 哥哥姐姐」。
-     ⚠️ 空行之後在同一故事內的其他曲目 → 只標「故事名」（不加哥哥姐姐）。
+  2. 小標片段：「哥哥姐姐」／「動畫」都是在故事名底下的一種片段，由對應的 data-label 框決定
+     （2026-12-20 孝瓏：曲目頁標記要與作品頁段落同步，例「雷力的運動鞋 動畫」）：
+     - data-label="哥哥姐姐" 框之後的曲目 → 標「故事名 哥哥姐姐」
+     - data-label="動畫" 框之後的曲目 → 標「故事名 動畫」
+     - 片段一直延續到下一個標籤框或空行（下一個 label 會重置）
+     ⚠️ 空行之後在同一故事內的其他曲目 → 只標「故事名」。
   3. 同一首歌在同一集出現多次（不同段落）→ 全部列出，用「、」分隔，順序照作品頁出現次序。
   4. 片頭曲／片尾曲 段內的曲目 → 標「片頭曲」／「片尾曲」；
      若同一首歌也在故事段出現（例 Coconut Island）→ 故事標記在前、片尾曲在後（「賴床大王阿米、片尾曲」）。
@@ -45,9 +48,12 @@ SHOW_PREFIX = 'YOYO童話世界'
 # 「故事」小標（2026-12-20 孝瓏要求新增）不能當故事名 → 只改標記時寫話
 SKIP_LABELS = ('哥哥姐姐', '廣告後片段', '動畫')
 HEAD_TAIL_LABELS = ('片頭曲', '片尾曲')
+# 2026-12-20：小標框 → 段落標記後綴（孝瓏：「標記要與作品頁段落同步」，例：雷力的運動鞋 動畫）
+SUBTAIL_LABELS = ('哥哥姐姐', '動畫')
 
 TOKEN = re.compile(
     r'<div class="blankline"'
+    r'|<li[^>]*class="[^"]*blankline[^"]*"'
     r'|<div class="unit[^>]*data-label="([^"]*)"'
     r'|>([^<>]+ - [^<>]+)</a><span class="lbl">'
 )
@@ -61,26 +67,28 @@ def parse_work_page(ep_dir):
     h = open(os.path.join(ep_dir, 'index.html'), encoding='utf-8').read()
     segs = {}
     cur = None       # 當前故事名（或 片頭曲／片尾曲）
-    in_gg = False    # 目前是否在該故事的「哥哥姐姐」片段（= 哥哥姐姐框後、遇空行止）
+    sub = None       # 目前片段的小標後綴（'哥哥姐姐' / '動畫' / None）
     for m in TOKEN.finditer(h):
         txt = m.group(0)
-        if txt.startswith('<div class="blankline"'):
-            in_gg = False                 # 空行 → 哥哥姐姐片段結束（故事不變）
+        if txt.startswith('<div class="blankline"') or 'blankline' in txt[:60]:
+            sub = None                    # 空行 → 片段結束（故事不變）
         elif m.group(1) is not None:
             lab = m.group(1)
             if lab not in SKIP_LABELS:
                 cur = lab
-                in_gg = False
-            if lab == '哥哥姐姐':
-                in_gg = True
+                sub = None
+            if lab in SUBTAIL_LABELS:
+                sub = lab
+            elif lab == '廣告後片段':
+                sub = None
         elif m.group(2) is not None:
             name = html.unescape(m.group(2).split(' - ')[0]).strip()
             if cur is None:
                 continue
             if cur in HEAD_TAIL_LABELS:
                 lab = cur
-            elif in_gg:
-                lab = cur + ' 哥哥姐姐'
+            elif sub:
+                lab = cur + ' ' + sub
             else:
                 lab = cur
             key = name.lower()
