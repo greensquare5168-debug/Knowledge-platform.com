@@ -50,6 +50,8 @@ def to_rel(href, base_file):
         return None
     if href.startswith('/Knowledge-platform.com/'):
         p = href[len('/Knowledge-platform.com/'):]
+        if p.startswith('music/'):
+            p = p[len('music/'):]
     elif href.startswith('/'):
         p = href[1:]
     else:
