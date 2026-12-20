@@ -37,10 +37,13 @@ except Exception:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'music')
-SHOW_DIR = os.path.join(SITE, 'YOYOTV', 'yoyo童話世界')
+# 2026-12-19 英文化：yoyo童話世界 → company/YOYOTV/YOYO-World-of-Fairy-Tale/EP01…（舊路徑留作 fallback）
+SHOW_DIR = os.path.join(SITE, 'company', 'YOYOTV', 'YOYO-World-of-Fairy-Tale')
+SHOW_DIR_OLD = os.path.join(SITE, 'YOYOTV', 'yoyo童話世界')
 LIB_DIR = os.path.join(SITE, 'library')
 SHOW_PREFIX = 'YOYO童話世界'
-SKIP_LABELS = ('哥哥姐姐', '廣告後片段')
+# 「故事」小標（2026-12-20 孝瓏要求新增）不能當故事名 → 只改標記時寫話
+SKIP_LABELS = ('哥哥姐姐', '廣告後片段', '故事')
 HEAD_TAIL_LABELS = ('片頭曲', '片尾曲')
 
 TOKEN = re.compile(
@@ -90,14 +93,24 @@ def parse_work_page(ep_dir):
 def build_plans(only_eps=None):
     """回傳 {ep:int: {曲名lower: [標記,...]}, ...}"""
     plans = {}
-    for d in sorted(glob.glob(os.path.join(SHOW_DIR, 'yoyo童話世界-第*'))):
-        mm = re.search(r'第0*(\d+)集', os.path.basename(d))
-        if not mm or not os.path.exists(os.path.join(d, 'index.html')):
-            continue
-        ep = int(mm.group(1))
-        if only_eps and ep not in only_eps:
-            continue
-        plans[ep] = parse_work_page(d)
+    if os.path.isdir(SHOW_DIR):
+        for d in sorted(glob.glob(os.path.join(SHOW_DIR, 'EP*'))):
+            mm = re.search(r'EP0*(\d+)', os.path.basename(d))
+            if not mm or not os.path.exists(os.path.join(d, 'index.html')):
+                continue
+            ep = int(mm.group(1))
+            if only_eps and ep not in only_eps:
+                continue
+            plans[ep] = parse_work_page(d)
+    else:
+        for d in sorted(glob.glob(os.path.join(SHOW_DIR_OLD, 'yoyo童話世界-第*'))):
+            mm = re.search(r'第0*(\d+)集', os.path.basename(d))
+            if not mm or not os.path.exists(os.path.join(d, 'index.html')):
+                continue
+            ep = int(mm.group(1))
+            if only_eps and ep not in only_eps:
+                continue
+            plans[ep] = parse_work_page(d)
     return plans
 
 
