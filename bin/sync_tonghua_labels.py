@@ -43,7 +43,7 @@ SHOW_DIR_OLD = os.path.join(SITE, 'YOYOTV', 'yoyo童話世界')
 LIB_DIR = os.path.join(SITE, 'library')
 SHOW_PREFIX = 'YOYO童話世界'
 # 「故事」小標（2026-12-20 孝瓏要求新增）不能當故事名 → 只改標記時寫話
-SKIP_LABELS = ('哥哥姐姐', '廣告後片段', '故事')
+SKIP_LABELS = ('哥哥姐姐', '廣告後片段', '動畫')
 HEAD_TAIL_LABELS = ('片頭曲', '片尾曲')
 
 TOKEN = re.compile(
