@@ -40,6 +40,9 @@ echo "④c 名稱同步（頁面改名 → 曲目頁使用作品連結文字跟�
 python3 bin/sync_names.py --apply
 python3 bin/sync_track_layout.py --apply | head -3
 
+# ④c0a0 曲目頁頂端結構（曲名→作者→窗口→使用作品；孝瓏 2026-12-21 22:33「窗口蓋到作品了」）
+python3 bin/sync_lib_top.py --apply | tail -1
+
 # ④c0a「來源網站／前往網站」一律在視窗上方（2026-12-21 孝瓏要求）
 python3 bin/sync_srccap_top.py --apply | tail -2
 
