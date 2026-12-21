@@ -8006,3 +8006,21 @@ html body .album-card ul.entries > li:has(> span.role):not(.blankline) + li:not(
   padding-top:14px !important;
 }
 /* 2026-12-21 標題上下空行 END */
+
+/* ==========================================================================
+   2026-12-21 13:1x【孝瓏：「標題」字樣要用小標】
+   → span.role 從 16px 縮成小標字級（14px），灰藍色、不粗（小標框 .unit.sm 同款字色 #2b3648）。
+   高度跟著縮成 20px（行高 20px），垂直置中靠 margin 0 即可；不影響上面 14px padding 的空行規則
+   （那條只動 padding，不動字級），也不會碰到 ::after 的 0px 間距（12/21 v421 已把 ::after 收掉）。
+   權重：260 個 :not(#v423) 壓過 v421（200 個）那條 font-size:16px。
+   ========================================================================== */
+html body .album-card ul.entries > li > span.role:not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423):not(#v423){
+  font-size:14px !important;
+  line-height:20px !important;
+  height:20px !important;
+  min-height:20px !important;
+  max-height:20px !important;
+  color:#5b6b80 !important;
+  font-weight:400 !important;
+}
+/* 2026-12-21 標題→小標字級 END */
