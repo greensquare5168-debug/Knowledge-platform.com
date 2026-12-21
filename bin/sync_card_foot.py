@@ -106,6 +106,9 @@ def fix_li(li):
                 if d == 0:
                     foot = '<span class="cfoot"><span></span>%s</span>' % mm0.group(0)
                     return body[:t.start()] + foot + body[t.start():], 'B:add-cfoot'
+    # 0a) srcb 收尾少一個 '>'：'</span></span<span class="mark"' → 補成 '</span></span><span class="mark"'
+    if '</span></span<span class="mark"' in li:
+        return li.replace('</span></span<span class="mark"', '</span></span><span class="mark"'), 'G:srcb-missing-gt'
     # 0) span 標籤不平衡（缺 </span> 或多 </span>）→ 先修平衡
     under, unclosed = _span_balance(li)
     if under:
