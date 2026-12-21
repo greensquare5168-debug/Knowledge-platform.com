@@ -36,7 +36,7 @@ sys.path.insert(0, HERE)
 from safe_html import safe_write
 
 TOK = re.compile(r'<(/?)(span|a|li)\b[^>]*>')
-MARK_SPAN = re.compile(r'<span class="mark(?:-x|-dup)?"[^>]*>[^<]*</span>')
+MARK_SPAN = re.compile(r'<span class="mark(?:[- ]mark-x|[- ]mark-dup)?"[^>]*>[^<]*</span>')
 SRCB_SPAN = re.compile(r'<span class="srcb"[^>]*>(?:.*?)</span>(?=\s*<span class="(?:mark|go)|</span>)', re.S)
 
 
@@ -79,10 +79,51 @@ def _cfoot_span(li, start):
     return start, -1
 
 
+def _span_balance(li):
+    """回傳 (min_depth_breach, unclosed) — span 標籤平衡檢查"""
+    d = 0
+    under = 0
+    for t in re.finditer(r'<(/?)span', li):
+        d += -1 if t.group(1) else 1
+        if d < 0:
+            under += 1
+    return under, max(d, 0)
+
+
 def fix_li(li):
     """回傳 (new_li, why)"""
     if 'class="cbody"' not in li or 'class="mark' not in li:
         return li, None
+    # 0a) cfoot 整個不見（mark 直接躺在 cbody 裡）→ 補 cfoot 包住 mark
+    if 'class="cfoot"' not in li and 'class="cbody"' in li:
+        mm0 = MARK_SPAN.search(li)
+        if mm0 and mm0.group(0):
+            body = li[:mm0.start()] + li[mm0.end():]
+            i = body.find('<span class="cbody">')
+            d = 0
+            for t in TOK.finditer(body, i):
+                d += -1 if t.group(1) == '/' else 1
+                if d == 0:
+                    foot = '<span class="cfoot"><span></span>%s</span>' % mm0.group(0)
+                    return body[:t.start()] + foot + body[t.start():], 'B:add-cfoot'
+    # 0) span 標籤不平衡（缺 </span> 或多 </span>）→ 先修平衡
+    under, unclosed = _span_balance(li)
+    if under:
+        # 多出來的 </span>：找 cbody 內的第一個 </span> 把它搬走（cbody 提早關閉）
+        i = li.find('<span class="cbody">')
+        if i >= 0:
+            j = li.find('</span>', li.find('class="rn"', i))
+            if j > 0:
+                fixed = li[:j] + li[j + 7:]
+                if _span_balance(fixed) == (0, 0):
+                    return fixed, 'A:cbody-stray-close'
+    if unclosed:
+        k = li.rfind('</a>')
+        if k > 0:
+            return li[:k] + '</span>' + li[k:], 'F:close-cbody-span'
+    if under:
+        # 多出的 </span>（cbody 提早關閉）→ 就是 A；往下走會處理
+        pass
     depth, end, spans = scan(li)
     cb = depth.get('cbody')
     cf = depth.get('cfoot')
