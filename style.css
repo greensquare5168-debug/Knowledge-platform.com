@@ -7986,3 +7986,24 @@ html body .album-card ul.entries > li > span.role::after:not(#v421):not(#v421):n
   width:0 !important;
 }
 /* 2026-12-21 標題在上／曲目在下 END */
+
+/* ==========================================================================
+   2026-12-21 13:0x【孝瓏：「標題」與上面曲目、與下面曲目之間都要空行
+   例：寵物大集合 Dinosaur Park →（空行）→「標題」→（空行）→ Mais Ou Est Donc Ornicar / Bouncy Castles
+   不新增 DOM（不動 391 個 HTML），用 CSS margin 做「空一行」：
+   - 標題列（li:has(> span.role)）與「同一個 ul.entries 內」的上一個/下一個曲目列，
+     互相補 12px（上/下）＋ 自己的 5.1px 內距被上一個/下一個略補 → 目測 = 一個空行高度（~27px）。
+   只補「相鄰節點沒有 .blankline」的情況（已有空行的不重複加）。
+   ========================================================================== */
+html body .album-card ul.entries > li:has(> span.role):not(.blankline){
+  padding-top:14px !important;
+  padding-bottom:14px !important;
+}
+html body .album-card ul.entries > li:not(.blankline):has(+ li:has(> span.role)):not(.unit){
+  padding-bottom:14px !important;
+}
+html body .album-card ul.entries > li:has(> span.role):not(.blankline) + li:not(.blankline):not(.unit):not(:has(> span.role)){
+  padding-top:14px !important;
+}
+/* 標題列後面如果是 .blankline 或 .unit（框）就不另外加 */
+/* 2026-12-21 標題上下空行 END */
