@@ -454,20 +454,52 @@
       var st = document.createElement('style');
       st.id = 'u4ie-css';
       /* 2026-12-21：這支腳本有時跟站頁同源（127.0.0.1:8899）→ 瀏覽器／舊快取若把它當純文字，
-         整個 CSS 會直接印在頁面上（孝瓏截圖）。改走 CSSOM：insertRule 不依賴 HTML 解析器，
-         即使 script 被當 text 也不會把規則吐成內文。 */
+         整個 CSS 會直接印在畫面上（孝瓏截圖）。
+         改走 CSSOM 分區塊插入（多行註解先剃掉，遇到 @media 走 CSSGroupingRule）→
+         不依賴 HTML 解析器、也不會因為單行規則寫法失敗就整份樣式落空。 */
       try {
         st.appendChild(document.createTextNode(''));
         host.appendChild(st);
         var sh = st.sheet;
         if (sh && sh.insertRule) {
-          CSS.split('\n').forEach(function (line) {
-            var t = String(line).trim();
-            if (!t) return;
-            try { sh.insertRule(t, sh.cssRules.length); } catch (e2) {
-              /* 註解或單行解析失敗 → 忽略（樣式本體照樣寫入） */
+          var src = String(CSS);
+          var i = 0, n = src.length, buf = '', depth = 0;
+          var blocks = [];
+          while (i < n) {
+            if (src.substr(i, 2) === '/*') {
+              var e = src.indexOf('*/', i + 2); i = (e < 0) ? n : e + 2; continue;
             }
-          });
+            var ch = src[i++];
+            if (ch === '{') { depth++; buf += ch; continue; }
+            if (ch === '}') { depth--; buf += ch;
+              if (depth <= 0) { blocks.push(buf.trim()); buf = ''; depth = 0; } continue; }
+            buf += ch;
+          }
+          function pushRules(ruleList, text) {
+            /* text 內可能含多條同層規則：以「}」切（深度 0） */
+            var re = /([^{}]+)\{((?:[^{}]|\{[^{}]*\})*)\}/g, m;
+            while ((m = re.exec(text))) {
+              var sel = m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
+              if (!sel) continue;
+              if (/^@(media|supports|layer|container)/i.test(sel)) {
+                try {
+                  var idx = ruleList.insertRule(sel + '{}', ruleList.cssRules.length);
+                  var grp = ruleList.cssRules[idx];
+                  if (grp && grp.cssRules) pushRules(grp, m[2]);
+                } catch (e4) {
+                  try { ruleList.insertRule(sel + '{' + m[2] + '}', ruleList.cssRules.length); } catch (e5) {}
+                }
+              } else {
+                try {
+                  ruleList.insertRule(sel + '{' + m[2] + '}', ruleList.cssRules.length);
+                } catch (e6) {
+                  /* 個別規則解析失敗 → 略過，其餘照寫 */
+                }
+              }
+            }
+          }
+          blocks.forEach(function (b) { pushRules(sh, b); });
+          if (!sh.cssRules.length) st.textContent = CSS;   /* 保險：整份都失敗才回到原寫法 */
         } else { st.textContent = CSS; }
       } catch (e3) { st.textContent = CSS; }
       return true;
