@@ -48,6 +48,8 @@ python3 bin/sync_workframe.py --apply | tail -2
 
 # ④c0c 卡片列「徽章＋勾叉」位置同步（cfoot 包住 srcb+mark；2026-12-21 孝瓏要求）
 python3 bin/sync_card_foot.py --apply | tail -2
+# ④c0d 品牌頁卡片缺徽章 → 從專輯頁補回（2026-12-21 孝瓏「卡片上還是沒有徽章」）
+python3 bin/sync_card_badge.py --apply | tail -1
 
 # ④c1 作品頁曲目列三件套（曲名-作者＋（編號 專輯名）＋↗；2026-12-19 孝瓏要求）
 python3 bin/gen_worklinks.py | tail -1
