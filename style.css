@@ -8076,3 +8076,6 @@ html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has
 html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430e) > a.wlname:not(#v430f){flex:0 1 auto !important;min-width:0 !important;}
 html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430e) > span.lbl:not(#v430f){flex:0 1 auto !important;min-width:0 !important;}
 html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430e) > a.same:not(#v430f){flex:0 0 auto !important;}
+
+/* v430f: 撐住 —— flex 這條被後面的 display:block 壓過（同一份樣式表順序）；用更高權重補一次 */
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f){display:flex !important;flex-wrap:wrap !important;align-items:baseline !important;}
