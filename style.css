@@ -914,9 +914,10 @@ html:not(.ktree-ready) .treebox>*{animation:ktreeReveal .01s linear 1.5s forward
 .albumlist.cards .rn{font-size:13px !important;font-weight:600 !important;line-height:1.42 !important;color:#1f2937 !important;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.26em;flex:0 0 auto !important}
 .albumlist.cards .muted{display:none !important}
-.albumlist.cards .cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;min-height:17px}
+.albumlist.cards .cfoot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;min-height:24px;flex:0 0 auto}
 .albumlist.cards .srcb{margin:0 !important;width:auto !important;flex:0 0 auto !important;height:16px !important}
 .albumlist.cards .srcb img{max-height:16px !important;max-width:44px !important}
+.albumlist.cards .mark{width:18px !important;height:18px !important;flex:0 0 18px !important;align-self:center !important}
 .albumlist.cards .mark{margin:0 !important}
 .albumlist.cards .go{display:none !important}
 .albumlist.cards .cover.logo{display:flex;align-items:center;justify-content:center;background:#fff;border-bottom:1px solid #eef1f6;padding:8px}
