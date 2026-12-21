@@ -37,7 +37,10 @@
   if(!document.getElementById('u4h-css')){
     var css=document.createElement('style');
     css.id='u4h-css';
-    css.textContent=[
+    /* 2026-12-21：同 inline-edit.js → 改走 CSSOM 插入（不依賴 HTML 解析器）。
+       孝瓏 19:52 截圖：整份 u4h-css 變成頁面內文（<style> 內容被文字化）。用 insertRule 後
+       <style> 的 textContent 是空的、規則在 CSSOM 裡 → 即使瀏覽器把 style 內容當文字也看不到。 */
+    var __U4H_RULES=[
       '#u4h .site-head{background:#fff !important;border-bottom:0 none !important;padding:14px 0 !important;position:fixed !important;top:0 !important;left:0 !important;right:0 !important;z-index:9999 !important;margin:0 !important;box-shadow:none !important}',
       '#u4h .site-head .head-row{display:flex !important;align-items:center !important;gap:10px !important;flex-wrap:nowrap !important}',
       /* 2026-12-09 16:54 孝瓏：圖書館音樂研究所不要加框；滑過任何選單也不要有陰影 */
@@ -117,8 +120,38 @@
       '@media(max-width:860px){#u4h .site-head .head-row{flex-wrap:nowrap !important;gap:0 !important;padding:12px 0 !important}#u4h .site-head .head-row>div{flex:1 1 auto !important;min-width:0 !important;flex-wrap:nowrap !important}#u4h .site-head .head-row .site-name{font-size:15px !important;margin:0 8px 0 0 !important}#u4h .site-head .head-row>div>a.brand{font-size:13px !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;max-width:150px !important}#u4h .site-head .navtoggle{display:inline-block !important;position:static !important;left:auto !important;top:auto !important;width:auto !important;height:auto !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;margin-left:8px !important;flex:0 0 auto !important;font-size:20px !important;padding:4px 8px !important}#u4h .site-head .topnav{order:9 !important}}',
       '.sidebtns{display:none !important}',
       '@media(max-width:860px){#u4h .site-head .navtoggle{display:inline-block !important}#u4h .site-head .head-row{flex-wrap:wrap !important}#u4h header.site-head .head-row nav.topnav .brandgrp{display:flex !important;align-items:center !important;justify-content:flex-start !important;width:100% !important;padding:10px 12px !important;border-radius:9px !important}#u4h header.site-head .head-row nav.topnav .brandgrp .brandmenu{position:static !important;width:auto !important;margin-top:6px !important;box-shadow:none !important;border:0 !important;padding:6px 0 !important}#u4h .site-head .topnav{display:none !important;width:100% !important;flex-direction:column !important;align-items:stretch !important;gap:2px !important;padding:8px 0 0 !important}#u4h .site-head.nav-open .topnav{display:flex !important}#u4h .site-head .navgrp{margin-left:0 !important;width:100% !important;flex-direction:row !important;padding-top:6px !important;border-top:1px solid #eef2f6 !important;margin-top:6px !important}#u4h .site-head .navbtn{padding:10px 12px !important}}'
-    ].join('\n');
-    document.head.appendChild(css);
+    ]; 
+    try{
+      css.appendChild(document.createTextNode(''));
+      document.head.appendChild(css);
+      var __sh=css.sheet;
+      if(__sh && __sh.insertRule){
+        /* 逐條插入（@media 內含子規則 → 先建立群組規則再塞子規則） */
+        (function push(rootList){
+          var re=/([^{}]+)\{((?:[^{}]|\{[^{}]*\})*)\}/g, m;
+          var src=__U4H_RULES.join('\n');
+          /* 先去掉 JS 註解不會在字串內；直接掃 */
+          while((m=re.exec(src))){
+            var sel=m[1].trim(); if(!sel) continue;
+            if(/^@(media|supports|layer|container)/i.test(sel)){
+              try{
+                var idx=rootList.insertRule(sel+'{}', rootList.cssRules.length);
+                var grp=rootList.cssRules[idx];
+                if(grp && grp.cssRules){
+                  var re2=/[^{}]+\{([^{}]*)\}/g, m2, inner=m[2];
+                  while((m2=inner.match(/([^{}]+)\{([^{}]*)\}/))){
+                    try{ grp.insertRule(m2[1].trim()+'{'+m2[2]+'}', grp.cssRules.length); }catch(e){}
+                    inner=inner.slice(m2.index+m2[0].length);
+                  }
+                }
+              }catch(e){}
+            } else {
+              try{ rootList.insertRule(sel+'{'+m[2]+'}', rootList.cssRules.length); }catch(e){}
+            }
+          }
+        })(__sh);
+      }
+    }catch(e){ document.head.appendChild(css); }
   }
 
   /* ② 麵包屑共用表： crumbs.json（一筆 = 一個共用區塊；2026-12-19 孝瓏）
