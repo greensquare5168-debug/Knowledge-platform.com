@@ -7993,5 +7993,14 @@ html body .album-card ul.entries > li > span.role::after:not(#v421):not(#v421):n
 /* 2026-12-21 13:16 孝瓏：「反白應該相連，但是不重疊」→ 標題列內兩行中間有 li 本身多出的 24px 行盒（最後一個 block 子項後面的空白行盒）→ 設 li:has(>span.role) line-height:0（子項各自 24px 已鎖） */
 html body .album-card ul.entries > li:has(> span.role):not(.blankline){line-height:0 !important;}
 html body .album-card ul.entries > li:has(> span.role) > span.role,
-html body .album-card ul.entries > li:has(> span.role) > a{line-height:24px !important;font-size:16px !important;}
+html body .album-card ul.entries > li:has(> span.role) > a:not(.same),
+html body .album-card ul.entries > li:has(> span.role) > span.lbl,
+html body .album-card ul.entries > li:has(> span.role) > a.same{
+  display:inline-block !important;
+  vertical-align:top !important;
+  height:24px !important; min-height:24px !important; max-height:24px !important;
+  line-height:24px !important; font-size:16px !important;
+  padding-top:0 !important; padding-bottom:0 !important;
+  margin-top:0 !important; margin-bottom:0 !important;
+}
 /* 2026-12-21 標題列反白相連 END */
