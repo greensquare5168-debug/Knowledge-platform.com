@@ -891,6 +891,12 @@ class H(BaseHTTPRequestHandler):
 
     def _serve_file(self, path):
         rel = unquote(path.lstrip("/"))
+        # 2026-12-21：頁面網址含 /Knowledge-platform.com/ 前綴（GitHub Pages 子路徑）
+        # → 本機服務實體檔案在 repo 根，要去掉前綴才找得到（否則 404）
+        if rel.startswith("Knowledge-platform.com/"):
+            rel = rel[len("Knowledge-platform.com/"):]
+        elif rel == "Knowledge-platform.com":
+            rel = ""
         if rel in ("music", "music/"):
             # 2026-12-09：這個資料夾沒有 index.html，但清單頁（含 ?local=1）要當轉運站 →
             # 第一次進來就自動跳「library」單元頁，讓她一按 ?local=1 就能開始編輯
