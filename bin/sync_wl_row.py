@@ -60,6 +60,18 @@ def fix_li(li, WL, st, ex=None):
         return li
     name, lbl = rec[1] or '', rec[2] or ''
     new = li
+    # ⓪ 主連結 href（外部網址）＝ worklinks.json 正本（＝曲目頁 ytframe/srcframe 的網址）
+    #    2026-12-21 孝瓏：「外部連結應該跟曲目頁的外部連結連動，加入同步器」
+    a = WL_A_RE.search(new)
+    if a and rec[0]:
+        old = a.group(0)
+        hm = re.search(r'href="([^"]*)"', old)
+        if hm and html.unescape(hm.group(1)).strip() != html.unescape(rec[0]).strip():
+            st['href'] += 1
+            fixed = old[:hm.start()] + 'href="%s"' % html.escape(rec[0], quote=True) + old[hm.end():]
+            new = new[:a.start()] + fixed + new[a.end():]
+            if ex is not None and len(ex) < 5:
+                ex.append(('href', k, html.unescape(hm.group(1))[:60] + ' → ' + rec[0][:60]))
     # ① 主連結文字（曲名 - 作者）＝ worklinks.json 正本
     a = WL_A_RE.search(new)
     old = a.group(0)
