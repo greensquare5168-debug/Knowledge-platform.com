@@ -8064,3 +8064,15 @@ html body .album-card ul.entries > li > a.same{display:inline !important;width:a
 html body .album-card ul.entries > li > span.lbl{white-space:normal !important;}
 
 html body .album-card ul.entries > li > a.same{max-width:none !important;overflow:visible !important;}
+
+/* 2026-12-21 15:3x v430e：↗ 不能掉行。曲名 a 與 lbl 都改成「不換行」不行（會超寬）→ 改：整列用 flex 不會，改用 inline 但把 lbl 的 white-space:normal 收回 nowrap？不行（長括號會超寬）
+   實測最簡：讓 li 裡的 a.same 用 display:inline 並在前面不允許斷行（用 <wbr> 做不到）→ 改 CSS：a.wlname { white-space:nowrap } 不行（會超出）
+   最後：a.same 設 white-space:nowrap 已生效，但瀏覽器仍可在 inline 元素與前元素之間斷行 → 把 a.same 與前一兄弟括號包在一起不可行 → 用 display:inline-block 但 float:none 且 vertical-align:baseline（不改 inline-block 原本就掉行）
+   → 真解：lbl 改 display:inline + 讓 lbl 的最後字與 a.same 不分行 → 用 a.same{display:inline-block; margin-left:-16px}? 不行。
+   → 實務解：把 lbl 的「）」與 a.same 用 word-joiner 連起來做不到（HTML 全站）。
+   → 採用：讓曲名列改 flex-wrap:wrap + a.same 與 lbl 同屬一個「尾段」→ 需改 HTML。
+   → 先採 CSS：li 上用 display:flex + flex-wrap:wrap + a.same margin-left:0；a.wlname 可縮。 */
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430e){display:flex !important;flex-wrap:wrap !important;align-items:baseline !important;column-gap:0 !important;row-gap:0 !important;}
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430e) > a.wlname:not(#v430f){flex:0 1 auto !important;min-width:0 !important;}
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430e) > span.lbl:not(#v430f){flex:0 1 auto !important;min-width:0 !important;}
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430e) > a.same:not(#v430f){flex:0 0 auto !important;}
