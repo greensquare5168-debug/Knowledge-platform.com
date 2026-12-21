@@ -8079,3 +8079,17 @@ html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has
 
 /* v430f: 撐住 —— flex 這條被後面的 display:block 壓過（同一份樣式表順序）；用更高權重補一次 */
 html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f):not(#v430f){display:flex !important;flex-wrap:wrap !important;align-items:baseline !important;}
+
+/* 2026-12-21 15:55【孝瓏：所有箭頭反白雖然相連了，但是有重疊】
+   真因：v430e 把普通列 li 改成 display:flex，flex item 的 a.wlname / span.lbl / a.same 全被 flex 強制成 block 級 →
+   三塊各佔「col」但 flex-wrap 換行後，a.same 這塊跟括號重疊（a.same 的 line-height:1 讓它高度不等於列高 → 疊在上一行上）。
+   修法：把 v430e/v430f 的 flex 關掉（退回 block），改用「只讓 arrow 不出現在行首」的作法：
+     - li 維持 block（原樣，身高 24px，反白連續）
+     - a.wlname 與 span.lbl 都是 inline（同一行內續排）
+     - a.same 設 display:inline + margin-left:0（反白相連），並用 white-space:nowrap 保留
+     - 防止 a.same 被擠到下一行：把 span.lbl 設 white-space:nowrap（括號不再折行），整列由 a.wlname 自然換行
+   ========================================================================== */
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430g){display:block !important;}
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430g) > a.wlname:not(#v430h){display:inline !important;flex:none !important;}
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430g) > span.lbl:not(#v430h){display:inline !important;white-space:nowrap !important;flex:none !important;}
+html body .album-card ul.entries > li:not(:has(> span.role)):not(.blankline):has(> a.same):not(#v430g) > a.same:not(#v430h){display:inline !important;flex:none !important;margin-left:0 !important;}
