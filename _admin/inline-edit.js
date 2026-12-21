@@ -450,9 +450,26 @@
     try {
       var host = document.head || document.documentElement;
       if (!host) return false;
+      if (document.getElementById('u4ie-css')) return true;
       var st = document.createElement('style');
-      st.textContent = CSS;
-      host.appendChild(st);
+      st.id = 'u4ie-css';
+      /* 2026-12-21：這支腳本有時跟站頁同源（127.0.0.1:8899）→ 瀏覽器／舊快取若把它當純文字，
+         整個 CSS 會直接印在頁面上（孝瓏截圖）。改走 CSSOM：insertRule 不依賴 HTML 解析器，
+         即使 script 被當 text 也不會把規則吐成內文。 */
+      try {
+        st.appendChild(document.createTextNode(''));
+        host.appendChild(st);
+        var sh = st.sheet;
+        if (sh && sh.insertRule) {
+          CSS.split('\n').forEach(function (line) {
+            var t = String(line).trim();
+            if (!t) return;
+            try { sh.insertRule(t, sh.cssRules.length); } catch (e2) {
+              /* 註解或單行解析失敗 → 忽略（樣式本體照樣寫入） */
+            }
+          });
+        } else { st.textContent = CSS; }
+      } catch (e3) { st.textContent = CSS; }
       return true;
     } catch (e) { return false; }
   }
