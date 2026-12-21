@@ -7990,3 +7990,8 @@ html body .album-card ul.entries > li > span.role::after:not(#v421):not(#v421):n
 /* 2026-12-21 13:09 孝瓏：「要實行，不是間距拉開」→ 標題上下的空行要用真的空行列（li.blankline），
    不是用 padding 拉間距。→ 這一組 padding 規則撤掉，改由 bin/insert_role_blanklines.py 在 HTML 插入空行。 */
 /* 2026-12-21 標題上下空行(改 HTML) END */
+/* 2026-12-21 13:16 孝瓏：「反白應該相連，但是不重疊」→ 標題列內兩行中間有 li 本身多出的 24px 行盒（最後一個 block 子項後面的空白行盒）→ 設 li:has(>span.role) line-height:0（子項各自 24px 已鎖） */
+html body .album-card ul.entries > li:has(> span.role):not(.blankline){line-height:0 !important;}
+html body .album-card ul.entries > li:has(> span.role) > span.role,
+html body .album-card ul.entries > li:has(> span.role) > a{line-height:24px !important;font-size:16px !important;}
+/* 2026-12-21 標題列反白相連 END */
