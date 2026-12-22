@@ -164,6 +164,18 @@ def badge_for(kind, host, pub):
     return PUB_BADGE.get(pub)
 
 
+# 2026-12-22 孝瓏：專輯內若有非 YouTube 連結（或多種來源）→ 該專輯頁/品牌卡用 yt 點點點（ytdots.png）
+def album_has_non_yt(dp):
+    """掃專輯目錄下所有曲目頁，若有非 youtube 的來源視窗 → True"""
+    for sub in os.listdir(dp):
+        sp = os.path.join(dp, sub, 'index.html')
+        if os.path.isfile(sp):
+            k, _ = src_of(sp)
+            if k == 'site':
+                return True
+    return False
+
+
 def badge_html(rootp, fn, title):
     src = '%sassets/%s' % (rootp, fn)
     img = ('<img src="%s" alt="%s" title="%s" style="%s">' % (src, title, title, IMG_STYLE))
@@ -208,6 +220,10 @@ def main():
         rootp = '../' * len(os.path.relpath(dp, SITE).split(os.sep))
         changed = [0]
 
+        album_non_yt = album_has_non_yt(dp)
+        # 2026-12-22 孝瓏：專輯內有非 YouTube 來源 → 該列徽章改用 yt 點點點（品牌卡同一個圖）
+        YTDOTS = ('ytdots.png', 'YouTube（尚未上線）')
+
         def rep(m):
             href, inner = m.group(1), m.group(2)
             tp = resolve(dp, href)
@@ -216,6 +232,8 @@ def main():
                 return m.group(0)
             kind, host = src_of(tp)
             want = badge_for(kind, host, pub)
+            if album_non_yt and kind == 'yt':
+                want = YTDOTS
             if not want:
                 total['no_rule'] += 1
                 return m.group(0)
