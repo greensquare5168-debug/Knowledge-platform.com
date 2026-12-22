@@ -107,17 +107,54 @@ def resolve(dp, href):
     return d if d.endswith('.html') else os.path.join(d, 'index.html')
 
 
+def _frame_url(s):
+    """抓曲目頁「視窗」實際載入的網址（順序＝頁面真實呈現優先）
+
+    2026-12-22 孝瓏：「徽章種類要跟曲目頁的網址同步，是 yt 窗口的就顯示 yt 徽章，
+    記住是看來源網站不是品牌」
+    → 頁面改成 data-src 延遲載入（frame.js 在瀏覽器補 iframe），
+      所以 data-src 才是真正的視窗網址；只看文字裡的 youtube.com/embed 會全誤判。
+    回傳 (class, url)：class ∈ {'ytframe','srcframe',None}
+    """
+    for cls in ('ytframe', 'srcframe'):
+        m = re.search(r'<div class="%s"[^>]*data-src="([^"]+)"' % cls, s)
+        if m:
+            return (cls, m.group(1))
+        m = re.search(r'<div class="%s"[^>]*>\s*<iframe[^>]*src="([^"]+)"' % cls, s)
+        if m:
+            return (cls, m.group(1))
+    m = re.search(r'<iframe[^>]*src="(https?://[^"]+)"', s)
+    if m:
+        return (None, m.group(1))
+    return (None, '')
+
+
 def src_of(p):
     """回傳 ('yt', None) / ('site', host) / ('none', None)
 
     2026-12-15 孝瓏：「只要曲目頁網址是那個網站就顯示」
-    → 以「視窗 iframe 的網域」為準：youtube.com → YT 徽章；其他網域 → 該站徽章
-      （曲目頁仍有 ytframe 但 iframe 指向 apmmusic.com 的，算 APM，不算 YouTube）
+    2026-12-22 孝瓏：「是 yt 窗口的就顯示 yt 徽章，記住是看來源網站不是品牌」
+    → 兩種視窗：class=ytframe ＝ YouTube 視窗（YouTube 徽章）；
+      class=srcframe ＝ 來源網站視窗（依視窗網域給該站徽章）。
+      不看品牌、不看曲目頁資料夾。
     """
     try:
         s = open(p, encoding='utf-8', errors='ignore').read()
     except Exception:
         return ('none', None)
+    cls, url = _frame_url(s)
+    if cls == 'ytframe':
+        # YT 視窗（data-src 指向 youtube 或舊頁 ytframe 內寫死的外站）→ 一律 YT 徽章
+        return ('yt', None)
+    if cls == 'srcframe':
+        h = re.sub(r'^https?://', '', url).split('/')[0].lower()
+        if 'youtube' in h:
+            return ('yt', None)
+        if h:
+            return ('site', h)
+    if cls is None and url:
+        h = re.sub(r'^https?://', '', url).split('/')[0].lower()
+        return ('yt', None) if 'youtube' in h else ('site', h)
     if 'youtube.com/embed' in s:
         return ('yt', None)
     m = re.search(r'<div class="srccap">來源網站：([^ <（]+)', s)
@@ -158,24 +195,17 @@ def badge_for(kind, host, pub):
             return PUB_ALIAS.get(pub)
         return None
     h = (host or '').lower()
+    if h.startswith('www.'):
+        h = h[4:]
     for key, fn, title in HOST_BADGE:
         if key in h:
             return (fn, title)
     return PUB_BADGE.get(pub)
 
 
-# 2026-12-22 孝瓏：專輯內若有非 YouTube 連結（或多種來源）→ 該專輯頁/品牌卡用 yt 點點點（ytdots.png）
-def album_has_non_yt(dp):
-    """掃專輯目錄下所有曲目頁，若有非 youtube 的來源視窗 → True"""
-    for sub in os.listdir(dp):
-        sp = os.path.join(dp, sub, 'index.html')
-        if os.path.isfile(sp):
-            k, _ = src_of(sp)
-            if k == 'site':
-                return True
-    return False
-
-
+# 2026-12-22 16:00 孝瓏：「其他徽章錯了，應該用 yt 徽章，這是 dl-music 的徽章」
+# → 廢除「專輯內有非 YT 就把該專輯 YT 列蓋成 ytdots」規則（ytdots.png 是 dl-music 的牌圖，不是通用 YT 徽章）
+#   yt 列一律用 yt-logo.png；官網列照 HOST_BADGE 各自徽章。
 def badge_html(rootp, fn, title):
     src = '%sassets/%s' % (rootp, fn)
     img = ('<img src="%s" alt="%s" title="%s" style="%s">' % (src, title, title, IMG_STYLE))
@@ -220,10 +250,6 @@ def main():
         rootp = '../' * len(os.path.relpath(dp, SITE).split(os.sep))
         changed = [0]
 
-        album_non_yt = album_has_non_yt(dp)
-        # 2026-12-22 孝瓏：專輯內有非 YouTube 來源 → 該列徽章改用 yt 點點點（品牌卡同一個圖）
-        YTDOTS = ('ytdots.png', 'YouTube（尚未上線）')
-
         def rep(m):
             href, inner = m.group(1), m.group(2)
             tp = resolve(dp, href)
@@ -232,8 +258,6 @@ def main():
                 return m.group(0)
             kind, host = src_of(tp)
             want = badge_for(kind, host, pub)
-            if album_non_yt and kind == 'yt':
-                want = YTDOTS
             if not want:
                 total['no_rule'] += 1
                 return m.group(0)
