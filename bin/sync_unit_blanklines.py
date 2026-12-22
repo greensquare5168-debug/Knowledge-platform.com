@@ -62,6 +62,8 @@ def fix_page(html):
                 if not is_unit(nx) and 'blankline' not in nh and 'u4-pre-unit-blank' not in nh and 'u4-unit-tight' not in li.split('>')[0]:
                     li = li.replace('<li class="', '<li class="u4-unit-tight ', 1) if 'class="' in li.split('>')[0] else li.replace('<li', '<li class="u4-unit-tight"', 1)
                     changed = True
+            li = li.replace('<li class="u4-unit-tight u4-after-unit"', '<li class="u4-after-unit u4-unit-tight"')
+            li = li.replace('<li class="u4-unit-tight u4-before-unit"', '<li class="u4-before-unit u4-unit-tight"')
             parts.append(li)
         parts.append(inner[last:])
         new_inner = ''.join(parts)
