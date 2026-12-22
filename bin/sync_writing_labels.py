@@ -8,9 +8,8 @@
      空白分隔。例：作品頁「6 向古人學智慧 舉一反三」底下「佳句小思考」的曲目
      → 標記「向古人學智慧 舉一反三 佳句小思考」。
      （大單元結尾與小單元同名時不重複，如 sm「舉一反三」→ 不疊第二次）
-  2. 第 1 個大單元的「第一首曲目」→ 標記再重複一次大單元標題
-     （例 201401「1 瘋狂龍捲風」第一首 → 「瘋狂龍捲風 瘋狂龍捲風」）。
-     孝瓏：「所有有作文探險隊第一曲目的曲目頁都要標記」。
+  2. ~~第 1 個大單元的第一首曲目要重複大單元名~~ → **已作廢**
+     （孝瓏 2026-12-22 15:47：「瘋狂龍捲風寫一次就夠了」）
   3. 片頭曲／片尾曲 → 標「片頭曲」／「片尾曲」。
   4. 同一首歌在同一集出現多次（不同段落）→ 用「、」連接，照頁面出現次序、重複者只留一次。
   5. 只改指向 Writing-Adventure-Team（作文探險隊）作品頁的 <li>；其他節目／外部連結不動。
@@ -88,16 +87,8 @@ def parse_ep(ep_path):
             else:
                 parts = [p for p in (big, small) if p]
                 label = ' '.join(parts)
-                if first_big is not None and not first_done:
-                    # 孝瓏：第 1 個大單元的第一首「非片頭曲」→ 標記再寫一次大單元名
-                    # （201401：Organ Grinder 是標題列，Leaping And Jumping 是第一首曲目）
-                    if role and ('片頭' in role or is_title):
-                        pass        # 片頭曲／標題列本身不算（201401 Organ Grinder）
-                    else:
-                        label = (label + ' ' + big).strip() if big else label
-                        first_done = True
-                if is_title:
-                    title_seen = True
+                # 2026-12-22 15:47 孝瓏：「瘋狂龍捲風寫一次就夠了」
+                # → 不再為「第一首曲目」重複大單元名（原規則作廢）
             out.append((wl, name, label))
     return out
 
