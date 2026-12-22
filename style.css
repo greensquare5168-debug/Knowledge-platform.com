@@ -8509,3 +8509,13 @@ html .album-card ul.entries > li > a.same:not(#v537a):not(#v537a):not(#v537a):no
   overflow-wrap:anywhere !important; word-break:normal !important;
   line-break:normal !important; white-space:normal !important;
 }
+
+
+/* ===== 2026-12-22 v538【孝瓏 13:03：「文字重疊還沒解決」】 =====
+   現象：專輯清單（.albumlist a.row）標題文字折兩行時超出列高 → 壓到下一列（如「知識閱讀本CD」清單）。
+   原因：.albumlist:not(.cards) .rn 用 display:flex column，單一文字子節點在 flex 容器裡不換行計算
+   → 實際上把文字當成 nowrap 般排在 24px 高的一行裡（scrollHeight 也是 24）。
+   修：這一族 .rn 改 display:block（正常 text flow）+ white-space:normal + 高度 auto，
+   讓文字自然折行、列高跟著長。 */
+html body .albumlist:not(.cards) a.row .rn:not(#v538a){display:block !important;height:auto !important;max-height:none !important;line-height:24px !important;white-space:normal !important;overflow:visible !important}
+html body .albumlist:not(.cards) a.row:not(#v538b){align-items:center !important;height:auto !important;min-height:0 !important;max-height:none !important}
