@@ -316,6 +316,14 @@ def main():
         if a.show and a.show not in p:
             continue
         h = open(p, encoding='utf-8', errors='ignore').read()
+        # 裸 <li>（沒有 ul.entries）→ 先把現有 li 群包 ul，再談比對（避免把已有的列當缺）
+        if not UL_RE.search(h):
+            mstart = re.search(r'<li[\s>]', h)
+            if mstart:
+                mend = h.rfind('</li>')
+                if mend > mstart.start():
+                    grp = h[mstart.start():mend + 5]
+                    h = h[:mstart.start()] + '<ul class="entries">' + grp + '</ul>' + h[mend + 5:]
         cur = usage_entries(h, p)
         exp = use.get(p, [])
         exp_targets = set(e['work'] for e in exp)
