@@ -44,6 +44,8 @@ HOST_BADGE = [
     ('apmmusic.com', 'apm-logo.png', 'APM Music'),
     ('masterclass.sourceaudio.com', 'mc-mark.png', 'Music Masterclass'),
     ('cssmusic.com', 'sourceaudio.png', 'SourceAudio'),
+    ('echomusicpg.com', 'echo-logo.png', 'Echo Music Library'),
+    ('bucksproductionmusic.com', 'standard.png', 'Standard Music Library'),
     ('extrememusic.com', 'xtr-logo.png', 'Extreme Music'),
     ('upright-music.dk', 'upr-logo.png', 'Upright Music'),
     ('flippermusic.it', 'flp-mark.png', 'Flippermusic'),
@@ -191,8 +193,10 @@ def badge_for(kind, host, pub):
         return ('yt-logo.png', 'YouTube')
     if kind != 'site':
         if kind == 'none':
-            # 曲目頁沒視窗 → 用品牌自己的圖（孝瓏 2026-12-15：全站同品牌同徽章）
-            return PUB_ALIAS.get(pub)
+            # 2026-12-22 孝瓏：「我說過很多次了，yt 就是曲目頁視窗」
+            # 曲目頁沒有 srcframe（官網視窗）→ 就是 yt 視窗（沒抓到嵌入的頁）→ 一律 YT 徽章
+            # （廢除 2026-12-15「沒視窗就放品牌圖」→ 品牌圖不是來源網站徽章）
+            return ('yt-logo.png', 'YouTube')
         return None
     h = (host or '').lower()
     if h.startswith('www.'):
