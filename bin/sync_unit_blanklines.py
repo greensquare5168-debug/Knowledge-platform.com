@@ -24,7 +24,10 @@ def fix_page(html):
     """回傳 (new_html, changed_bool)"""
     out = []
     changed = False
-    for um in re.finditer(r'<ul class="entries">(.*?)</ul>', html, re.S):
+    # 2026-12-22 修：原本 for um in re.finditer(...) 邊改 html 邊用舊 offset → 產生 <ul class="e<li 破版（103 頁）
+    #   → 先把所有 ul 區段列出、reversed 由後往前處理（前面的 offset 才不會被改動），用 start(1)/end(1) 回寫
+    uls = list(re.finditer(r'<ul class="entries">(.*?)</ul>', html, re.S))
+    for um in reversed(uls):
         inner = um.group(1)
         items = LI_SPLIT.findall(inner)
         if not items: continue
@@ -56,7 +59,7 @@ def fix_page(html):
             # 小標列（div.unit.sm）正下方直接接曲目 → 該小標列加 u4-unit-tight（壓成 24px，不留底部空白）
             if '<div class="unit sm"' in li and k + 1 < len(items):
                 nx = items[k+1]; nh = nx.split('>')[0]
-                if is_unit(nx) is None and 'blankline' not in nh and 'u4-pre-unit-blank' not in nh and 'u4-unit-tight' not in li.split('>')[0]:
+                if not is_unit(nx) and 'blankline' not in nh and 'u4-pre-unit-blank' not in nh and 'u4-unit-tight' not in li.split('>')[0]:
                     li = li.replace('<li class="', '<li class="u4-unit-tight ', 1) if 'class="' in li.split('>')[0] else li.replace('<li', '<li class="u4-unit-tight"', 1)
                     changed = True
             parts.append(li)
