@@ -7,7 +7,7 @@
         工具列會依游標所在位置（曲名、作者、某一行使用作品）自動啟用對應按鈕
      ③ 連結改用「選取文字 → 工具列『🔗 連結』→ 小視窗貼網址」
    存檔：只把「改動的元素」送回自己電腦上的編輯器（127.0.0.1:8899），其他 HTML 一個字都不動。
-   安全：後端 safe_page() 限定在music底下的 index.html；只有本機才有寫入權。
+   安全：後端 safe_page() 限定在罐頭音樂研究所底下的 index.html；只有本機才有寫入權。
 */
 (function () {
   /* ===== 2026-12-06 v56 孝瓏：「完成發生錯誤」（畫面顯示 405 Not Allowed）=====
@@ -45,7 +45,7 @@
   var PATH = (function () { try { return decodeURIComponent(location.pathname); } catch (e) { return location.pathname; } })();
 
   function relPath() {
-    var i = PATH.lastIndexOf('/Knowledge-platform.com/');
+    var i = PATH.lastIndexOf('/罐頭音樂研究所/');
     if (i < 0) return '';
     var r = PATH.slice(i + 1);
     if (r === '' || r.slice(-1) === '/') r += 'index.html';
@@ -450,58 +450,9 @@
     try {
       var host = document.head || document.documentElement;
       if (!host) return false;
-      if (document.getElementById('u4ie-css')) return true;
       var st = document.createElement('style');
-      st.id = 'u4ie-css';
-      /* 2026-12-21：這支腳本有時跟站頁同源（127.0.0.1:8899）→ 瀏覽器／舊快取若把它當純文字，
-         整個 CSS 會直接印在畫面上（孝瓏截圖）。
-         改走 CSSOM 分區塊插入（多行註解先剃掉，遇到 @media 走 CSSGroupingRule）→
-         不依賴 HTML 解析器、也不會因為單行規則寫法失敗就整份樣式落空。 */
-      try {
-        st.appendChild(document.createTextNode(''));
-        host.appendChild(st);
-        var sh = st.sheet;
-        if (sh && sh.insertRule) {
-          var src = String(CSS);
-          var i = 0, n = src.length, buf = '', depth = 0;
-          var blocks = [];
-          while (i < n) {
-            if (src.substr(i, 2) === '/*') {
-              var e = src.indexOf('*/', i + 2); i = (e < 0) ? n : e + 2; continue;
-            }
-            var ch = src[i++];
-            if (ch === '{') { depth++; buf += ch; continue; }
-            if (ch === '}') { depth--; buf += ch;
-              if (depth <= 0) { blocks.push(buf.trim()); buf = ''; depth = 0; } continue; }
-            buf += ch;
-          }
-          function pushRules(ruleList, text) {
-            /* text 內可能含多條同層規則：以「}」切（深度 0） */
-            var re = /([^{}]+)\{((?:[^{}]|\{[^{}]*\})*)\}/g, m;
-            while ((m = re.exec(text))) {
-              var sel = m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
-              if (!sel) continue;
-              if (/^@(media|supports|layer|container)/i.test(sel)) {
-                try {
-                  var idx = ruleList.insertRule(sel + '{}', ruleList.cssRules.length);
-                  var grp = ruleList.cssRules[idx];
-                  if (grp && grp.cssRules) pushRules(grp, m[2]);
-                } catch (e4) {
-                  try { ruleList.insertRule(sel + '{' + m[2] + '}', ruleList.cssRules.length); } catch (e5) {}
-                }
-              } else {
-                try {
-                  ruleList.insertRule(sel + '{' + m[2] + '}', ruleList.cssRules.length);
-                } catch (e6) {
-                  /* 個別規則解析失敗 → 略過，其餘照寫 */
-                }
-              }
-            }
-          }
-          blocks.forEach(function (b) { pushRules(sh, b); });
-          if (!sh.cssRules.length) st.textContent = CSS;   /* 保險：整份都失敗才回到原寫法 */
-        } else { st.textContent = CSS; }
-      } catch (e3) { st.textContent = CSS; }
+      st.textContent = CSS;
+      host.appendChild(st);
       return true;
     } catch (e) { return false; }
   }
@@ -777,9 +728,8 @@
   /* ---------- 字級調節器（2026-12-01 孝瓏：大標題／小標題／一般文字） ---------- */
   /* 2026-12-01 孝瓏：她說的「大小標題」＝框的大小（大框／小框），不是字級 */
   var BOX_PRESETS = {
-    /* 2026-12-13 21:25 孝瓏 v22：大框／小框 → 粗體文字、不加框，字級不變 */
-    lg: { name: '大框', styles: { border: '0', 'border-radius': '0', background: 'none', 'background-color': 'transparent', 'box-shadow': 'none', padding: '0', 'font-weight': '700', 'margin-top': '3px', 'margin-bottom': '3px' } },
-    sm: { name: '小框', styles: { border: '0', 'border-radius': '0', background: 'none', 'background-color': 'transparent', 'box-shadow': 'none', padding: '0', 'font-weight': '700', 'margin-top': '0', 'margin-bottom': '0' } }
+    lg: { name: '大框', styles: { padding: '10px 18px', 'border-radius': '10px', 'font-size': '22px', 'line-height': '1.35' } },
+    sm: { name: '小框', styles: { padding: '4px 12px', 'border-radius': '9px', 'font-size': '16px', 'line-height': '24px' } }
   };
 
   function pickSel(elx) {

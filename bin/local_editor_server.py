@@ -33,7 +33,7 @@ _NO_WIN = 0x08000000 if sys.platform.startswith("win") else 0
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                       # …/網站demo2（git repo 根）
-LIBDIR = os.path.join(ROOT, "music")
+LIBDIR = os.path.join(ROOT, "罐頭音樂研究所")
 BACKUP_ROOT = os.path.join(ROOT, ".editor-backups")
 PORT = 8899
 ALLOWED_ORIGIN_HOSTS = ("greensquare5168-debug.github.io", "localhost", "127.0.0.1")
@@ -891,24 +891,18 @@ class H(BaseHTTPRequestHandler):
 
     def _serve_file(self, path):
         rel = unquote(path.lstrip("/"))
-        # 2026-12-21：頁面網址含 /Knowledge-platform.com/ 前綴（GitHub Pages 子路徑）
-        # → 本機服務實體檔案在 repo 根，要去掉前綴才找得到（否則 404）
-        if rel.startswith("Knowledge-platform.com/"):
-            rel = rel[len("Knowledge-platform.com/"):]
-        elif rel == "Knowledge-platform.com":
-            rel = ""
-        if rel in ("music", "music/"):
+        if rel in ("罐頭音樂研究所", "罐頭音樂研究所/"):
             # 2026-12-09：這個資料夾沒有 index.html，但清單頁（含 ?local=1）要當轉運站 →
-            # 第一次進來就自動跳「library」單元頁，讓她一按 ?local=1 就能開始編輯
+            # 第一次進來就自動跳「圖書館音樂」單元頁，讓她一按 ?local=1 就能開始編輯
             self.send_response(302)
-            self.send_header("Location", quote("/Knowledge-platform.com/library/") + "?local=1")
+            self.send_header("Location", quote("/罐頭音樂研究所/圖書館音樂/") + "?local=1")
             self.send_header("Cache-Control", "no-store")
             self._cors()
             self.end_headers()
             return
         if not rel:
-            # 2026-12-01 修：首頁 / 沒有 index.html（站根目錄無首頁）→ 列「music」目錄清單
-            rel = "music"
+            # 2026-12-01 修：首頁 / 沒有 index.html（站根目錄無首頁）→ 列「罐頭音樂研究所」目錄清單
+            rel = "罐頭音樂研究所"
         p = os.path.normpath(os.path.join(ROOT, rel))
         if not (p == ROOT or p.startswith(ROOT + os.sep)):
             return self._json(403, {"ok": False, "error": "forbidden"})
