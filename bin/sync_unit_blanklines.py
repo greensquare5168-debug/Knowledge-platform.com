@@ -57,7 +57,7 @@ def fix_page(html):
                         changed = True
                         continue
             # 小標列（div.unit.sm）正下方直接接曲目 → 該小標列加 u4-unit-tight（壓成 24px，不留底部空白）
-            if '<div class="unit sm"' in li and k + 1 < len(items):
+            if '<div class="unit sm"' in li and 'wlname' not in li and k + 1 < len(items):   # 2026-12-22：小標＋曲目同一 li 不能再壓 24px（會重疊）
                 nx = items[k+1]; nh = nx.split('>')[0]
                 if not is_unit(nx) and 'blankline' not in nh and 'u4-pre-unit-blank' not in nh and 'u4-unit-tight' not in li.split('>')[0]:
                     li = li.replace('<li class="', '<li class="u4-unit-tight ', 1) if 'class="' in li.split('>')[0] else li.replace('<li', '<li class="u4-unit-tight"', 1)
