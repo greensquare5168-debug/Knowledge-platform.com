@@ -53,6 +53,8 @@ python3 bin/sync_workframe.py --apply | tail -2
 python3 bin/sync_card_foot.py --apply | tail -2
 # ④c0d 品牌頁卡片缺徽章 → 從專輯頁補回（2026-12-21 孝瓏「卡片上還是沒有徽章」）
 python3 bin/sync_card_badge.py --apply | tail -1
+# ④c0e 卡片「yt 點點點」徽章（專輯有 yt 也有其他來源 → ytbadge 加 more-src；孝瓏 2026-12-22 16:15）
+python3 bin/sync_card_more_src.py --apply | tail -1
 
 # ④c1 作品頁曲目列三件套（曲名-作者＋（編號 專輯名）＋↗；2026-12-19 孝瓏要求）
 python3 bin/gen_worklinks.py | tail -1
