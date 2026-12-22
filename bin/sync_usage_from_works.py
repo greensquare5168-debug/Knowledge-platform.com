@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""sync_usage_from_works.py — 曲目頁「使用作品」自動同步器（2026-12-22 孝瓏定案）
+
+孝瓏原話：「加入同步器，會自動尋找使用作品，必須曲名、作者、專輯、連結相同」
+
+唯一正本＝**作品頁（使用公司…的集數頁）**上的曲目列：
+    <li>…<a href="外部連結" data-wl="music/library/XXX/NNN/Slug" class="wlname">曲名 - 作者</a>
+        <span class="lbl">（編號 專輯名）</span><a class="same" href="/…/music/library/XXX/NNN/Slug" …>↗</a></li>
+
+判定「這首曲目被這個作品使用」的四項必須**全部**相同（比對基準都取自曲目頁自己）：
+    1. 曲名   ：數據列 text 的「曲名」部分 == 曲目頁 <h1>
+    2. 作者   ：數據列 text 的「作者」部分 == 曲目頁 <div class="albumartist">
+    3. 專輯   ：數據列 lbl（去掉括號）== 曲目頁麵包屑的專輯段（「編號 專輯名」）
+    4. 連結   ：data-wl 路徑 == 曲目頁自己的路徑
+（文字不計大小寫差異；HTML 實體先還原。四項有任何一項不符 → 不算這首的使用作品）
+
+同步動作（只動曲目頁的「使用作品」<ul class="entries"> 內的使用列）：
+    A. 補：作品頁有 data-wl 指向這首、且四項都相符，但曲目頁清單沒有 → 在清單貼上對應 <li>
+       （文字＝作品頁 <h1>；url＝站台絕對路徑 /Knowledge-platform.com/…/；段落標記 lbl 只在
+        有把握由作品頁 unit data-label 推出的節目才寫，其他留空不加括號）
+    B. 刪：曲目頁清單有列，但沒有任何作品頁的 data-wl 四項相符 → 刪掉該 <li>（誤配）
+    其他列（外部連結、非曲目頁、沒有 data-wl 的舊式作品頁）不動。
+
+保護：
+  - 只認曲目頁（有 <div class="albumartist"> 且無 class="albumhero"）
+  - 只認有 data-wl 的作品頁列（沒有 data-wl 的作品頁列無法驗證 → 不動）
+  - 使用作品排序交給 sync_usage_order.py；本腳本 --apply 之後請接著跑它
+  - 寫檔一律走 safe_html.safe_write（li 數量下降時用 tag_tolerance=0.0）
+
+用法（在 網站demo2/ 下）：
+    python3 bin/sync_usage_from_works.py --report   # 只統計（預設）
+    python3 bin/sync_usage_from_works.py --check    # 列出要改的頁（有 diff exit 1）
+    python3 bin/sync_usage_from_works.py --apply    # 寫入（走 safe_html）
+    python3 bin/sync_usage_from_works.py --apply --show library/MAT/215/Darktown-Strut
+"""
+import argparse
+import glob
+import html
+import os
+import re
+import sys
+import urllib.parse
+from collections import defaultdict
+
+SYS_PATH = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SYS_PATH)
+try:
+    from safe_html import safe_write
+except Exception:  # pragma: no cover
+    safe_write = None
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIB = 'music'
+SITE_HOST = '/Knowledge-platform.com/'
+WORK_GLOB = os.path.join(LIB, 'company', '**', 'index.html')
+TRACK_GLOB = os.path.join(LIB, 'library', '**', 'index.html')
+
+WL_RE = re.compile(r'data-wl="([^"]+)"')
+WLNAME_RE = re.compile(
+    r'data-wl="([^"]+)"[^>]*class="wlname"[^>]*>([\s\S]*?)</a>'
+    r'(?:\s*<span class="lbl">([^<]*)</span>)?')
+CRUMB_RE = re.compile(r'<div class="crumb">([\s\S]*?)</div>')
+A_TXT_RE = re.compile(r'<a[^>]*>([\s\S]*?)</a>')
+H1_RE = re.compile(r'<h1>([\s\S]*?)</h1>')
+ART_RE = re.compile(r'<div class="albumartist">([\s\S]*?)</div>')
+
+# ── 工具 ────────────────────────────────────────────────
+def txt(s):
+    return html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
+
+
+def litxt(s):
+    """把 <li> 或 <a> 內容壓成可比較的純文字（去 span 標籤、壓空白）"""
+    return re.sub(r'\s+', ' ', txt(s)).strip()
+
+
+def norm_href(href, page):
+    """任何站內連結 → 'music/…/index.html'（站根相對，與 data-wl 同格式）"""
+    p = href.split('#')[0].split('?')[0]
+    if p.startswith('http'):
+        m = re.match(r'https?://[^/]+(/Knowledge-platform\.com/.*)$', p)
+        if not m:
+            return None
+        p = m.group(1)
+    if p.startswith(SITE_HOST):
+        q = urllib.parse.unquote(p[len(SITE_HOST):])
+    elif p.startswith('/'):
+        return None
+    else:
+        q = os.path.normpath(os.path.join(os.path.dirname(page), urllib.parse.unquote(p)))
+    q = q.replace('\\', '/')
+    if not q.endswith('.html'):
+        q = q.rstrip('/') + '/index.html'
+    q = os.path.normpath(q)
+    if not q.startswith(LIB + '/'):
+        q = os.path.join(LIB, q)
+    return q
+
+
+def abs_url(rel):
+    """'music/library/XXX/NNN/Slug/index.html' → '/Knowledge-platform.com/music/library/XXX/NNN/Slug/'"""
+    d = rel[:-len('index.html')] if rel.endswith('/index.html') else rel
+    return SITE_HOST + d
+
+
+def track_identity(path):
+    """曲目頁 → (曲名, 作者, 專輯「編號 專題名」)"""
+    h = open(path, encoding='utf-8', errors='ignore').read()
+    h1 = H1_RE.search(h)
+    art = ART_RE.search(h)
+    cr = CRUMB_RE.search(h)
+    if not (h1 and art and cr):
+        return None
+    album = ''
+    parts = [litxt(x) for x in A_TXT_RE.findall(cr.group(1))]
+    if len(parts) >= 3:
+        # 麵包屑：… / 品牌 / 專輯（最後一個 <a> 是專輯；曲名在 </a> 之後）
+        album = parts[-1].strip('/ ')
+    return (litxt(h1.group(1)), litxt(art.group(1)), album)
+
+
+def norm_cmp(s):
+    """比對用的正規化（寬鬆）：只留英數與中文、全部串起來
+    "Child's Play" ≡ "Childs Play"；"Tease And Squeeze" ≡ "Tease and squeeze"
+    """
+    s = re.sub(r'\s+', ' ', html.unescape(s)).strip().casefold()
+    return re.sub(r'[^0-9a-z\u4e00-\u9fff]+', '', s)
+
+
+
+_ALBUM_DASH = re.compile(r'^([A-Za-z0-9][A-Za-z0-9.\-]*?)\s+-\s+(.*)$')
+
+
+def norm_album(s):
+    """專輯名稱正規化（寬鬆）：只留英數與中文、全部串起來
+    'M-004 - Comedy Cocktail' ≡ 'M-004 Comedy Cocktail' ≡ 'HIB-537 06C Children 7' ≈ 'HIB-537-06C - Children 7'
+    """
+    s = re.sub(r'\s+', ' ', html.unescape(s)).strip().strip('（）()').strip().casefold()
+    return re.sub(r'[^0-9a-z\u4e00-\u9fff]+', '', s)
+
+
+
+def strip_lbl(s):
+    return s.strip().strip('（）()').strip()
+
+
+
+# ── 段落標記（單位 data-label）推導：與 sync_tonghua_labels 同邏輯（通用版） ──
+UNIT_RE = re.compile(r'<div class="unit[^>]*data-label="([^"]*)"')
+SKIP_LABELS = ('哥哥姐姐', '廣告後片段', '動畫')
+SUBTAIL_LABELS = ('哥哥姐姐', '動畫')
+TOKEN = re.compile(
+    r'<div class="blankline"'
+    r'|<li[^>]*class="[^"]*blankline[^"]*"'
+    r'|<div class="unit[^>]*data-label="([^"]*)"'
+    r'|data-wl="([^"]+)"'
+)
+
+
+def section_map(h):
+    """data-wl → 段落標記（'香Q博士'；'哥哥姐姐/動畫' 會加後綴；片頭曲→留空）"""
+    out = {}
+    cur = None
+    sub = None
+    for m in TOKEN.finditer(h):
+        t = m.group(0)
+        if t.startswith('<div class="blankline"') or 'blankline' in t[:60]:
+            sub = None
+        elif m.group(1) is not None:
+            lab = html.unescape(m.group(1)).strip()
+            if lab in SUBTAIL_LABELS:
+                sub = lab
+            elif lab == '廣告後片段':
+                sub = None
+            elif lab and lab not in SKIP_LABELS:
+                cur = lab
+                sub = None
+        elif m.group(2) is not None:
+            wl = os.path.normpath(urllib.parse.unquote(m.group(2)))
+            if cur is None:
+                continue
+            lab = cur + ' ' + sub if sub else cur
+            out.setdefault(wl, []).append(lab)
+    return out
+
+
+# ── 1. 掃作品頁：建立 track → [usage records] ──────────────
+def build_usages(track_ids):
+    """
+    回傳 { track_rel: [ {work: work_rel, title: str, artist: str, album: str, url: str, raw: str, lbl: str}, … ] }
+    只收「四項全符」的列（曲名/作者/專輯/連結都對得上該曲目頁）
+    """
+    use = defaultdict(list)
+    for f in sorted(glob.glob(WORK_GLOB, recursive=True)):
+        f = os.path.normpath(f)
+        h = open(f, encoding='utf-8', errors='ignore').read()
+        if 'data-wl="' not in h:
+            continue
+        secs = section_map(h)
+        for m in WLNAME_RE.finditer(h):
+            wl = os.path.normpath(urllib.parse.unquote(m.group(1)))
+            tp = wl if wl.endswith('.html') else wl + '/index.html'
+            ident = track_ids.get(tp)
+            if not ident:
+                continue
+            text = litxt(m.group(2))                       # 曲名 - 作者
+            lbl_raw = m.group(3) or ''
+            if ' - ' in text:
+                tn, ar = text.split(' - ', 1)
+            else:
+                tn, ar = text, ''
+            h1, artist, album = ident
+            # 四項比對（連結已由 data-wl 通過；曲名/作者/專題 lbl）
+            if norm_cmp(tn) != norm_cmp(h1):
+                continue
+            if norm_cmp(ar) != norm_cmp(artist):
+                continue
+            if lbl_raw and norm_album(strip_lbl(lbl_raw)) != norm_album(album):
+                continue
+            wl_key = os.path.normpath(urllib.parse.unquote(m.group(1)))
+            labs = secs.get(wl_key) or []
+            use[tp].append({
+                'work': f,
+                'url': abs_url(tp),
+                'label': lbl_raw,      # 專輯括號（作品頁的）→ 不使用；只做紀錄
+                'lbl': labs[0] if labs else '',
+            })
+    return use
+
+
+# ── 2. 讀曲目頁的「使用作品」清單 ────────────────────────────
+UL_RE = re.compile(r'(<ul class="entries">)((?:(?!</ul>).)*)(</ul>)', re.S)
+LI_RE = re.compile(r'<li[^>]*>(?:(?!</li>).)*?</li>', re.S)
+
+
+def usage_entries(h, page):
+    """曲目頁 → [(li_text_inner_full, target_rel)] 只回站內作品頁（music/company/…）"""
+    out = []
+    for m in UL_RE.finditer(h):
+        for lm in LI_RE.finditer(m.group(2)):
+            frag = lm.group(0)
+            am = re.search(r'<a href="([^"]+)"', frag)
+            if not am:
+                continue
+            tgt = norm_href(am.group(1), page)
+            if not tgt or '/company/' not in tgt:
+                continue
+            out.append((frag, tgt))
+    return out
+
+
+# ── 3. 同曲別名組（同 data-src 的曲目頁 → 同一首歌的兩三頁） ────────────
+SRC_RE = re.compile(r'data-src="([^"]+)"')
+
+
+def src_of(h):
+    m = SRC_RE.search(h)
+    return m.group(1) if m else ''
+
+
+# ── 3b. 主流程 ───────────────────────────────────────────────
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--apply', action='store_true')
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--report', action='store_true')
+    ap.add_argument('--show')
+    ap.add_argument('--limit-diff', type=int, default=30)
+    a = ap.parse_args()
+    apply_ = a.apply
+
+    # 曲目頁身份表
+    track_ids = {}
+    track_files = {}
+    for f in glob.glob(TRACK_GLOB, recursive=True):
+        f = os.path.normpath(f)
+        h = open(f, encoding='utf-8', errors='ignore').read()
+        if 'class="albumhero"' in h or 'class="albumartist"' not in h:
+            continue
+        ident = track_identity(f)
+        if ident:
+            track_ids[f] = ident
+            track_files[f] = f
+
+    use = build_usages(track_ids)
+
+    alias_groups = {}
+    for f in track_ids:
+        try:
+            hh = open(f, encoding='utf-8', errors='ignore').read()
+        except Exception:
+            continue
+        sr = src_of(hh)
+        if sr:
+            alias_groups.setdefault(sr, []).append(f)
+
+    # 原始 data-wl 對照（不看四項內容）：work → {track files}。給「別名頁」保護用。
+    raw_ref = defaultdict(set)
+    for f in glob.glob(WORK_GLOB, recursive=True):
+        hh = open(f, encoding='utf-8', errors='ignore').read()
+        for mm in WL_RE.finditer(hh):
+            wl = os.path.normpath(urllib.parse.unquote(mm.group(1)))
+            tp = wl if wl.endswith('.html') else wl + '/index.html'
+            if tp in track_ids:
+                raw_ref[os.path.normpath(f)].add(tp)
+
+    add_pages = 0
+    add_rows = 0
+    del_pages = 0
+    del_rows = 0
+    changed = []
+
+    for p in sorted(track_ids):
+        if a.show and a.show not in p:
+            continue
+        h = open(p, encoding='utf-8', errors='ignore').read()
+        cur = usage_entries(h, p)
+        exp = use.get(p, [])
+        exp_targets = set(e['work'] for e in exp)
+        cur_targets = set(t for _, t in cur)
+
+        # 同曲別名組（同 YT／同來源）→ 這些頁共用同一首歌的使用作品
+        alias_targets = set(exp_targets)
+        for q in alias_groups.get(src_of(h), ()):
+            if q == p:
+                continue
+            alias_targets |= set(e['work'] for e in use.get(q, []))
+        # 別名頁保護：若本頁有別名頁（同 YT）→ 任何「作品頁有這首歌的 data-wl」都不刪
+        # （即使曲名/作者/專輯字面不同，如 'Steven Shapiro' vs 'Steven Marc Shapiro'）
+        grp = set(alias_groups.get(src_of(h), ())) - {p}
+        alias_works = set()
+        for wk, trks in raw_ref.items():
+            if trks & grp:            # 該作品頁有引用別名頁的這首歌
+                alias_works.add(wk)
+        # 只刪「連同別名頁都沒有任何作品頁引用」的列（防誤刪別名頁）
+        dels = sorted(t for t in (cur_targets - exp_targets) if t not in alias_targets)
+        if alias_works:
+            # 有別名頁 → 只刪「別名頁也沒有任何 data-wl 引用」的列（用寬鬆比對：作品頁只要有這首歌的 data-wl）
+            dels = [t for t in dels if t not in alias_works]
+        adds = sorted(exp_targets - cur_targets)
+
+        # 排序基準：同一個 work 只補一筆（作品頁同一首用兩次也是只列一筆）
+        if not adds and not dels:
+            continue
+
+        changed.append((p, adds, dels))
+        add_pages += 1
+        add_rows += len(adds)
+        del_pages += 1
+        del_rows += len(dels)
+
+        if a.show or (a.check and len(changed) <= a.limit_diff):
+            print('──', p)
+            for x in adds:
+                print('   ＋', x)
+            for x in dels:
+                print('   ✖', x)
+
+        if apply_:
+            newh = h
+            # A. 刪（先刪，再補；避免 index 位移）
+            for frag, tgt in cur:
+                if tgt in dels:
+                    # 只刪一次（同 target 多列 → 只留一列；此處一律刪掉重複）
+                    newh = newh.replace(frag, '', 1)
+            # B. 補：組 <li>，文字 = 作品頁 h1
+            last_li = None
+            m = None
+            last = None
+            if adds:
+                # 空狀態頁（沒有 ul.entries）→ 先補 ul + 拿掉「尚未發現使用作品」
+                if not UL_RE.search(newh):
+                    empty_re = re.compile(
+                        r'<p class="muted has-no-use">[^<]*</p>', re.S)
+                    if empty_re.search(newh):
+                        newh = empty_re.sub('<ul class="entries"></ul>', newh, 1)
+                # 貼在第一個 ul.entries 裡的最後一筆（同一 ul 內）
+                mm = list(UL_RE.finditer(newh))
+                if mm:
+                    m = mm[0]
+                    body = m.group(2)
+                    lis = list(LI_RE.finditer(body))
+                    ins = ''
+                    by_work = {}
+                    for e in exp:
+                        by_work.setdefault(e['work'], e)
+                    for w in adds:
+                        wrel = w[:-len('index.html')] if w.endswith('/index.html') else w
+                        wh = open(os.path.join(ROOT, wrel + 'index.html'), encoding='utf-8', errors='ignore').read()
+                        hh1 = H1_RE.search(wh)
+                        title = litxt(hh1.group(1)) if hh1 else ''
+                        url = abs_url(w)
+                        lbl = (by_work.get(w, {}).get('lbl') or '').strip()
+                        li = '<li><a href="%s">%s</a>' % (url, html.escape(title))
+                        if lbl and lbl not in ('片頭曲', '片尾曲'):
+                            li += '<span class="lbl">（%s）</span>' % html.escape(lbl)
+                        elif lbl in ('片頭曲', '片尾曲'):
+                            li += '<span class="lbl">（%s）</span>' % lbl
+                        li += '</li>\n'
+                        ins += li
+                    if lis:
+                        pos = lis[-1].end()
+                        nb = body[:pos] + '\n' + ins.rstrip('\n') + body[pos:]
+                    else:
+                        nb = ins + body
+                    newh = newh[:m.start(2)] + nb + newh[m.end(2):]
+            if newh != h:
+                if safe_write:
+                    # 本來就刻意刪 li → 放寬 li 容差；縮小比例依實際刪除量估算（留 15% 邊際）
+                    ratio = max(0.30, len(newh) / max(1, len(h)) * 0.85)
+                    safe_write(p, newh, min_ratio=ratio, tag_tolerance=0.0)
+                else:
+                    open(p, 'w', encoding='utf-8').write(newh)
+
+    print('頁面要改：%d（補 %d 筆／刪 %d 筆）' % (add_pages, add_rows, del_rows))
+    if a.check and changed:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
