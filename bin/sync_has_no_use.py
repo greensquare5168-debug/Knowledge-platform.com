@@ -30,6 +30,17 @@ NO_USE = '<p class="muted has-no-use">（尚未發現使用作品）</p>'
 NO_USE_RE = re.compile(r'\s*(?:<li[^>]*class="[^"]*has-no-use[^"]*"[^>]*>\s*(.*?)</li>|<p[^>]*class="[^"]*has-no-use[^"]*"[^>]*>\s*(.*?)</p>)', re.S)
 
 
+def is_reissue_page(h):
+    """重複發行頁（2026-12-23 孝瓏：重複發行頁不顯示作品，原曲頁才要）
+    → 這類頁不掛「尚未發現使用作品」那行。判定：有「重複發行」註記，或承重用曲目頁但無使用列。"""
+    i = h.find('<h1>')
+    if i < 0:
+        return False
+    body = h[i:]
+    head = body.split('<ul class="entries">', 1)[0]
+    return ('重複發行' in head) or ('Sonoton Vanguard 版' in head) or ('本頁為' in head and '版' in head)
+
+
 def is_track_page(h):
     """曲目頁＝有 albumartist、沒有 albumhero（跟 sync_marks 同）"""
     return 'class="albumartist"' in h and 'class="albumhero"' not in h
@@ -72,6 +83,11 @@ def main():
         if not is_track_page(h):
             continue
         n_track += 1
+        if is_reissue_page(h):
+            # 重複發行頁：不顯示作品 → 有 has-no-use 就刪，不補
+            if 'has-no-use' in h:
+                need_del.append(p)
+            continue
         has_use = sync_marks.track_has_usage(h)
         if has_use:
             n_used += 1
