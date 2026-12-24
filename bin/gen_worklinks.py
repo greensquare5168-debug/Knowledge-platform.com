@@ -78,6 +78,12 @@ def main():
             lbl=max(rec['ls'].items(), key=lambda kv:(kv[1], 1 if kv[0]==pref else 0))[0]
         if not lbl and a: lbl='（%s）'%a
         name=rec['n'] or (h1+(' - '+ar if ar else ''))
+        # 2026-12-24 孝瓏：「大小寫沒跟曲目相同，加入同步器」
+        #   曲目頁 h1 是曲名大小寫的正本 → 作品頁寫法若只差大小寫，一律改用曲目頁寫法
+        if h1 and name:
+            head=name.split(' - ')[0].strip()
+            if head and head.lower()==h1.lower() and head!=h1:
+                name=h1+(' - '+ar if ar else '')
         out[tgt]=[w, name, lbl]
     # 2026-12-19 補：作品頁沒寫名稱（或 only 空）→ 用曲目頁 h1 + albumartist 當名稱
     for tgt,rec in info.items():
