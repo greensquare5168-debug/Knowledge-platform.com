@@ -30,7 +30,7 @@
 <script>
 (function(){
   var idx=null;
-  function load(){ if(idx) return Promise.resolve(idx); return fetch('../search-index.json?v=20261225b').then(r=>r.json()).then(d=>{idx=d;return d;}); }
+  function load(){ if(idx) return Promise.resolve(idx); return fetch('../search-index.json?v=20261225c').then(r=>r.json()).then(d=>{idx=d;return d;}); }
   function norm(s){ return (s||'').toLowerCase(); }
   function item(it){
     var li=document.createElement('li');
