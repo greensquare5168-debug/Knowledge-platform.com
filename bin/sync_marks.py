@@ -157,6 +157,11 @@ def main():
             albums.append(p)
         elif 'class="albumartist"' in h:
             tracks[p] = track_has_usage(h)
+        elif 'class="album-card"' in h and ('class="ytframe"' in h or 'class="srcframe"' in h):
+            # 2026-12-25 孝瓏：NSPS-CP01 這類曲目頁沒有 <div class="albumartist">（作者只寫在專輯頁 rnsub）
+            #   → 舊分類判成 other → 有使用作品也被打 ✕（Olympic Victory 被孝瓏抓到）
+            #   改補一條：album-card + ytframe/srcframe（沒有 albumhero）＝曲目頁
+            tracks[p] = track_has_usage(h)
         if 'albumlist' in h and not _is_brand_branch(p):
             lists.append(p)
 
@@ -177,6 +182,8 @@ def main():
             return 'album'
         if 'class="albumartist"' in h:
             return 'track'
+        if 'class="album-card"' in h and ('class="ytframe"' in h or 'class="srcframe"' in h):
+            return 'track'   # 2026-12-25：無 albumartist 的曲目頁（NSPS-CP01 等）
         if 'albumlist' in h:
             return 'list'
         return 'other'
