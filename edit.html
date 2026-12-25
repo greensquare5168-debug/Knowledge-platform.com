@@ -398,7 +398,7 @@ async function saveAlbumMark(trackRel, checked){
 let INDEX = null;
 async function loadIndex(){
   if (INDEX) return INDEX;
-  const r = await fetch(ROOT + 'search-index.json?v=20261225d');
+  const r = await fetch(ROOT + 'search-index.json?v=20261225e');
   INDEX = await r.json();
   return INDEX;
 }
