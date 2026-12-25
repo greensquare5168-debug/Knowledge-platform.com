@@ -55,6 +55,8 @@ python3 bin/sync_card_foot.py --apply | tail -2
 python3 bin/sync_card_badge.py --apply | tail -1
 # ④c0e 卡片「yt 點點點」徽章（專輯有 yt 也有其他來源 → ytbadge 加 more-src；孝瓏 2026-12-22 16:15）
 python3 bin/sync_card_more_src.py --apply | tail -1
+# ④c0f 卡片徽章同步（全YT→yt、YT+其他→yt點點點、全非YT→該站徽章；孝瓏 2026-12-25）
+python3 bin/sync_card_ytsync.py --apply | tail -1
 
 # ④c1 作品頁曲目列三件套（曲名-作者＋（編號 專輯名）＋↗；2026-12-19 孝瓏要求）
 python3 bin/gen_worklinks.py | tail -1
