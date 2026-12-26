@@ -154,6 +154,7 @@ TOKEN = re.compile(
     r'<div class="blankline"'
     r'|<li[^>]*class="[^"]*blankline[^"]*"'
     r'|<div class="unit[^>]*data-label="([^"]*)"'
+    r'|<span class="role">([^<]*)</span>'
     r'|data-wl="([^"]+)"'
 )
 
@@ -168,6 +169,9 @@ def section_map(h):
         if t.startswith('<div class="blankline"') or 'blankline' in t[:60]:
             sub = None
         elif m.group(1) is not None:
+            # .unit（大標）／.unit.sm（小標）都是段落標題：每個節目只用其中一種
+            # 例：原來如此食物的由來 → 小標「草莓＆大頭」「滷肉飯的由來」
+            # 例：YOYO童話世界 → 大標（故事名）＋小標（哥哥姐姐／動畫）
             lab = html.unescape(m.group(1)).strip()
             if lab in SUBTAIL_LABELS:
                 sub = lab
@@ -177,7 +181,13 @@ def section_map(h):
                 cur = lab
                 sub = None
         elif m.group(2) is not None:
-            wl = os.path.normpath(urllib.parse.unquote(m.group(2)))
+            # <span class="role">片頭曲／片尾曲</span>：原如此這類節目把小標寫成 .role
+            lab = html.unescape(m.group(2)).strip()
+            if lab:
+                cur = lab
+                sub = None
+        elif m.group(3) is not None:
+            wl = os.path.normpath(urllib.parse.unquote(m.group(3)))
             if cur is None:
                 continue
             lab = cur + ' ' + sub if sub else cur

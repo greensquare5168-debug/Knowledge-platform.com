@@ -74,6 +74,11 @@ python3 bin/sync_album_header.py --apply | tail -2
 # ④c5 小標前空行同步器（孝瓏 2026-12-22：小標上方要看得見的空行）
 python3 bin/sync_unit_blanklines.py --apply | tail -1
 
+# ④c6 使用作品段落標記同步器（作品頁 .unit 大標／.unit.sm 小標／span.role → 曲目頁括號；
+#      孝瓏 2026-12-26：Happy Outing 曲目頁第一集要標記「草莓＆大頭」。
+#      每個節目段落結構不同：有的大標＋小標（YOYO童話世界）、有的是單獨小標或單獨大標 → 一律照作品頁實際標題取。
+python3 bin/sync_usage_from_works.py --apply | tail -2
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
