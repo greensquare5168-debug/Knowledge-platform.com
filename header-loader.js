@@ -660,14 +660,27 @@
     + '#u4h .site-head.nav-open:not(#u4hx) .site-name{font-size:20px !important;font-weight:800 !important;line-height:1.35 !important;margin:0 !important;white-space:normal !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav{display:flex !important;order:9 !important;flex-wrap:wrap !important;flex-direction:column !important;align-items:stretch !important;width:100% !important;max-width:100% !important;flex:0 0 auto !important;margin:20px 0 0 !important;padding:0 !important;gap:0 !important;border:0 !important;background:transparent !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn,#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp{display:flex !important;align-items:center !important;justify-content:flex-start !important;width:100% !important;box-sizing:border-box !important;padding:20px 2px !important;margin:0 !important;font-size:18px !important;font-weight:500 !important;color:#111 !important;background:transparent !important;border:0 !important;border-bottom:1px solid #eaeaea !important;border-radius:0 !important;text-align:left !important;box-shadow:none !important;line-height:1.3 !important}'
-    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brand{font-size:18px !important;font-weight:500 !important;color:#111 !important;padding:0 !important;margin:0 !important;display:inline !important}'
-    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmore{color:#111 !important;font-size:16px !important;margin-left:10px !important;background:transparent !important;border:0 !important;padding:0 !important}'
-    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp{flex-wrap:wrap !important;align-items:center !important;justify-content:flex-start !important}'
-    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu{position:static !important;display:none !important;width:100% !important;flex:0 0 100% !important;margin:0 !important;padding:0 !important;border:0 !important;box-shadow:none !important;background:transparent !important}'
+    /* 2026-12-26 21:1x【孝瓏手機選單】「圖書館音樂研究所」整列高的跟別的不同（42px vs 64px 其餘列）
+       → 真因 .brandgrp 是 flex，內含 brandmenu（display:none 但 flex 項目沒有高度 0 → 撐壞高度計算）
+       及 .brand 舊規則 display:inline !important（flex 子項的 inline；盒高跟其它列不一致）。
+       修：.brandgrp 改 flex-wrap:nowrap（去掉 v20261226c 的 wrap）；.brand 用 display:block（flex 子項）；
+       .brandmenu 也放 flex 0 0 auto（開時才佔位）→ 對照其它 navbtn 同一 padding/border 高度。 */
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brand{display:block !important;font-size:18px !important;font-weight:500 !important;color:#111 !important;padding:0 !important;margin:0 !important;line-height:1.3 !important;height:auto !important;min-height:0 !important;max-height:none !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmore{color:#111 !important;font-size:16px !important;margin:0 0 0 10px !important;background:transparent !important;border:0 !important;padding:0 !important;line-height:1.3 !important;display:inline-flex !important;align-items:center !important;flex:0 0 auto !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp{flex-wrap:nowrap !important;align-items:center !important;justify-content:flex-start !important;height:auto !important;min-height:0 !important}'
+        /* 2026-12-26 21:3x【孝瓏手機選單展開】子選單（音樂圖書館／使用公司）跑到右半邊、跟父項不同行
+       → brandgrp 改 nowrap 後 flex 0 0 100% 的 brandmenu 被擠在同一行右側
+       修：展開時 brandgrp 允許換行（wrap），brandmenu 換行到下面獨占一行、左對齊不縮排 */
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp:has(.brandmenu:not([hidden])){flex-wrap:wrap !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu{position:static !important;display:none !important;width:100% !important;flex:0 0 100% !important;margin:0 !important;padding:0 !important;border:0 !important;box-shadow:none !important;background:transparent !important;text-align:left !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu:not([hidden]){display:block !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu a{padding:16px 14px !important;font-size:16px !important;color:#333 !important;border-bottom:1px solid #f1f1f1 !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav.navgrp{width:100% !important;max-width:100% !important;flex:0 0 auto !important;margin:0 !important;padding-top:0 !important;flex-direction:column !important;align-items:stretch !important;border-top:0 !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .navsep{display:none !important}'
+    /* 2026-12-26 21:2x【孝瓏手機選單】語言學習區/最早的起源/自然大探索 三列只有 42px，圖書館列與登入/註冊 64px
+       → 舊規則 .site-head .head-row > nav.topnav:not(.navgrp) .navbtn{height:42px !important} 壓過 nav-open 的 padding
+       修：nav-open 時全部 navbtn 一律 height:auto（由 padding 20px+文字決定＝與登入/註冊一致 64px） */
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn,#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp{height:auto !important;min-height:0 !important;max-height:none !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn:hover,#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn:active{color:#0f766e !important;font-weight:500 !important}'
     /* 底部帳號區：已登入才顯示（用 .nav-open .authchip） */
     + '#u4h .site-head.nav-open:not(#u4hx) .authchip{width:100% !important;display:block !important;margin:0 !important;padding:0 !important;border-top:1px solid #e5e5e5 !important;border-bottom:0 !important}'
