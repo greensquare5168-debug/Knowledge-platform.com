@@ -1581,9 +1581,9 @@ body[data-show^="原來如此食物的由來"] .entries li.r-outro>.role{
   line-height:1.9 !important;
   color:#2b3648 !important;
   margin:0 0 2px !important;
-  padding:2px 0 8px !important;
+  padding:2px 0 2px !important;
   border:0 !important;
-  border-bottom:2px solid #8fa3bd !important;
+  border-bottom:none !important;
   border-radius:0 !important;
   background:none !important;
   height:auto !important;
