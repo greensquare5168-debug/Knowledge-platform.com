@@ -119,7 +119,7 @@
       /* 手機版（≤860px）：知識平台網＋圖書館音樂研究所 ▾ 同一行，漢堡留在最右不換行 */
       '@media(max-width:860px){#u4h .site-head .head-row{flex-wrap:nowrap !important;gap:0 !important;padding:12px 0 !important}#u4h .site-head .head-row>div{flex:1 1 auto !important;min-width:0 !important;flex-wrap:nowrap !important;flex-direction:row !important;justify-content:flex-start !important}#u4h .site-head .head-row .site-name{font-size:15px !important;margin:0 8px 0 0 !important}#u4h .site-head .head-row>div>a.brand{font-size:13px !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important;max-width:150px !important}#u4h .site-head .navtoggle{display:inline-block !important;position:static !important;left:auto !important;top:auto !important;width:auto !important;height:auto !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;margin-left:0 !important;flex:0 0 auto !important;order:2 !important;margin-left:auto !important;font-size:20px !important;padding:4px 8px !important}#u4h .site-head .topnav{order:9 !important}}',
       '.sidebtns{display:none !important}',
-      '@media(max-width:860px){#u4h .site-head .navtoggle{display:inline-block !important;order:2 !important}#u4h .site-head .head-row{flex-wrap:wrap !important}#u4h header.site-head .head-row nav.topnav .brandgrp{display:flex !important;align-items:center !important;justify-content:flex-start !important;width:100% !important;padding:10px 12px !important;border-radius:9px !important}#u4h header.site-head .head-row nav.topnav .brandgrp .brandmenu{position:static !important;width:auto !important;margin-top:6px !important;box-shadow:none !important;border:0 !important;padding:6px 0 !important}#u4h .site-head .topnav{display:none !important;width:100% !important;flex-direction:column !important;align-items:stretch !important;gap:2px !important;padding:8px 0 0 !important}#u4h .site-head.nav-open .topnav{display:flex !important}#u4h .site-head .navgrp{margin-left:0 !important;width:100% !important;flex-direction:row !important;padding-top:6px !important;border-top:1px solid #eef2f6 !important;margin-top:6px !important}#u4h .site-head .navbtn{padding:10px 12px !important}}'
+      '@media(max-width:860px){#u4h .site-head .navtoggle{display:inline-block !important;order:2 !important}#u4h .site-head .head-row{flex-wrap:wrap !important}#u4h header.site-head .head-row nav.topnav .brandgrp{display:flex !important;align-items:center !important;justify-content:flex-start !important;width:100% !important;padding:10px 12px !important;border-radius:9px !important}#u4h header.site-head .head-row nav.topnav .brandgrp .brandmenu{position:static !important;width:auto !important;margin-top:6px !important;box-shadow:none !important;border:0 !important;padding:6px 0 !important}#u4h .site-head .topnav{display:none !important;width:100% !important;flex-direction:column !important;align-items:stretch !important;gap:2px !important;padding:8px 0 0 !important}#u4h .site-head.nav-open:not(#u4hx) .topnav{display:flex !important}#u4h .site-head .navgrp{margin-left:0 !important;width:100% !important;flex-direction:row !important;padding-top:6px !important;border-top:1px solid #eef2f6 !important;margin-top:6px !important}#u4h .site-head .navbtn{padding:10px 12px !important}}'
     ]; 
     try{
       css.appendChild(document.createTextNode(''));
@@ -224,6 +224,7 @@
         tg.addEventListener('click', function(e){
           e.preventDefault(); e.stopPropagation();
           hdr.classList.toggle('nav-open');
+          document.documentElement.style.overflow = hdr.classList.contains('nav-open') ? 'hidden' : '';
         });
         document.addEventListener('click', function(e){
           if(!hdr.contains(e.target)) hdr.classList.remove('nav-open');
@@ -635,4 +636,64 @@
       try{ document.dispatchEvent(new CustomEvent('u4h:ready')); }catch(e){}
     })
     .catch(function(){});
+})();
+
+/* ================= 2026-12-26 v20261226c 手機版漢堡選單改版（孝瓏：參考 LIS 全螢幕選單）
+   全白滿版；頂部列（站名在左、✕ 關閉鈕在右）；選單項目大字＋底線分隔；已登入時底部顯示 姓名/Email/個人資料/登出 */
+(function(){
+  var HV2 = '20261226c';
+  function css2(){
+    var s2=document.createElement('style'); s2.id='u4h-menu2';
+    s2.textContent = ''
+    + '@media(max-width:860px){'
+    + '#u4h .site-head .navtoggle{font-size:0 !important;width:38px !important;height:38px !important;position:relative !important;padding:0 !important;margin-left:auto !important;order:2 !important}'
+    + '#u4h .site-head .navtoggle::before{content:"";position:absolute;left:9px;top:9px;width:20px;height:20px;background:'
+    +   'linear-gradient(#111,#111) 0 3px/20px 2px no-repeat,'
+    +   'linear-gradient(#111,#111) 0 9px/20px 2px no-repeat,'
+    +   'linear-gradient(#111,#111) 0 15px/20px 2px no-repeat}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .navtoggle::before{left:8px;top:18px;width:24px;height:2px;background:#0f766e !important;transform:rotate(45deg)}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .navtoggle::after{content:"";position:absolute;left:8px;top:18px;width:24px;height:2px;background:#0f766e;transform:rotate(-45deg)}'
+    + '#u4h .site-head.nav-open:not(#u4hx){position:fixed !important;top:0 !important;left:0 !important;right:0 !important;bottom:0 !important;height:100vh !important;overflow-y:auto !important;background:#fff !important;z-index:99999 !important;padding:0 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx)>.wrap{width:100% !important;max-width:none !important;padding:18px 20px 40px !important;margin:0 !important;box-sizing:border-box !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .head-row{flex-wrap:wrap !important;flex-direction:column !important;align-items:stretch !important;gap:0 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .head-row>div{display:flex !important;flex-direction:row !important;width:100% !important;max-width:100% !important;flex:0 0 auto !important;justify-content:space-between !important;align-items:center !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .site-name{font-size:20px !important;font-weight:800 !important;line-height:1.35 !important;margin:0 !important;white-space:normal !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav{display:flex !important;order:9 !important;flex-wrap:wrap !important;flex-direction:column !important;align-items:stretch !important;width:100% !important;max-width:100% !important;flex:0 0 auto !important;margin:20px 0 0 !important;padding:0 !important;gap:0 !important;border:0 !important;background:transparent !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn,#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp{display:flex !important;align-items:center !important;justify-content:flex-start !important;width:100% !important;box-sizing:border-box !important;padding:20px 2px !important;margin:0 !important;font-size:18px !important;font-weight:500 !important;color:#111 !important;background:transparent !important;border:0 !important;border-bottom:1px solid #eaeaea !important;border-radius:0 !important;text-align:left !important;box-shadow:none !important;line-height:1.3 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brand{font-size:18px !important;font-weight:500 !important;color:#111 !important;padding:0 !important;margin:0 !important;display:inline !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmore{color:#111 !important;font-size:16px !important;margin-left:10px !important;background:transparent !important;border:0 !important;padding:0 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp{flex-wrap:wrap !important;align-items:center !important;justify-content:flex-start !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu{position:static !important;display:none !important;width:100% !important;flex:0 0 100% !important;margin:0 !important;padding:0 !important;border:0 !important;box-shadow:none !important;background:transparent !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu:not([hidden]){display:block !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu a{padding:16px 14px !important;font-size:16px !important;color:#333 !important;border-bottom:1px solid #f1f1f1 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav.navgrp{width:100% !important;max-width:100% !important;flex:0 0 auto !important;margin-left:0 !important;margin-top:36px !important;padding-top:0 !important;flex-direction:column !important;align-items:stretch !important;border-top:1px solid #e5e5e5 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .navsep{display:none !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn:hover,#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn:active{color:#0f766e !important;font-weight:500 !important}'
+    /* 底部帳號區：已登入才顯示（用 .nav-open .authchip） */
+    + '#u4h .site-head.nav-open:not(#u4hx) .authchip{width:100% !important;display:block !important;margin:0 !important;padding:0 !important;border-top:1px solid #e5e5e5 !important;border-bottom:0 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .authchip .userbtn{display:none !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .authchip .usermenu{display:block !important;position:static !important;width:100% !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding:0 !important;margin:0 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .authchip .usermenu .u4m-name{display:block !important;font-size:17px !important;font-weight:700 !important;color:#111 !important;padding:20px 2px 4px !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .authchip .usermenu .u4m-mail{display:block !important;font-size:15px !important;color:#757575 !important;padding:0 2px 6px !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .authchip .usermenu a{padding:18px 2px !important;font-size:17px !important;font-weight:400 !important;color:#111 !important;border-bottom:1px solid #f1f1f1 !important}'
+    + '}';
+    document.head.appendChild(s2);
+  }
+  try{ css2(); }catch(e){}
+  /* 已登入 → 底部使用者區補 姓名 / Email 兩行（Usermenu 由 header-loader 原邏輯產生） */
+  function fillUser(){
+    var hdr=document.getElementById('u4h') && document.getElementById('u4h').querySelector('header');
+    if(!hdr) return;
+    var chip=hdr.querySelector('.authchip.user'); if(!chip) return;
+    var menu=chip.querySelector('.usermenu'); if(!menu) return;
+    if(menu.querySelector('.u4m-name')) return;
+    var nm=(chip.querySelector('.uname')||{textContent:''}).textContent||'';
+    var mail='';
+    try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i)||''; if(k.indexOf('sb-')===0){ var o=JSON.parse(localStorage.getItem(k)||'null'); var u=o&&(o.user||(o.currentSession&&o.currentSession.user)); if(u&&u.email){ mail=u.email; break; } } } }catch(e){}
+    var d1=document.createElement('span'); d1.className='u4m-name'; d1.textContent=nm;
+    var d2=document.createElement('span'); d2.className='u4m-mail'; d2.textContent=mail;
+    menu.insertBefore(d2, menu.firstChild);
+    menu.insertBefore(d1, menu.firstChild);
+  }
+  [400,1500,3000].forEach(function(t){ setTimeout(fillUser,t); });
 })();
