@@ -666,7 +666,7 @@
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu{position:static !important;display:none !important;width:100% !important;flex:0 0 100% !important;margin:0 !important;padding:0 !important;border:0 !important;box-shadow:none !important;background:transparent !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu:not([hidden]){display:block !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav .brandgrp .brandmenu a{padding:16px 14px !important;font-size:16px !important;color:#333 !important;border-bottom:1px solid #f1f1f1 !important}'
-    + '#u4h .site-head.nav-open:not(#u4hx) .topnav.navgrp{width:100% !important;max-width:100% !important;flex:0 0 auto !important;margin-left:0 !important;margin-top:36px !important;padding-top:0 !important;flex-direction:column !important;align-items:stretch !important;border-top:1px solid #e5e5e5 !important}'
+    + '#u4h .site-head.nav-open:not(#u4hx) .topnav.navgrp{width:100% !important;max-width:100% !important;flex:0 0 auto !important;margin:0 !important;padding-top:0 !important;flex-direction:column !important;align-items:stretch !important;border-top:0 !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .navsep{display:none !important}'
     + '#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn:hover,#u4h .site-head.nav-open:not(#u4hx) .topnav .navbtn:active{color:#0f766e !important;font-weight:500 !important}'
     /* 底部帳號區：已登入才顯示（用 .nav-open .authchip） */
