@@ -8665,3 +8665,55 @@ html body .album-card ul.entries > li > a.same:not(#v551z):not(#v551z):not(#v551
    但 role 列是被 v430c（409 個 :not）以 vertical-align:baseline 覆蓋 → 需要同前綴、更高權重（520 個 :not）壓過去。
    */
 html body .album-card ul.entries > li:has(> span.role) > a.same:not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z):not(#v552z){vertical-align:top !important;}
+
+
+/* ===== 2026-12-26 18:2x v554【孝瓏：手機版作品文字太長會出現點點點，要像 Word 一樣填滿一行再換行】
+症狀（孝瓏手機截圖）：390px 寬時，作品頁／曲目頁「使用作品」的綠色曲名連結被截成「…」。
+真因（Playwright 390px 實測，線上站）：
+  1. style.css line 6289（2026-12-14 曲目列版面正本）把 `ul.entries > li > a:not(.same)` 寫成
+     display:inline-block + max-width:55% + height:24px + white-space:nowrap + overflow:hidden + text-overflow:ellipsis
+     → 任何比欄寬長的曲名都被切成「…」。
+  2. v499/v500/v501（602~702 個 :not）與 v502 家族（240~484 個 :not）的換行補丁只覆蓋
+     `li:has(> a.same)`（有 ↗ 的列）與 `li.r-intro / li.r-outro`，且 r-intro/r-outro 那批只打開 nowrap，
+     沒設 overflow:visible / text-overflow:clip → 曲目頁片頭曲仍在 ellipsis（實測 8 列裁切）。
+  3. 沒有 a.same 的普通列（Cartoony 39 列、Just-In-Time 17 列、Benesse 200909 等）完全沒被救到（實測 37/14 列裁切）。
+修法：檔尾加這條（同前綴 + 15 個 :not 壓權重）——把 a:not(.same) 改回 inline、放開寬高與裁切，
+      換行沿用 v537 定案（white-space:normal + word-break:normal + line-break:normal + overflow-wrap:anywhere
+      ＝ 中文逐字填滿才換行、英文在空格斷行、超長單字才拆），max-width:none 讓 a 與後面的（編號 專輯名）
+      自然連續流動、li 高度由內容決定。
+實測（390px，4 頁）：裁切 0 列；li 高度 24→48/72/96；括號不再被擠到下一行單獨一行；無文字重疊。
+權重：15 個 :not(#v554z)。 */
+html body .album-card ul.entries > li > a:not(.same):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z):not(#v554z){
+  display:inline !important;
+  max-width:none !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  vertical-align:baseline !important;
+  word-break:normal !important;
+  line-break:normal !important;
+  overflow-wrap:anywhere !important;
+}
+/* v554 END */
+
+/* v554b（同上孝瓏 2026-12-26 手機版）：li 內的 span.role（「標題／片頭曲／片尾曲」小標）
+   舊規則是 inline-block/block + 24px 高 + nowrap/ellipsis；在手機寬度下若小標文字長會被切。
+   改 block + 高度 auto + 自然折行（同 v554 的 word-break 規則），權重 20 個 :not。 */
+html body .album-card ul.entries > li > span.role:not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b):not(#v554b){
+  display:block !important;
+  width:auto !important;
+  max-width:100% !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+  white-space:normal !important;
+  overflow:visible !important;
+  text-overflow:clip !important;
+  word-break:normal !important;
+  line-break:normal !important;
+  overflow-wrap:anywhere !important;
+}
+/* v554b END */
