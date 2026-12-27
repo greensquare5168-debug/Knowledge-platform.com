@@ -1,0 +1,5 @@
+{
+  "_note": "曲目頁合併對照：舊曲目頁 → 新曲目頁（孝瓏指定合併時填）。同步器（sync_usage_from_works / worklinks / 索引）一律視舊頁為新頁的別名，作品頁的 data-wl 統一指向新頁。",
+  "music/library/MAT/223/Sneaky-Suburbia": "music/library/MAT/223/Sneaky-Combo",
+  "music/library/MAT/223/Sneaky-Mambo": "music/library/MAT/223/Sneaky-Combo"
+}

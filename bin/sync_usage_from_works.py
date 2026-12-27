@@ -37,6 +37,7 @@
 import argparse
 import glob
 import html
+import json
 import os
 import re
 import sys
@@ -55,6 +56,27 @@ LIB = 'music'
 SITE_HOST = '/Knowledge-platform.com/'
 WORK_GLOB = os.path.join(LIB, 'company', '**', 'index.html')
 TRACK_GLOB = os.path.join(LIB, 'library', '**', 'index.html')
+
+# 曲目頁合併對照（孝瓏指定合併，例 2026-12-27 Sneaky Suburbia／Mambo → Sneaky Combo）
+# 舊曲目頁已下架；作品頁若還留著舊 data-wl → 一律視同新曲目頁（避免同步器把舊頁復活）
+_TRACK_ALIAS = {}
+try:
+    _alias_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'track_alias.json')
+    if os.path.isfile(_alias_path):
+        _raw = json.load(open(_alias_path, encoding='utf-8'))
+        _TRACK_ALIAS = {k: v for k, v in _raw.items() if not k.startswith('_')}
+except Exception:
+    _TRACK_ALIAS = {}
+
+
+def canon_track(tp):
+    """舊曲目頁路徑 → 合併後的新曲目頁路徑"""
+    p = os.path.normpath(tp)
+    seen = set()
+    while p in _TRACK_ALIAS and p not in seen:
+        seen.add(p)
+        p = os.path.normpath(_TRACK_ALIAS[p])
+    return p
 
 WL_RE = re.compile(r'data-wl="([^"]+)"')
 WLNAME_RE = re.compile(
@@ -326,6 +348,7 @@ def build_usages(track_ids):
         for m in WLNAME_RE.finditer(h):
             wl = os.path.normpath(urllib.parse.unquote(m.group(1)))
             tp = wl if wl.endswith('.html') else wl + '/index.html'
+            tp = canon_track(tp)
             ident = track_ids.get(tp)
             if not ident:
                 continue
@@ -459,6 +482,7 @@ def main():
         for mm in WL_RE.finditer(hh):
             wl = os.path.normpath(urllib.parse.unquote(mm.group(1)))
             tp = wl if wl.endswith('.html') else wl + '/index.html'
+            tp = canon_track(tp)
             if tp in track_ids:
                 raw_ref[os.path.normpath(f)].add(tp)
 
