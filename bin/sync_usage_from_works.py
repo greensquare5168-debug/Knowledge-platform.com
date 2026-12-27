@@ -182,15 +182,35 @@ def section_map(h):
     active = False
     # 只有「巧連智 知識閱讀本 CD」那群頁（小標後空行仍算同單元）→ 空行不重置
     is_benesse = '知識閱讀本CD' in h
+    # 2026-12-27 孝瓏：「Sidekick 曲目頁…巧連智中年級版 2016年11月號 作文探險隊CD
+    #   來寫日記吧！要標記來寫日記吧！，雖然標題包含，但是裡面有很多曲目」
+    #   → 作文探險隊 CD 頁每集的「第 1 段」＝該集主題（標題也寫了），但它跟其他 7、8
+    #     段並列在同一頁 → 曲目還是要標段落名（不能因為標題含了就省掉）。
+    #   → 這群頁的第 1 個 unit（標題含該單元名）→ 空行後仍維持激活直到下一個 unit。
+    #   （其餘段落照原規則：空行後＝普通段落不標）
+    first_unit_keep = False
+    if '作文探險隊CD' in h:
+        mm0 = UNIT_RE.search(h)
+        if mm0:
+            hh1 = H1_RE.search(h)
+            title0 = litxt(hh1.group(1)) if hh1 else ''
+            lab0 = re.sub(r'^\d+\s*', '', html.unescape(mm0.group(1)).strip()).strip()
+            if lab0 and lab0 in html.unescape(title0):
+                first_unit_keep = True
+    seen_first = False
+    in_first = False
+    first_label = ''
     for m in TOKEN.finditer(h):
         t = m.group(0)
+        # 第一段（作文探險隊 CD 的主題段）→ 空行不重置 active（只管到第 2 個 unit 出現）
+        keep_first = in_first
         if t.startswith('<div class="blankline"'):
             sub = None
-            active = False
+            active = True if keep_first else False
         elif m.group(1) is not None:
             if BLANKLI_RE.search(m.group(1)):
                 sub = None
-                active = False
+                active = True if keep_first else False
         elif m.group(3) is not None:
             lab = html.unescape(m.group(3)).strip()
             if lab in SUBTAIL_LABELS:
@@ -201,9 +221,24 @@ def section_map(h):
                 active = False
             elif lab and lab not in SKIP_LABELS:
                 # 段落標題一律是新段落（含小標：料理甜甜圈「開場」→「材料」→「美味開動」）
-                cur = lab
-                sub = None
-                active = True
+                # 2026-12-27：「標題」是曲目列註記（.unit data-label="標題"）
+                #   → 不是段落標題，忽略、不動目前段落（與 <span class=role>標題</span> 一致）
+                if lab in ROLE_SKIP:
+                    pass
+                else:
+                    cur = lab
+                    sub = None
+                    active = True
+                    if first_unit_keep:
+                        # 第 1 個 unit 之後就關掉 keep_first；第 1 個 unit 本身設 in_first
+                        # 2026-12-27：`<div class="unit sm" data-label="標題">` 是註記不是段落（上面已 pass）
+                        if seen_first:
+                            in_first = False
+                            seen_first = False   # 之後任何 unit 都不要再打開
+                        else:
+                            seen_first = True
+                            in_first = True
+                            first_label = lab
         elif m.group(4) is not None:
             lab = html.unescape(m.group(4)).strip()
             # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
@@ -215,7 +250,12 @@ def section_map(h):
             wl = os.path.normpath(urllib.parse.unquote(m.group(5)))
             if cur is None or not active:
                 continue
-            lab = cur + ' ' + sub if sub else cur
+            # 2026-12-27：作文探險隊 CD 的第 1 段（＝含片頭曲的那段）→ 標記寫段落名
+            # （不寫「片頭曲」；片頭曲只在整集共用時才寫，如片尾曲那種）
+            if in_first and first_label and cur in ('片頭曲',):
+                lab = first_label
+            else:
+                lab = cur + ' ' + sub if sub else cur
             out.setdefault(wl, []).append(lab)
     return out
 
