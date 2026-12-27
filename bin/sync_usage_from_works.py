@@ -461,7 +461,8 @@ def section_map(h, path=''):
         #   At Play 和 Let's Groove 曲目頁標記也要改成『手工麵線』」
         #   → 嘻遊記 S15/EP13：只有「手工麵線」段落標記（At Play／Let's Groove），
         #     其他（片頭曲、空行後普通段落 = Turn On To／Baby Bossa／Breakfast Party）不標
-        return {k: (['手工麵線'] if lab == '手工麵線' else []) for k, labs in out.items() for lab in [labs[0] if labs else '']}
+        # 2026-12-27 16:49 孝瓏：「Tommy Tortoise 和 Cat And Mouse 曲目頁要標記『青草巷』」
+        return {k: ([lab] if lab in ('手工麵線', '青草巷') else []) for k, labs in out.items() for lab in [labs[0] if labs else '']}
     return out
 
 
