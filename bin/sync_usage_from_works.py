@@ -462,7 +462,9 @@ def section_map(h, path=''):
         #   → 嘻遊記 S15/EP13：只有「手工麵線」段落標記（At Play／Let's Groove），
         #     其他（片頭曲、空行後普通段落 = Turn On To／Baby Bossa／Breakfast Party）不標
         # 2026-12-27 16:49 孝瓏：「Tommy Tortoise 和 Cat And Mouse 曲目頁要標記『青草巷』」
-        return {k: ([lab] if lab in ('手工麵線', '青草巷') else []) for k, labs in out.items() for lab in [labs[0] if labs else '']}
+        # 2026-12-27 18:05 孝瓏：「Mambo Jive 曲目頁 YOYO嘻遊記 第15季 第13集 沒標記下段預告」
+        #   → 下段預告 也列入 EP13 白名單（EP13 的其他段落仍不標）
+        return {k: ([lab] if lab in ('手工麵線', '青草巷', '下段預告') else []) for k, labs in out.items() for lab in [labs[0] if labs else '']}
     return out
 
 
