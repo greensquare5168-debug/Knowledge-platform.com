@@ -172,6 +172,8 @@ def strip_lbl(s):
 UNIT_RE = re.compile(r'<div class="unit[^>]*data-label="([^"]*)"')
 SKIP_LABELS = ('哥哥姐姐', '廣告後片段', '動畫')
 SUBTAIL_LABELS = ('哥哥姐姐', '動畫')
+# 2026-12-27 20:39 孝瓏：「『下段預告』不需要，因為它是整集的」→ FUN輕鬆 集數頁不標「下段預告」
+# （不再把它當 SUBTAIL；也不列 FUN_EASY_DROP_BIG──它是普通段，只要不標就好）
 TOKEN = re.compile(
     r'<div class="blankline"'
     r'|<li(\s[^>]*)?>'
@@ -350,6 +352,9 @@ def section_map(h, path=''):
     #     ③ 片尾曲（.unit.sm）→ 只寫自己（不吃大標）
     #     ④ 空行後的普通段落 → 照原規則不標
     is_fun_easy = ('/YOYO-Fun-Easy/' in _korasho) or ('/Black-Banana-Fun-Easy/' in _korasho)
+    # 2026-12-27 20:39 孝瓏：「『下段預告』不需要，因為它是整集的」
+    #   → FUN輕鬆 集的「下段預告」（整集共用）不寫段落標記（不 active），也不吃大標
+    FUN_EASY_DROP_BIG = ('下段預告',)
     FUN_EASY_NO_BIG = ('片尾曲', '片頭曲')
     # 2026-12-27 15:10 孝瓏：「引導和主畫面也是整個遊戲的，跟大過關畫面一樣」
     #   → 大標叫「引導」「主畫面」時也不吃前面的段落（只寫自己的名字）
@@ -395,7 +400,13 @@ def section_map(h, path=''):
                 #   ⚠️ 只認 Korasho-Disc 路徑，不外擴到其他巧連智頁。
                 if is_fun_easy and m.group(2) is not None:
                     is_big = 'sm' not in (m.group(2) or '')
-                    if is_big:
+                    if lab in FUN_EASY_DROP_BIG:
+                        # 下段預告（整集共用）→ 不標記
+                        cur = None
+                        sub = None
+                        active = False
+                        last_lab = ''
+                    elif is_big:
                         big = None if lab in FUN_EASY_NO_BIG else lab
                         cur = lab
                         sub = None
@@ -466,6 +477,13 @@ def section_map(h, path=''):
             lab = html.unescape(m.group(4)).strip()
             # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
             # （例外：shape 圖像單元頁的 <span class="role">標題</span> 是段落標題）
+            if lab == '下段預告' and is_fun_easy:
+                # 2026-12-27 20:39 孝瓏：「『下段預告』不需要，因為它是整集的」
+                #   → FUN輕鬆 集數頁的 <span class="role">下段預告</span> 不當段落標題（此歌不標）
+                cur = None
+                sub = None
+                active = False
+                continue
             if lab and (lab not in ROLE_SKIP or ((shape_page or wow_page) and lab == '標題')
                         or (tidatu_page and lab == '說明')):
                 cur = lab
