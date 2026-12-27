@@ -180,7 +180,7 @@ TOKEN = re.compile(
     r'|data-wl="([^"]+)"'
 )
 
-BLANKLI_RE = re.compile(r'class="[^"]*blankline')
+BLANKLI_RE = re.compile(r'class="[^"]*(?:blankline|sep)')
 ROLE_SKIP = ('標題', '回來')
 
 # 2026-12-27 13:37 孝瓏：「Duckling March 大和 優子曲目頁 YOYO點點名 WOW(1) 要標記標題，
@@ -289,6 +289,12 @@ def section_map(h, path=''):
     is_benesse = 'Benesse成長版dvd' in _p
     # 圖像單元（shape）頁：<span class="role">標題</span> 當段落標題（僅限 shape 路徑）
     shape_page = is_shape_page(path)
+    # 2026-12-27 14:41 孝瓏：「wow信箱同步器，除了 Belly Laughs 曲目頁要標記標題，
+    #   Secret Agent 曲目頁要標記人物(香Q博士、美莓老師、瓜子教授、甜在心、O伊喔)，
+    #   其他空行後的曲目曲目頁只要顯示作品」
+    #   → WOW信箱集數頁（unit/WOW-Mailbox/）的 <span class="role">標題</span> 也要當段落標題
+    #     （那一列就是「標題曲」＝Belly Laughs）。其他作品頁的 span.role「標題」照舊忽略。
+    wow_page = bool(re.search(r'/unit/WOW-Mailbox/', (path or '').replace(os.sep, '/')))
     # 2026-12-27 12:34 孝瓏：「巧連智dvd加入同步器段落不需標記數字，另外這個同步器是巧連智dvd，
     #   不要與其他的干擾」→ 去數字只限巧連智（Benesse）頁；其他節目（YOYO點點名專輯等）
     #   標記維持原樣（含數字），不要被本次規則影響。
@@ -400,7 +406,7 @@ def section_map(h, path=''):
             lab = html.unescape(m.group(4)).strip()
             # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
             # （例外：shape 圖像單元頁的 <span class="role">標題</span> 是段落標題）
-            if lab and (lab not in ROLE_SKIP or (shape_page and lab == '標題')):
+            if lab and (lab not in ROLE_SKIP or ((shape_page or wow_page) and lab == '標題')):
                 cur = lab
                 sub = None
                 active = True

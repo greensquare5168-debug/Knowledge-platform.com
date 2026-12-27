@@ -8292,7 +8292,7 @@ html body .album-card ul.entries > li:has(> div.unit.sm) > div.unit.sm:not(#v512
 
 
 
-}
+
 
 /* 2026-12-21 21:8x v515（取代 v513：v513 的 height:24px 會裁掉標題列的第二行）
    小標框下方的間隙：v512（小標框 margin-bottom:0）＋ v511（li:has(> div.unit.sm) line-height 24）
