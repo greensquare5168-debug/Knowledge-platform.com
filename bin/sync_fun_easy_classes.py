@@ -8,7 +8,8 @@
   1. 小標（.unit.sm）：data-label 或文字結尾是「由來／啦啦隊」，或＝「廣告後片段」
      → class="unit sm"
   2. 大標（.unit）：開場單元名（小籠包VS漢堡包／小籠包與漢堡包、黑蕉急急問、黑蕉記者會、
-     黑蕉偵探社…、YOYO FUN一下…、黑蕉FUN一下、片尾曲 等）→ 保持 class="unit"
+     黑蕉偵探社…、YOYO FUN一下…、黑蕉FUN一下 等）→ 保持 class="unit"
+     （2026-12-27 20:10 孝瓏：「YOYO FUN輕鬆『片尾曲』標題要小標」→ 片尾曲（及片頭曲）改小標）
   3. 「回來」列（<li><span class="role">回來</span>…</li>）＋它前面那列空行標記 → 整列刪掉
      （連同 <li class="u4-pre-unit-blank"…> 佔位），不影響其他列
 用法：python3 bin/sync_fun_easy_classes.py [--apply] [--check]
@@ -23,7 +24,7 @@ from safe_html import safe_write
 SHOWS = ['music/company/YOYOTV/YOYO-Fun-Easy', 'music/company/YOYOTV/Black-Banana-Fun-Easy']
 UNIT_OPEN = re.compile(r'<div class="(unit(?: sm)?)"([^>]*)>')
 SM_SUFFIX = ('由來', '啦啦隊')
-SM_EXACT = ('廣告後片段',)
+SM_EXACT = ('廣告後片段', '片尾曲', '片頭曲')
 DROP_ROLES = ('回來',)
 
 
