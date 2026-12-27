@@ -42,19 +42,39 @@ def pages():
                 yield p
 
 
-def should_sm(label):
-    return label in SM_EXACT or label.endswith(SM_SUFFIX) or label.startswith(SM_INFIX)
+# 2026-12-27 21:30 孝瓏（黑蕉FUN輕鬆 EP09）：「『法式薄餅』和『潤餅』請改成小標，
+#   『法式薄餅』上方加入『小籠包與漢堡包』大標」
+#   → 食物的「口味名」本身（法式薄餅／潤餅…）也要是 .unit sm 小標
+#     （一般只有「…的由來／…啦啦隊」才是小標，這兩個是 XXvsYY 集的兩道菜名）
+#   → 用「該集標題 h1 的 XXvsYY」對應的兩個名稱來判定，避免全站亂掃
+SM_H1_SPLIT = True
+
+
+def _h1_aliases(html):
+    m = re.search(r'<h1>([^<]*)</h1>', html)
+    if not m:
+        return set()
+    t = m.group(1)
+    t = re.sub(r'^.*第\d+集\s*', '', t).strip()
+    parts = re.split(r'\s*vs\s*', t)
+    return {p.strip() for p in parts if p.strip()}
+
+
+def should_sm(label, aliases=()):
+    return (label in SM_EXACT or label.endswith(SM_SUFFIX) or label.startswith(SM_INFIX)
+            or label in aliases)
 
 
 def fix_units(html):
     n = 0
+    aliases = _h1_aliases(html) if SM_H1_SPLIT else set()
     def repl(m):
         nonlocal n
         cls, attrs = m.group(1), m.group(2)
         lm = re.search(r'data-label="([^"]*)"', attrs)
         if not lm:
             return m.group(0)
-        want = 'unit sm' if should_sm(lm.group(1)) else 'unit'
+        want = 'unit sm' if should_sm(lm.group(1), aliases) else 'unit'
         # 2026-12-27 20:46 孝瓏：「今天你想吃什麼」→ 小標（FUN輕鬆 EP02 新增加的小標，不是大標）
         if lm.group(1).startswith('今天你想吃什麼'):
             want = 'unit sm'
