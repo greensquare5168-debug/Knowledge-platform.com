@@ -222,8 +222,18 @@ def build_usages(track_ids):
                 tn, ar = text, ''
             h1, artist, album = ident
             # 四項比對（連結已由 data-wl 通過；曲名/作者/專題 lbl）
+            # 2026-12-27：作品頁常把「Serene Times No. 1」寫成「Serene Times」（省略編號）
+            #   → 允許「曲目頁標題 = 作品頁曲名 + 編號（No. N / N）」的寫法（只允許少了編號這一段）
             if norm_cmp(tn) != norm_cmp(h1):
-                continue
+                n1 = norm_cmp(h1)
+                n2 = norm_cmp(tn)
+                ok = False
+                if n1.startswith(n2) and len(n1) > len(n2):
+                    tail = n1[len(n2):]
+                    if re.fullmatch(r'(?:no)?\d+', tail):
+                        ok = True
+                if not ok:
+                    continue
             if norm_cmp(ar) != norm_cmp(artist):
                 continue
             if lbl_raw and norm_album(strip_lbl(lbl_raw)) != norm_album(album):
