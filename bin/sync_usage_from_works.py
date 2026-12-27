@@ -203,6 +203,8 @@ def is_shape_page(path=''):
 #   ⚠️ 認定範圍只看資料夾（Bighead-Little-Champion／YOYO-Little-Champion）——
 #     不能看內文「大頭小狀元」字樣：健康即時通頁的 CSS 註解也提到，會誤中。
 CHAMPION_WHITELIST = ('大頭', '香蕉哥哥', '人物', '香博士時間', '狀元小常識', '簡介')
+# 可樂球光碟小標例外：不成「大標＋小標」的（整個遊戲的畫面）
+KORASHO_NO_BIG = ('大過關畫面',)
 CHAMPION_PATH_RE = re.compile(r'(?:Bighead-Little-Champion|YOYO-Little-Champion)/')
 
 
@@ -308,6 +310,16 @@ def section_map(h, path=''):
             if lab0 and lab0 in html.unescape(title0):
                 first_unit_keep = True
     champion = is_champion_page(h, path)
+    # 2026-12-27 13:54 孝瓏：「可樂球光碟曲目頁標記是大標加小標，除了大過關畫面，
+    #   因為大過關畫面是整個遊戲的」
+    #   → 巧連智低年級版 可樂球光碟（Korasho-Disc）頁：
+    #      ① 標記＝大標＋小標（「森林ABC 遊戲3」）
+    #      ② 例外：「大過關畫面」小標不成段 → 只用自己的名字、不吃前面的大標
+    #      ⚠️ 只認 Korasho-Disc 路徑，不外擴到其他巧連智頁。
+    _korasho = (path or '').replace(os.sep, '/')
+    is_korasho = 'Korasho-Disc' in _korasho
+    big = None
+    last_lab = ''
     seen_first = False
     in_first = False
     first_label = ''
@@ -320,6 +332,8 @@ def section_map(h, path=''):
             sub = None
             active = True if keep_first else False
             blank_li_seen = False
+            if is_korasho:
+                last_lab = ''   # 空行切断「續小標」判斷
         elif m.group(1) is not None:
             if BLANKLI_RE.search(m.group(1)):
                 sub = None
@@ -338,10 +352,41 @@ def section_map(h, path=''):
                 active = False
             elif lab and lab not in SKIP_LABELS:
                 # 段落標題一律是新段落（含小標：料理甜甜圈「開場」→「材料」→「美味開動」）
-                cur = lab
-                sub = None
-                active = True
-                blank_li_seen = False
+                # 2026-12-27 13:54 孝瓏：「可樂球光碟曲目頁標記是大標加小標，除了大過關
+                #   畫面，因為大過關畫面是整個遊戲的」→ 巧連智低年級版 可樂球光碟頁：
+                #     ① 標記＝大標＋小標（「森林ABC 遊戲3」）
+                #     ② 例外：「大過關畫面」小標不成段 → 只用自己的名字、不吃前面的大標
+                #     ③ 續小標（命名跟上一首標記相同）→ 不重置，同一段繼續（空行不切段）
+                #   ⚠️ 只認 Korasho-Disc 路徑，不外擴到其他巧連智頁。
+                if is_korasho and m.group(2) is not None:
+                    is_big = 'sm' not in (m.group(2) or '')
+                    if is_big:
+                        big = lab
+                        cur = lab
+                        sub = None
+                        active = True
+                        last_lab = ''
+                        # 大標後到第一個空行前的曲目（還沒任何小標）→ 只寫大標名
+                        cur = lab
+                    elif not lab:
+                        cur = big
+                        active = True
+                    else:
+                        _klab = (lab if lab in KORASHO_NO_BIG
+                                 else ((big + ' ' + lab)
+                                       if (big and not lab.startswith(big)) else lab))
+                        if last_lab and _klab == last_lab:
+                            cur = last_lab          # 續小標 → 同一段繼續
+                        else:
+                            cur = _klab
+                        active = True
+                    sub = None
+                    blank_li_seen = False
+                else:
+                    cur = lab
+                    sub = None
+                    active = True
+                    blank_li_seen = False
                 if first_unit_keep:
                     # 第 1 個 unit 之後就關掉 keep_first；第 1 個 unit 本身設 in_first
                     if seen_first:
@@ -379,6 +424,7 @@ def section_map(h, path=''):
             if champion and not champion_ok(cur) and not keep_label_track(wl):
                 continue        # 大頭小狀元／YOYO小狀元：只有白名單段落／人物段才標段落名
             out.setdefault(wl, []).append(lab)
+            last_lab = lab
     return out
 
 
