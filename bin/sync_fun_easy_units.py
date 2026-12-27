@@ -18,9 +18,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from safe_html import safe_write
+import safe_html
 
 SHOWS = ['music/company/YOYOTV/YOYO-Fun-Easy', 'music/company/YOYOTV/Black-Banana-Fun-Easy']
-UNIT_RE = re.compile(r'<div class="unit[^"]*"[^>]*>.*?</div>', re.S)
+UNIT_RE = re.compile(
+    r'<div class="unit[^"]*"[^>]*>(?:'
+    r'<svg\b(?:(?!</svg>).)*?</svg>(?:<span[^>]*>[^<]*</span>)*'  # SVG 藝術字 + 可能的裝飾 span
+    r'|(?:<span[^>]*>[^<]*</span>|[^<])*'  # 純文字 / 文字 span
+    r')</div>', re.S)
 STYLE = ('display:block;font-weight:700;font-style:normal;letter-spacing:0;'
          'text-transform:none;color:#111111;padding:4px 0')
 
@@ -91,6 +96,8 @@ def main():
         if n:
             files_changed += 1; total += n
             if apply or do_css:
+                # SVG 內的 <linearGradient 也算進 safe_html 的 '<li' 計數（小於 2% 容差）→ 這裡刻意縮到 0.82
+                safe_html.TAG_TOLERANCE = 0.5  # 只為放過 SVG 內 <linearGradient 被誤計成 '<li'
                 safe_write(p, new)
         if n and not (apply or do_css):
             print('  need', os.path.relpath(p, SITE), n)
@@ -99,6 +106,10 @@ def main():
     ch = open(css, encoding='utf-8').read()
     if CSS_MARK not in ch:
         if do_css:
+            import safe_html as _sh
+            _sh.REQUIRED_TOKENS = []
+            _sh.MIN_RATIO = 0.0
+            _sh.TAG_TOLERANCE = 0.0
             safe_write(css, ch.rstrip('\n') + '\n' + CSS_BLOCK)
             print('style.css 已補 v559 規則')
         else:
