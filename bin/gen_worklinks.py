@@ -96,6 +96,27 @@ def main():
         m=H1.search(h); h1=T(m.group(1)) if m else ''
         m=ART.search(h); ar=T(m.group(1)) if m else ''
         if h1: v[1]=h1+(' - '+ar if ar else '')
+    # 2026-12-27 孝瓏：「食物由來 EP01 的 Sneaky Combo 沒連上」→ 根因：作品頁那列還沒有 ↗ 同曲時，
+    #   gen_worklinks 只掃 class="same" → 抓不到這首 → worklinks.json 沒這筆 → sync_wl_row 視為
+    #   「曲目頁還沒建」不補括號不補箭頭 → 永遠補不起來。改：data-wl 指向的曲目頁存在但 worklinks 沒這筆
+    #   → 用曲目頁自己（h1／albumartist／麵包屑專輯）補一筆。
+    for dp,ds,fs in os.walk(SITE):
+        ds[:]=[d for d in ds if d not in SKIP and not d.startswith('.')]
+        if 'index.html' not in fs: continue
+        h=open(os.path.join(dp,'index.html'),encoding='utf-8',errors='ignore').read()
+        if 'data-wl="' not in h: continue
+        for wl in re.findall(r'data-wl="([^"]+)"',h):
+            tgt=wl.strip('/')
+            if tgt in out: continue
+            tp=os.path.join(SITE,tgt,'index.html')
+            if not os.path.isfile(tp): continue
+            th=open(tp,encoding='utf-8',errors='ignore').read()
+            m=H1.search(th); h1=T(m.group(1)) if m else ''
+            m=ART.search(th); ar=T(m.group(1)) if m else ''
+            m=CR.search(th)
+            pp=[T(x) for x in re.findall(r'<a[^>]*>([^<]*)</a>',m.group(1))] if m else []
+            a=pp[-1].strip('/ ') if len(pp)>=3 else ''
+            out[tgt]=[window(tp), h1+(' - '+ar if ar else ''), '（%s）'%a if a else '']
     json.dump(out,open(os.path.join(SITE,'worklinks.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
     print('worklinks.json:',len(out),'筆',os.path.getsize(os.path.join(SITE,'worklinks.json')),'bytes')
 if __name__=='__main__': main()
