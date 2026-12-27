@@ -185,6 +185,19 @@ def champion_ok(lab):
     return any(lab.startswith(w + ' ') for w in CHAMPION_WHITELIST)
 
 
+# 2026-12-27 12:13 孝瓏：「Techno-Kids和jay bee的人物標記不要刪」
+#   → 這兩首曲目頁「使用作品」的（人物）括號不是段落標記（是大頭小狀元每集受訪的人物），
+#     12:01 的白名單把它們一起清掉（Techno-Kids 27 筆、Jay-Bee 38 筆）→ 特例復原：
+#     這兩首的 lbl 一律取「段落標題原文」（不做白名單過濾）。
+KEEP_LABEL_TRACKS = ('music/library/COSMOS/375-268/Techno-Kids',
+                     'music/library/ATMOS/168/Jay-Bee')
+
+
+def keep_label_track(wl):
+    w = (wl or '').replace(os.sep, '/')
+    return any(KEEP_LABEL_TRACKS and w.startswith(k) for k in KEEP_LABEL_TRACKS)
+
+
 def section_map(h, path=''):
     """data-wl → 段落標記（list，照頁面順序；同一首出現多次會有 2 筆）
 
@@ -278,8 +291,8 @@ def section_map(h, path=''):
                 lab = cur + ' ' + sub if sub else cur
             if in_first and first_label:
                 lab = re.sub(r'^\d+\s*', '', lab).strip() or lab
-            if champion and not champion_ok(cur):
-                continue        # 大頭小狀元／YOYO小狀元：只有白名單段落才標段落名
+            if champion and not champion_ok(cur) and not keep_label_track(wl):
+                continue        # 大頭小狀元／YOYO小狀元：只有白名單段落才標段落名（Techno-Kids／Jay-Bee 例外：人物標記保留）
             out.setdefault(wl, []).append(lab)
     return out
 
