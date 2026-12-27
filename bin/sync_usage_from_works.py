@@ -270,7 +270,12 @@ def section_map(h, path=''):
     # 孝瓏 2026-12-27 12:09：「Hat & Cane 曲目頁裡的巧連智成長版 2010年03月號 DVD
     #   要標記文字好好玩 手」→ 該段（6 文字好好玩 手）的標題列→li.blankline→3 首
     #   被空行切掉沒標。只限 Benesse成長版dvd/ 這群頁，其他頁照原空行規則。
-    is_benesse = 'Benesse成長版dvd' in (path or '').replace(os.sep, '/')
+    _p = (path or '').replace(os.sep, '/')
+    is_benesse = 'Benesse成長版dvd' in _p
+    # 2026-12-27 12:34 孝瓏：「巧連智dvd加入同步器段落不需標記數字，另外這個同步器是巧連智dvd，
+    #   不要與其他的干擾」→ 去數字只限巧連智（Benesse）頁；其他節目（YOYO點點名專輯等）
+    #   標記維持原樣（含數字），不要被本次規則影響。
+    is_benesse_dvd = 'Benesse' in _p
     # 2026-12-27 孝瓏：「Sidekick 曲目頁…巧連智中年級版 2016年11月號 作文探險隊CD
     #   來寫日記吧！要標記來寫日記吧！，雖然標題包含，但是裡面有很多曲目」
     #   → 作文探險隊 CD 頁每集的「第 1 段」＝該集主題（標題也寫了），但它跟其他 7、8
@@ -352,7 +357,8 @@ def section_map(h, path=''):
             # 2026-12-27 12:11 孝瓏（巧連智成長版截圖）：「標記裡不需要加數字」
             #   → 段落標記一律去掉開頭的單元編號（「6 文字好好玩 手」→「文字好好玩 手」、
             #     「2 巧虎生活日記 少數服從多數」→「巧虎生活日記 少數服從多數」）
-            lab = re.sub(r'^\d+\s*', '', lab).strip() or lab
+            if is_benesse_dvd:
+                lab = re.sub(r'^\d+\s*', '', lab).strip() or lab
             if champion and not champion_ok(cur) and not keep_label_track(wl):
                 continue        # 大頭小狀元／YOYO小狀元：只有白名單段落／人物段才標段落名
             out.setdefault(wl, []).append(lab)
