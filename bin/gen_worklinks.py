@@ -10,6 +10,8 @@
 import os,re,html,urllib.parse,json,collections,sys
 SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP={'.git','.aside-backup','_admin','.editor-backups'}
+# WOW信箱人物大標（曲目頁段落標記，不是曲目資訊）
+WOW_ROLES=('香Q博士','美莓老師','瓜子教授','甜在心','O咿喔')
 CR=re.compile(r'<div class="crumb">([\s\S]*?)</div>')
 H1=re.compile(r'<h1>([\s\S]*?)</h1>')
 ART=re.compile(r'<div class="albumartist">([\s\S]*?)</div>')
@@ -65,6 +67,7 @@ def main():
                 one(seg,tgt)
     out={}
     for tgt,rec in info.items():
+        if tgt.startswith('music/company/'): continue   # 作品頁（集數頁）不是曲目頁 → 不進 worklinks
         tp=rec['tp']; w=''; a=''; h1=''; ar=''
         if tp:
             w=window(tp)
@@ -77,6 +80,15 @@ def main():
             pref='（%s）'%a if a else ''
             lbl=max(rec['ls'].items(), key=lambda kv:(kv[1], 1 if kv[0]==pref else 0))[0]
         if not lbl and a: lbl='（%s）'%a
+        # 2026-12-27 孝瓏：「Secret Agent 曲目頁要標記人物」「Belly Laughs 要標題」→ 曲目頁自己
+        #   的段落標記（（香Q博士）／（標題））不是曲目資訊，不能進 worklinks 正本（否則會把
+        #   段落標記當成『編號 專輯名』散播、蓋掉真的專輯名）。
+        #   判準：括號內容＝曲目頁的段落標記（人物名／標題／回來／哥哥姐姐／動畫／廣告後片段）
+        #   → 視為沒標籤，改用專輯名（麵包屑倒數第 2 層）。
+        bad_lbl=('標題','回來','哥哥姐姐','動畫','廣告後片段')+tuple(WOW_ROLES)
+        if lbl and lbl.strip('（）() ').split(' ')[0] in bad_lbl:
+            lbl='（%s）'%a if a else ''
+            rec['ls']={}
         name=rec['n'] or (h1+(' - '+ar if ar else ''))
         # 2026-12-24 孝瓏：「大小寫沒跟曲目相同，加入同步器」
         #   曲目頁 h1 是曲名大小寫的正本 → 作品頁寫法若只差大小寫，一律改用曲目頁寫法
@@ -108,6 +120,7 @@ def main():
         for wl in re.findall(r'data-wl="([^"]+)"',h):
             tgt=wl.strip('/')
             if tgt in out: continue
+            if tgt.startswith('music/company/'): continue   # 作品頁（集數頁）不是曲目頁，不進 worklinks
             tp=os.path.join(SITE,tgt,'index.html')
             if not os.path.isfile(tp): continue
             th=open(tp,encoding='utf-8',errors='ignore').read()
