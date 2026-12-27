@@ -189,7 +189,7 @@ def section_map(h):
     #   → 這群頁的第 1 個 unit（標題含該單元名）→ 空行後仍維持激活直到下一個 unit。
     #   （其餘段落照原規則：空行後＝普通段落不標）
     first_unit_keep = False
-    if '作文探險隊CD' in h:
+    if '作文探險隊CD' in h and '知識閱讀本CD' not in h:
         mm0 = UNIT_RE.search(h)
         if mm0:
             hh1 = H1_RE.search(h)
@@ -221,24 +221,18 @@ def section_map(h):
                 active = False
             elif lab and lab not in SKIP_LABELS:
                 # 段落標題一律是新段落（含小標：料理甜甜圈「開場」→「材料」→「美味開動」）
-                # 2026-12-27：「標題」是曲目列註記（.unit data-label="標題"）
-                #   → 不是段落標題，忽略、不動目前段落（與 <span class=role>標題</span> 一致）
-                if lab in ROLE_SKIP:
-                    pass
-                else:
-                    cur = lab
-                    sub = None
-                    active = True
-                    if first_unit_keep:
-                        # 第 1 個 unit 之後就關掉 keep_first；第 1 個 unit 本身設 in_first
-                        # 2026-12-27：`<div class="unit sm" data-label="標題">` 是註記不是段落（上面已 pass）
-                        if seen_first:
-                            in_first = False
-                            seen_first = False   # 之後任何 unit 都不要再打開
-                        else:
-                            seen_first = True
-                            in_first = True
-                            first_label = lab
+                cur = lab
+                sub = None
+                active = True
+                if first_unit_keep:
+                    # 第 1 個 unit 之後就關掉 keep_first；第 1 個 unit 本身設 in_first
+                    if seen_first:
+                        in_first = False
+                        first_unit_keep = False   # 之後任何 unit 都不要再打開
+                    else:
+                        seen_first = True
+                        in_first = True
+                        first_label = lab
         elif m.group(4) is not None:
             lab = html.unescape(m.group(4)).strip()
             # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
