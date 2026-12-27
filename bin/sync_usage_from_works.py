@@ -364,12 +364,18 @@ def section_map(h, path=''):
     # 集尾固定段名稱（不吃大標、也不算第一大標）
     FUN_EASY_NO_BIG = ('片尾曲', '片頭曲', '黑蕉急急問', '黑蕉記者會', '黑蕉偵探社', '黑蕉FUN一下', 'YOYO偵探社')
     FUN_EASY_RESET_TOPS = ('YOYO FUN一下', '黑蕉FUN一下')
+    # 2026-12-27 20:43 孝珀：「黑蕉急急問也是小標，小籠包VS漢堡包才是大標」
+    #   → 這些雖然在頁面上是 .unit 大標，但對同步器來說是小標（吃大標 prefix），
+    #     只寫自己；不吃大標，也不當成大標
+    FUN_EASY_SUB_ONLY = ('黑蕉急急問', '黑蕉記者會', '黑蕉偵探社', 'YOYO偵探社',
+                         'YOYO FUN一下', '黑蕉FUN一下', '黑蕉fun一下')
 
     def _fun_easy_no_big(l):
         return (l in FUN_EASY_NO_BIG
                 or any(l.startswith(x) for x in FUN_EASY_RESET_TOPS)
                 # 「黑蕉fun一下」（全小寫 f）也是一樣
-                or 'fun一下' in l or 'FUN一下' in l)
+                or 'fun一下' in l or 'FUN一下' in l
+                or any(l.startswith(x) for x in FUN_EASY_SUB_ONLY))
     # 2026-12-27 15:10 孝瓏：「引導和主畫面也是整個遊戲的，跟大過關畫面一樣」
     #   → 大標叫「引導」「主畫面」時也不吃前面的段落（只寫自己的名字）
     big = None
@@ -422,8 +428,9 @@ def section_map(h, path=''):
                         last_lab = ''
                     elif is_big and _fun_easy_no_big(lab):
                         # 片頭曲／片尾曲／黑蕉急急問／黑蕉記者會／黑蕉偵探社／黑蕉fun一下…＝集合固定段
-                        # （2026-12-27 20:40 孝瓏：大標＋小標 僅限食物單元）→ 只寫自己、不吃大標
-                        big = None
+                        # （2026-12-27 20:43 孝瓏：「黑蕉急急問也是小標，小籠包VS漢堡包才是大標」）
+                        #   → 只寫自己、不吃大標
+                        #   ⚠️ 大標 big 不重置（後面啦啦隊仍吃原本的大標）
                         cur = lab
                         sub = None
                         active = True
@@ -446,7 +453,6 @@ def section_map(h, path=''):
                         active = True
                         last_lab = ''
                     elif lab in FUN_EASY_NO_BIG or any(lab.startswith(x) for x in FUN_EASY_RESET_TOPS):
-                        big = None
                         cur = lab
                         sub = None
                         active = True
