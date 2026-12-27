@@ -275,7 +275,8 @@ def section_map(h, path=''):
     # 2026-12-27 12:34 孝瓏：「巧連智dvd加入同步器段落不需標記數字，另外這個同步器是巧連智dvd，
     #   不要與其他的干擾」→ 去數字只限巧連智（Benesse）頁；其他節目（YOYO點點名專輯等）
     #   標記維持原樣（含數字），不要被本次規則影響。
-    is_benesse_dvd = 'Benesse' in _p
+    # （12:34）去數字頁：巧連智（Benesse）頁 + YOYO點點名（含專輯頁／集數頁）
+    is_benesse_dvd = 'Benesse' in _p or 'YOYO-Roll-Call' in _p or 'YOYOTV' in _p
     # 2026-12-27 孝瓏：「Sidekick 曲目頁…巧連智中年級版 2016年11月號 作文探險隊CD
     #   來寫日記吧！要標記來寫日記吧！，雖然標題包含，但是裡面有很多曲目」
     #   → 作文探險隊 CD 頁每集的「第 1 段」＝該集主題（標題也寫了），但它跟其他 7、8
