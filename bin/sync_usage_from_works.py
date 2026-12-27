@@ -199,18 +199,45 @@ def is_champion_page(h, path=''):
     return bool(re.search(r'<h1>(大頭小狀元|YOYO小狀元)', h or ''))
 
 
+# 2026-12-27 12:32 孝瓏：「Techno-Kids、Jay Bee 的人物標記也加入同步器」
+#   → 「人物」段＝每集不同的人物段：{職稱} {人名}（達人／狀元／教練／老師／訓練師／解說員／
+#     團長／廠長／主任／郵差／農夫／大王…）；達人＝人物（12:07 孝瓏）→ 一律算白名單。
+#   → 人物段的形式是「職稱 + 空白 + 人名」（至少兩段、無括號）；節目單元
+#     （下集預告／前集提要／廣告後片段／片尾曲／每日一字）不算。
+CHAMPION_NON_PERSON = ('下集預告', '前集提要', '廣告後片段', '片尾曲', '每日一字',
+                       '匯川劇場', '片頭曲')
+# 人物段的判定：形式＝「職稱＋空白＋人名」（1–2 段，無括號）
+#   → 中文職稱 2-5 字；職稱字樣不限（裁縫師／家管員／花農／郵差／鄉長／魔術師／老闆／經理…）
+#   → 但必須「有空格」把職稱和人名分開（否則整句只是一段 → 不算人物段）
 def champion_ok(lab):
-    """白名單：完全同名，或「白名單名 + 空白 + 子題」（如「狀元小常識 蠶是完全變態的昆蟲」）"""
+    """白名單：完全同名、白名單名＋子題（「狀元小常識 蠶是完全變態的昆蟲」）、
+    或人物段（「冰淇淋達人 謝文隆」、「直排輪教練 陳柏翰」、「香蕉狀元 李成地」）"""
     lab = (lab or '').strip()
     if lab in CHAMPION_WHITELIST:
         return True
-    return any(lab.startswith(w + ' ') for w in CHAMPION_WHITELIST)
+    if any(lab.startswith(w + ' ') for w in CHAMPION_WHITELIST):
+        return True
+    if any(lab == x or lab.startswith(x + ' ') for x in CHAMPION_NON_PERSON):
+        return False
+    # 人物段：職稱 人名（可有多位，用／分隔）
+    #   · 「職稱 人名」→ 有空白＋職稱 ≤6 字＋人名 ≥1 字
+    #   · 「職稱＋人名」黏在一起（如「張教練」）也很常見，但只在名稱像人名（2-4 字、
+    #     且結尾是職稱字樣）時放行
+    parts = [x.strip() for x in re.split(r'[／/]', lab) if x.strip()]
+    if not parts:
+        return False
+    if all(' ' in x and len(x.split(' ', 1)[0]) <= 6 and len(x.split(' ', 1)[1]) >= 1 for x in parts):
+        return True
+    if all(2 <= len(x) <= 4 and re.search(r'(達人|狀元|教練|老師|郵差|老闆|師傅|大師)$', x) for x in parts):
+        return True
+    return False
 
 
 # 2026-12-27 12:13 孝瓏：「Techno-Kids和jay bee的人物標記不要刪」
-#   → 這兩首曲目頁「使用作品」的（人物）括號不是段落標記（是大頭小狀元每集受訪的人物），
-#     12:01 的白名單把它們一起清掉（Techno-Kids 27 筆、Jay-Bee 38 筆）→ 特例復原：
-#     這兩首的 lbl 一律取「段落標題原文」（不做白名單過濾）。
+#   → 這兩首曲目頁的（人物）括號是每集受訪人物，12:01 白名單把它們一起清掉
+#     （Techno-Kids 27 筆、Jay-Bee 38 筆）→ 特例復原：不做白名單過濾
+#     ⚠️ 12:32 孝瓏：「也加入同步器」→ champion_ok() 已認人物段，這兩個例外留著當保險，
+#        但 12:32 起不再需要（人物段一律放行）。
 KEEP_LABEL_TRACKS = ('music/library/COSMOS/375-268/Techno-Kids',
                      'music/library/ATMOS/168/Jay-Bee')
 
@@ -327,7 +354,7 @@ def section_map(h, path=''):
             #     「2 巧虎生活日記 少數服從多數」→「巧虎生活日記 少數服從多數」）
             lab = re.sub(r'^\d+\s*', '', lab).strip() or lab
             if champion and not champion_ok(cur) and not keep_label_track(wl):
-                continue        # 大頭小狀元／YOYO小狀元：只有白名單段落才標段落名（Techno-Kids／Jay-Bee 例外：人物標記保留）
+                continue        # 大頭小狀元／YOYO小狀元：只有白名單段落／人物段才標段落名
             out.setdefault(wl, []).append(lab)
     return out
 
