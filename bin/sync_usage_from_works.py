@@ -360,6 +360,7 @@ def section_map(h, path=''):
     # 2026-12-27 20:39 孝瓏：「『下段預告』不需要，因為它是整集的」
     #   → FUN輕鬆 集的「下段預告」（整集共用）不寫段落標記（不 active），也不吃大標
     FUN_EASY_DROP_BIG = ('下段預告',)
+    # 2026-12-27 20:42 孝瓏：「是要標記，但是只標自己，像片頭尾曲」→ 下段預告也丟 big（可保留，但不再用）
     # 集尾固定段名稱（不吃大標、也不算第一大標）
     FUN_EASY_NO_BIG = ('片尾曲', '片頭曲', '黑蕉急急問', '黑蕉記者會', '黑蕉偵探社', '黑蕉FUN一下', 'YOYO偵探社')
     FUN_EASY_RESET_TOPS = ('YOYO FUN一下', '黑蕉FUN一下')
@@ -510,11 +511,11 @@ def section_map(h, path=''):
             # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
             # （例外：shape 圖像單元頁的 <span class="role">標題</span> 是段落標題）
             if lab == '下段預告' and is_fun_easy:
-                # 2026-12-27 20:39 孝瓏：「『下段預告』不需要，因為它是整集的」
-                #   → FUN輕鬆 集數頁的 <span class="role">下段預告</span> 不當段落標題（此歌不標）
-                cur = None
+                # 2026-12-27 20:42 孝瓏：「不是，是要標記，但是只標自己，像片頭尾曲」
+                #   → FUN輕鬆 集數頁的 ↓段預告 要標、但不吃大標（只寫「下段預告」）
+                cur = '下段預告'
                 sub = None
-                active = False
+                active = True
                 continue
             if lab and (lab not in ROLE_SKIP or ((shape_page or wow_page) and lab == '標題')
                         or (tidatu_page and lab == '說明')):
