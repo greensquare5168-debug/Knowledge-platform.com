@@ -295,6 +295,13 @@ def section_map(h, path=''):
     #   → WOW信箱集數頁（unit/WOW-Mailbox/）的 <span class="role">標題</span> 也要當段落標題
     #     （那一列就是「標題曲」＝Belly Laughs）。其他作品頁的 span.role「標題」照舊忽略。
     wow_page = bool(re.search(r'/unit/WOW-Mailbox/', (path or '').replace(os.sep, '/')))
+    # 2026-12-27 15:02 孝瓏：「滴答兔與小勇士的三個『標題』改成說明，
+    #   像下面空行曲目也要加『遊戲』小標」
+    #   → 滴答兔與小勇士（PTS/Fruity-Pie/Fruity-Pie-滴答兔與小勇士/）頁：
+    #      ① <span class="role">說明</span> → 當段落標題（原本「標題」已改成「說明」）
+    #      ② 空行後的曲目 → 段落標題是「遊戲」小標（Page 上 unit sm data-label="遊戲"）
+    #      ⚠️ 只認滴答兔這群頁。
+    tidatu_page = '/Fruity-Pie/Fruity-Pie-滴答兔與小勇士/' in ((path or '').replace(os.sep, '/') + '/')
     # 2026-12-27 12:34 孝瓏：「巧連智dvd加入同步器段落不需標記數字，另外這個同步器是巧連智dvd，
     #   不要與其他的干擾」→ 去數字只限巧連智（Benesse）頁；其他節目（YOYO點點名專輯等）
     #   標記維持原樣（含數字），不要被本次規則影響。
@@ -410,7 +417,8 @@ def section_map(h, path=''):
             lab = html.unescape(m.group(4)).strip()
             # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
             # （例外：shape 圖像單元頁的 <span class="role">標題</span> 是段落標題）
-            if lab and (lab not in ROLE_SKIP or ((shape_page or wow_page) and lab == '標題')):
+            if lab and (lab not in ROLE_SKIP or ((shape_page or wow_page) and lab == '標題')
+                        or (tidatu_page and lab == '說明')):
                 cur = lab
                 sub = None
                 active = True
