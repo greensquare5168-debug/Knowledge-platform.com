@@ -25,6 +25,9 @@ SHOWS = ['music/company/YOYOTV/YOYO-Fun-Easy', 'music/company/YOYOTV/Black-Banan
 UNIT_OPEN = re.compile(r'<div class="(unit(?: sm)?)"([^>]*)>')
 SM_SUFFIX = ('由來', '啦啦隊')
 SM_EXACT = ('廣告後片段', '片尾曲', '片頭曲')
+# 2026-12-27 20:48 孝瓏：「『黑蕉急急問』請改成小標，School Days 曲目頁要標記『小籠包與漢堡包 黑蕉急急問』」
+#   → 黑蕉急急問 是 .unit sm 小標（頁面上也改小標）
+SM_INFIX = ('黑蕉急急問',)
 DROP_ROLES = ('回來',)
 
 
@@ -40,7 +43,7 @@ def pages():
 
 
 def should_sm(label):
-    return label in SM_EXACT or label.endswith(SM_SUFFIX)
+    return label in SM_EXACT or label.endswith(SM_SUFFIX) or label.startswith(SM_INFIX)
 
 
 def fix_units(html):
@@ -52,6 +55,9 @@ def fix_units(html):
         if not lm:
             return m.group(0)
         want = 'unit sm' if should_sm(lm.group(1)) else 'unit'
+        # 2026-12-27 20:46 孝瓏：「今天你想吃什麼」→ 小標（FUN輕鬆 EP02 新增加的小標，不是大標）
+        if lm.group(1).startswith('今天你想吃什麼'):
+            want = 'unit sm'
         if cls != want:
             n += 1
             return f'<div class="{want}"{attrs}>'
