@@ -77,7 +77,10 @@ def fix(html, label_override=None):
         txt = H.unescape(txt)
         if not txt:
             txt = H.unescape(lab)
-        new = f'<div class="unit" data-label="{lab}" style="{STYLE}">{H.escape(txt, quote=False)}</div>'
+        # 2026-12-27 19:44 孝瓏：小標／大標分級（廣告後片段、的由來、啦啦隊＝小標 .unit.sm）→ 由 sync_fun_easy_classes.py 決定，這裡保留原 class
+        cm = re.match(r'<div class="(unit[^"]*)"', blk)
+        cls = cm.group(1) if cm else 'unit'
+        new = f'<div class="{cls}" data-label="{lab}" style="{STYLE}">{H.escape(txt, quote=False)}</div>'
         if new != blk:
             n += 1
         return new
