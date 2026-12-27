@@ -218,18 +218,33 @@ def badge_html(rootp, fn, title):
 
 
 def current_badge(inner):
-    m = re.search(r'<span class="srcb"[^>]*>([\s\S]*?)</span>\s*(?=<span class="go"|</a>)', inner)
+    # 2026-12-27：舊列（BVA/001）srcb 後面沒有 › 按鈕 → 舊 regex（需 (?=<span class="go"|</a>)）
+    #   抓不到、current_badge 回 None → 每次都被當要修 → apply 無限循環（fix 30 永遠修不完）。
+    #   改成「srcb 起、平衡括號掃到它的 </span>」直接切出整個 block。
+    m = re.search(r'<span class="srcb"[^>]*>', inner)
     if not m:
-        return None, m
-    blk = m.group(1)
+        return None, None
+    i = m.end(); depth = 1; j = i
+    while j < len(inner) and depth:
+        o = inner.find('<span', j); c = inner.find('</span>', j)
+        if c < 0:
+            break
+        if o >= 0 and o < c:
+            depth += 1; j = o + 5
+        else:
+            depth -= 1; j = c + 7
+    blk = inner[i:j]
+    mm = re.match(r'[\s\S]*?</span>', inner[m.start():j])
+    span_end = m.start() + len(mm.group(0)) if mm else j
+    sm = type('M', (), {'start': lambda s_: m.start(), 'end': lambda s_: span_end})()
     im = re.search(r'<img[^>]*src="([^"]+)"', blk)
     if im:
-        return os.path.basename(im.group(1).split('?')[0]), m
+        return os.path.basename(im.group(1).split('?')[0]), sm
     if 'ytempty' in blk or '▶' in blk:
-        return 'EMPTY', m
+        return 'EMPTY', sm
     if '<svg' in blk:
-        return 'ARROW', m
-    return 'OTHER', m
+        return 'ARROW', sm
+    return 'OTHER', sm
 
 
 def main():
@@ -278,7 +293,13 @@ def main():
                 if mo:
                     inner = inner[:mo.start()] + new_blk + inner[mo.start():]
                 else:
-                    return m.group(0)
+                    # 2026-12-27：整列沒有 srcb 也沒有 › 按鈕（BVA/001 一類舊列只有 rn + mark）
+                    #   → 插在 mark 之後；再退一步插在 </span> 收尾前
+                    mk = re.search(r'<span class="mark[^>]*>.*?</span>', inner, re.S)
+                    if mk:
+                        inner = inner[:mk.end()] + new_blk + inner[mk.end():]
+                    else:
+                        inner = inner + new_blk
             fixes.append((p, os.path.basename(dp) + '/' + href.rstrip('/').split('/')[-1], cur, want[0]))
             changed[0] += 1
             return '<li><a class="row" href="%s">%s</a></li>' % (href, inner)
