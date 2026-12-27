@@ -152,43 +152,68 @@ SKIP_LABELS = ('哥哥姐姐', '廣告後片段', '動畫')
 SUBTAIL_LABELS = ('哥哥姐姐', '動畫')
 TOKEN = re.compile(
     r'<div class="blankline"'
-    r'|<li[^>]*class="[^"]*blankline[^"]*"'
-    r'|<div class="unit[^>]*data-label="([^"]*)"'
+    r'|<li([^>]*)>'
+    r'|<div class="unit([^>]*)data-label="([^"]*)"'
     r'|<span class="role">([^<]*)</span>'
     r'|data-wl="([^"]+)"'
 )
 
+BLANKLI_RE = re.compile(r'class="[^"]*blankline')
+ROLE_SKIP = ('標題', '回來')
+
 
 def section_map(h):
-    """data-wl → 段落標記（'香Q博士'；'哥哥姐姐/動畫' 會加後綴；片頭曲→留空）"""
+    """data-wl → 段落標記（list，照頁面順序；同一首出現多次會有 2 筆）
+
+    2026-12-27 孝瓏：「不是每次都要加標記…要看空行」
+      · 段落標題（.unit 大標／.unit.sm 小標／<span class=role>）只管
+        **標題之後、第一個空行之前**的曲目（active=True）
+      · 空行（<div class="blankline"> 或 <li class="blankline">）→ active=False
+        → 空行之後的曲目屬普通段落，不寫段落標記（只顯示作品名）
+      · 下一個段落標題／小標出現 → 又 active
+      · 「哥哥姐姐」/「動畫」小標接在目前段落後（cur + ' ' + sub）
+      · 「廣告後片段」→ 不標記
+      · 例外：巧連智 CD 頁（Benesse/*/...）小標後空行仍算同一個單元 → 不重置，
+        改由該 <li class="blankline"> 之後若再無小標則維持原 active
+    """
     out = {}
     cur = None
     sub = None
+    active = False
+    # 只有「巧連智 知識閱讀本 CD」那群頁（小標後空行仍算同單元）→ 空行不重置
+    is_benesse = '知識閱讀本CD' in h
     for m in TOKEN.finditer(h):
         t = m.group(0)
-        if t.startswith('<div class="blankline"') or 'blankline' in t[:60]:
+        if t.startswith('<div class="blankline"'):
             sub = None
+            active = False
         elif m.group(1) is not None:
-            # .unit（大標）／.unit.sm（小標）都是段落標題：每個節目只用其中一種
-            # 例：原來如此食物的由來 → 小標「草莓＆大頭」「滷肉飯的由來」
-            # 例：YOYO童話世界 → 大標（故事名）＋小標（哥哥姐姐／動畫）
-            lab = html.unescape(m.group(1)).strip()
+            if BLANKLI_RE.search(m.group(1)):
+                sub = None
+                active = False
+        elif m.group(3) is not None:
+            lab = html.unescape(m.group(3)).strip()
             if lab in SUBTAIL_LABELS:
                 sub = lab
+                active = True
             elif lab == '廣告後片段':
                 sub = None
+                active = False
             elif lab and lab not in SKIP_LABELS:
+                # 段落標題一律是新段落（含小標：料理甜甜圈「開場」→「材料」→「美味開動」）
                 cur = lab
                 sub = None
-        elif m.group(2) is not None:
-            # <span class="role">片頭曲／片尾曲</span>：原如此這類節目把小標寫成 .role
-            lab = html.unescape(m.group(2)).strip()
-            if lab:
+                active = True
+        elif m.group(4) is not None:
+            lab = html.unescape(m.group(4)).strip()
+            # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
+            if lab and lab not in ROLE_SKIP:
                 cur = lab
                 sub = None
-        elif m.group(3) is not None:
-            wl = os.path.normpath(urllib.parse.unquote(m.group(3)))
-            if cur is None:
+                active = True
+        elif m.group(5) is not None:
+            wl = os.path.normpath(urllib.parse.unquote(m.group(5)))
+            if cur is None or not active:
                 continue
             lab = cur + ' ' + sub if sub else cur
             out.setdefault(wl, []).append(lab)
@@ -262,7 +287,10 @@ def build_usages(track_ids):
                 'work': f,
                 'url': abs_url(tp),
                 'label': lbl_raw,      # 專輯括號（作品頁的）→ 不使用；只做紀錄
-                'lbl': labs[0] if labs else '',
+                # 2026-12-27：空行後的曲目（section_map 不再給段落名）→ lbl 為空
+                #   → 既有曲目頁那列的（段落）括號要拿掉（不能留舊標記）
+                # 同一首在該頁出現多次（例：片頭曲＋片尾曲）→ 用「、」串起來（去重、照頁面順序）
+                'lbl': '、'.join([x for i2, x in enumerate(labs) if x not in labs[:i2]]),
             })
     return use
 
@@ -348,6 +376,8 @@ def main():
     add_rows = 0
     del_pages = 0
     del_rows = 0
+    rel_pages = 0
+    rel_rows = 0
     changed = []
 
     for p in sorted(track_ids):
@@ -388,14 +418,48 @@ def main():
         adds = sorted(exp_targets - cur_targets)
 
         # 排序基準：同一個 work 只補一筆（作品頁同一首用兩次也是只列一筆）
-        if not adds and not dels:
+        # 2026-12-27：C. 改標記 —— 列已存在但段落標記要重算（空行後的曲目 → 拿掉括號；
+        #   多段時把各段用「、」串起來）。不改文字/連結，只改 span.lbl
+        relabel = []
+        if not adds:
+            by_work = {}
+            for e in exp:
+                by_work.setdefault(e['work'], e)
+            for frag, tgt in cur:
+                if tgt in dels:
+                    continue
+                rec = by_work.get(tgt)
+                if not rec:
+                    continue
+                want_parts = []
+                for e2 in exp:
+                    if e2['work'] == tgt:
+                        l = (e2.get('lbl') or '').strip()
+                        if l and l not in want_parts:
+                            want_parts.append(l)
+                want = '、'.join(want_parts)
+                # 括號可能有兩種寫法：正常 </span> 結尾，或舊資料漏了 </span>（「（…）</li>」）
+                gm = re.search(r'<span class="lbl">（(.*?)）(?:</span>|(?=</li>))', frag)
+                got = gm.group(1) if gm else ''
+                # <wbr/> 是排版用；比較時當沒有（原本寫「片頭曲、<wbr/>片尾曲」→ 不用改）
+                # &amp;#x27; 等 HTML 實體 → 還原後再比（原本寫「Let&#x27;s」，正確內容是同一個字串）
+                got_cmp = html.unescape(got).replace('<wbr/>', '')
+                want_cmp = html.unescape(want)
+                # 頁上是「片頭曲、<wbr/>片尾曲」這種多段寫法 → 只要內容相同就不重排
+                if got_cmp and sorted(got_cmp.split('、')) == sorted(want_cmp.split('、')):
+                    continue
+                if got_cmp != want_cmp:
+                    relabel.append((frag, tgt, got, want))
+        if not adds and not dels and not relabel:
             continue
 
-        changed.append((p, adds, dels))
+        changed.append((p, adds, dels, relabel))
         add_pages += 1
         add_rows += len(adds)
         del_pages += 1
         del_rows += len(dels)
+        rel_pages += 1 if relabel else 0
+        rel_rows += len(relabel)
 
         if a.show or (a.check and len(changed) <= a.limit_diff):
             print('──', p)
@@ -403,6 +467,8 @@ def main():
                 print('   ＋', x)
             for x in dels:
                 print('   ✖', x)
+            for frag, tgt, got, want in relabel:
+                print('   ✎', tgt.split('/')[-2], repr(got), '→', repr(want))
 
         if apply_:
             newh = h
@@ -411,6 +477,26 @@ def main():
                 if tgt in dels:
                     # 只刪一次（同 target 多列 → 只留一列；此處一律刪掉重複）
                     newh = newh.replace(frag, '', 1)
+            # C. 改段落標記（重算）→ 只碰 span.lbl
+            for frag, tgt, got, want in relabel:
+                nf = frag
+                if want:
+                    if '<span class="lbl">' in frag:
+                        if re.search(r'<span class="lbl">（.*?）</span>', frag):
+                            nf = re.sub(r'<span class="lbl">（.*?）</span>', lambda _m: '<span class="lbl">（%s）</span>' % html.escape(want), frag, count=1)
+                        else:
+                            # 舊資料漏 </span> → 順手補上
+                            nf = re.sub(r'<span class="lbl">（.*?）(?:</span>|(?=</li>))',
+                                        lambda _m: '<span class="lbl">（%s）</span>' % html.escape(want), frag, count=1)
+                    else:
+                        nf = re.sub(r'(</a>)', r'\1<span class="lbl">（%s）</span>' % html.escape(want), frag, count=1)
+                else:
+                    if re.search(r'<span class="lbl">（.*?）</span>', frag):
+                        nf = re.sub(r'\s*<span class="lbl">（.*?）</span>', '', frag, count=1)
+                    else:
+                        nf = re.sub(r'\s*<span class="lbl">（.*?）(?:</span>|(?=</li>))', '', frag, count=1)
+                if nf != frag:
+                    newh = newh.replace(frag, nf, 1)
             # B. 補：組 <li>，文字 = 作品頁 h1
             last_li = None
             m = None
@@ -460,7 +546,7 @@ def main():
                 else:
                     open(p, 'w', encoding='utf-8').write(newh)
 
-    print('頁面要改：%d（補 %d 筆／刪 %d 筆）' % (add_pages, add_rows, del_rows))
+    print('頁面要改：%d（補 %d 筆／刪 %d 筆／改標記 %d 頁 %d 筆）' % (add_pages, add_rows, del_rows, rel_pages, rel_rows))
     if a.check and changed:
         sys.exit(1)
 
