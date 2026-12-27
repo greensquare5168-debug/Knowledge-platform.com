@@ -352,10 +352,23 @@ def section_map(h, path=''):
     #     ③ 片尾曲（.unit.sm）→ 只寫自己（不吃大標）
     #     ④ 空行後的普通段落 → 照原規則不標
     is_fun_easy = ('/YOYO-Fun-Easy/' in _korasho) or ('/Black-Banana-Fun-Easy/' in _korasho)
+    # 2026-12-27 20:40 孝瓏：「是『小籠包VS漢堡包 刈包的特色』」
+    #   → FUN輕鬆 集數頁：第一圓大標（每集固定那個，如 小籠包VS漢堡包／小籠包與漢堡包）
+    #     之後的圓大標（後寫的 刈包的特色／三明治的特色／珍珠奶茶的特色…）也是小標之分
+    #     → 它們往後一直吃「第一大標」當 prefix（不再被當成新大標蓋掉）
+    fun_easy_h1_done = False
     # 2026-12-27 20:39 孝瓏：「『下段預告』不需要，因為它是整集的」
     #   → FUN輕鬆 集的「下段預告」（整集共用）不寫段落標記（不 active），也不吃大標
     FUN_EASY_DROP_BIG = ('下段預告',)
-    FUN_EASY_NO_BIG = ('片尾曲', '片頭曲')
+    # 集尾固定段名稱（不吃大標、也不算第一大標）
+    FUN_EASY_NO_BIG = ('片尾曲', '片頭曲', '黑蕉急急問', '黑蕉記者會', '黑蕉偵探社', '黑蕉FUN一下', 'YOYO偵探社')
+    FUN_EASY_RESET_TOPS = ('YOYO FUN一下', '黑蕉FUN一下')
+
+    def _fun_easy_no_big(l):
+        return (l in FUN_EASY_NO_BIG
+                or any(l.startswith(x) for x in FUN_EASY_RESET_TOPS)
+                # 「黑蕉fun一下」（全小寫 f）也是一樣
+                or 'fun一下' in l or 'FUN一下' in l)
     # 2026-12-27 15:10 孝瓏：「引導和主畫面也是整個遊戲的，跟大過關畫面一樣」
     #   → 大標叫「引導」「主畫面」時也不吃前面的段落（只寫自己的名字）
     big = None
@@ -406,13 +419,32 @@ def section_map(h, path=''):
                         sub = None
                         active = False
                         last_lab = ''
-                    elif is_big:
-                        big = None if lab in FUN_EASY_NO_BIG else lab
+                    elif is_big and _fun_easy_no_big(lab):
+                        # 片頭曲／片尾曲／黑蕉急急問／黑蕉記者會／黑蕉偵探社／黑蕉fun一下…＝集合固定段
+                        # （2026-12-27 20:40 孝瓏：大標＋小標 僅限食物單元）→ 只寫自己、不吃大標
+                        big = None
                         cur = lab
                         sub = None
                         active = True
                         last_lab = ''
-                    elif lab in FUN_EASY_NO_BIG:
+                    elif is_big and not fun_easy_h1_done:
+                        # FUN輕鬆 第一圓大標（每集固定那個，如 小籠包VS漢堡包／小籠包與漢堡包）
+                        big = lab
+                        fun_easy_h1_done = True
+                        cur = lab
+                        sub = None
+                        active = True
+                        last_lab = ''
+                    elif is_big:
+                        # 第一圓大標後的圓大標（刈包的特色／三明治的特色／珍珠奶茶的特色…）
+                        # → 當小標：標記＝第一大標 ＋ ' ' ＋ 它（孝瓏 20:40：「是『小籠包VS漢堡包 刈包的特色』」）
+                        #   但後續小標（刈包的由來）還是照舊：大標＋小標（不吃這個圓大標）
+                        cur = ((big + ' ' + lab)
+                               if (big and not lab.startswith(big)) else lab)
+                        sub = None
+                        active = True
+                        last_lab = ''
+                    elif lab in FUN_EASY_NO_BIG or any(lab.startswith(x) for x in FUN_EASY_RESET_TOPS):
                         big = None
                         cur = lab
                         sub = None
