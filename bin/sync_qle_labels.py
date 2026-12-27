@@ -19,6 +19,11 @@
     python3 bin/sync_qle_labels.py            # dry-run 預覽
     python3 bin/sync_qle_labels.py --apply     # 寫入（safe_write）
     python3 bin/sync_qle_labels.py --report    # 只統計
+
+2026-12-27 孝瓏修正：QLE_DIR 原本指 music/巧連智（該目錄不存在）→ 改指 music/company/Benesse
+（巧連智可樂球光碟實際位置 company/Benesse/Lower-Grade/Korasho-Disc/…）。
+同時為了不一次改掉整個 Benesse 幾百頁：預設只處理「可樂球光碟 Korasho-Disc」與
+「互動遊戲學習光碟 Interactive-Game-Learning-Disc」兩類（--only-disc 可關）。
 """
 import argparse
 import glob
@@ -36,7 +41,7 @@ except Exception:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'music')
-QLE_DIR = os.path.join(SITE, '巧連智')
+QLE_DIR = os.path.join(SITE, 'company', 'Benesse')  # 巧連智可樂球光碟實際位置（2026-12-27）
 LIB_DIR = os.path.join(SITE, 'library')
 
 TOKEN = re.compile(
@@ -49,6 +54,9 @@ TOKEN = re.compile(
 # 標籤去掉開頭單元序號（例「2 故事奇幻隧道 真正的強者」→「故事奇幻隧道 真正的強者」）
 SEQ_PREFIX = re.compile(r'^\d+\s+')
 LI_RE = re.compile(r'<li[^>]*>(?:(?!</li>).)*?</li>', re.S)
+# 2026-12-27 只處理光碟類（可樂球光碟／互動遊戲學習光碟）；其他 Benesse（雜誌、DVD、ABC Bubbles…）不動
+DISC_ONLY = ('Korasho-Disc', 'Interactive-Game-Learning-Disc')
+ALLOW_DISC_ONLY = True
 LBL_RE = re.compile(r'<span class="lbl">（[^<）]*）(?:</span>)?')
 LBL_TXT = re.compile(r'(<span class="lbl">)（[^<）]*）(?:</span>)?')
 # 曲名正規化：全形/半形括號統一後再比（避免「來學注音嘍！（一」這種截斷）
@@ -93,6 +101,7 @@ def build_plan(ep_dir):
     sm = None
     labels = {}
     role = None
+    force_solo = False
     for t in tokenize(h):
         if t.kind == 'blank':
             role = None
@@ -104,15 +113,27 @@ def build_plan(ep_dir):
             # 大框：若 label 本身已含「過關畫面」結尾（例「天界 過關畫面」）→ 直接當完整標記
             big = html.unescape(SEQ_PREFIX.sub('', t.label)).strip()
             sm = None
+            force_solo = False
         elif t.kind == 'sm':
             vis = t.name or ''
             base = html.unescape(SEQ_PREFIX.sub('', t.label)).strip()
             # 顯示文字若比 data-label 完整（例：顯示「記憶急轉彎 遊戲1」、data-label「遊戲1」）→ 用顯示文字
             sm = vis if (vis and len(vis) > len(base) and vis != base) else base
+            # 2026-12-27 孝瓏規則：大過關畫面是「整個遊戲」的 → 不加前面的小標／大標
+            # （大過關畫面屬於整個遊戲，不是某堂課：巧連智 201209 的「第七堂課 畢業訓練 大過關畫面」
+            #  應只寫「大過關畫面」；但若 base 本身已含單元名如「天界 過關畫面」→ 保留原樣）
+            if '大過關畫面' in sm:
+                sm = '大過關畫面'
+                big = None
+                force_solo = True
+            else:
+                force_solo = False
         else:  # track
             if big is None and sm is None:
                 continue
-            if big and big.endswith('過關畫面'):
+            if force_solo:
+                lab = sm
+            elif big and big.endswith('過關畫面'):
                 lab = big
             elif big and sm:
                 if sm == big or sm.startswith(big + ' ') or sm.endswith(' ' + big):
@@ -187,6 +208,8 @@ def process_page(path, plans, apply, report_only):
         if not href_m:
             continue
         rel = rel_target(href_m.group(1))
+        if ALLOW_DISC_ONLY and rel and not any(k in rel for k in DISC_ONLY):
+            continue
         label = plans.get(rel) if rel else None
         if label is None:
             continue
@@ -224,7 +247,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--apply', action='store_true')
     ap.add_argument('--report', action='store_true')
+    ap.add_argument('--all-benesse', action='store_true', help='不限光碟類，整個 Benesse 都處理')
     args = ap.parse_args()
+    global ALLOW_DISC_ONLY
+    if args.all_benesse:
+        ALLOW_DISC_ONLY = False
 
     plans = build_plans()
     print('作品頁解析：%d 頁' % len(plans))

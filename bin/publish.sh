@@ -74,6 +74,12 @@ python3 bin/sync_album_header.py --apply | tail -2
 # ④c5 小標前空行同步器（孝瓏 2026-12-22：小標上方要看得見的空行）
 python3 bin/sync_unit_blanklines.py --apply | tail -1
 
+# ④c5b 巧連智光碟段落標記同步器（大標＋小標，大標已含「過關畫面」不再疊小標；孝瓏 2026-12-27）
+python3 bin/sync_qle_labels.py --apply | tail -2
+
+# ④c5c YOYO點點名 圖像單元（shape/WOW-1…）標記同步器（標題曲→（標題），其餘只顯示作品；孝瓏 2026-12-27）
+python3 bin/sync_wow_shape_labels.py --apply | tail -2
+
 # ④c6 使用作品段落標記同步器（作品頁 .unit 大標／.unit.sm 小標／span.role → 曲目頁括號；
 #      孝瓏 2026-12-26：Happy Outing 曲目頁第一集要標記「草莓＆大頭」。
 #      每個節目段落結構不同：有的大標＋小標（YOYO童話世界）、有的是單獨小標或單獨大標 → 一律照作品頁實際標題取。
