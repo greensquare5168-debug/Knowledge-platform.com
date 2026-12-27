@@ -216,8 +216,12 @@ def section_map(h, path=''):
     cur = None
     sub = None
     active = False
-    # 只有「巧連智 知識閱讀本 CD」那群頁（小標後空行仍算同單元）→ 空行不重置
-    is_benesse = '知識閱讀本CD' in h
+    # 巧連智（Benesse）成長版 DVD 頁：單元第 1 列（<li class="u4-after-unit">）後面那個
+    # <li class="blankline"> 不重置 active（段內還有曲目 → 算同一段落）。
+    # 孝瓏 2026-12-27 12:09：「Hat & Cane 曲目頁裡的巧連智成長版 2010年03月號 DVD
+    #   要標記文字好好玩 手」→ 該段（6 文字好好玩 手）的標題列→li.blankline→3 首
+    #   被空行切掉沒標。只限 Benesse成長版dvd/ 這群頁，其他頁照原空行規則。
+    is_benesse = 'Benesse成長版dvd' in (path or '').replace(os.sep, '/')
     # 2026-12-27 孝瓏：「Sidekick 曲目頁…巧連智中年級版 2016年11月號 作文探險隊CD
     #   來寫日記吧！要標記來寫日記吧！，雖然標題包含，但是裡面有很多曲目」
     #   → 作文探險隊 CD 頁每集的「第 1 段」＝該集主題（標題也寫了），但它跟其他 7、8
@@ -237,6 +241,7 @@ def section_map(h, path=''):
     seen_first = False
     in_first = False
     first_label = ''
+    blank_li_seen = False
     for m in TOKEN.finditer(h):
         t = m.group(0)
         # 第一段（作文探險隊 CD 的主題段）→ 空行不重置 active（只管到第 2 個 unit 出現）
@@ -244,10 +249,15 @@ def section_map(h, path=''):
         if t.startswith('<div class="blankline"'):
             sub = None
             active = True if keep_first else False
+            blank_li_seen = False
         elif m.group(1) is not None:
             if BLANKLI_RE.search(m.group(1)):
                 sub = None
-                active = True if keep_first else False
+                if is_benesse and not blank_li_seen:
+                    blank_li_seen = True   # 段內第一個 li.blankline（標題列後）不重置
+                else:
+                    active = True if keep_first else False
+                    blank_li_seen = False
         elif m.group(3) is not None:
             lab = html.unescape(m.group(3)).strip()
             if lab in SUBTAIL_LABELS:
@@ -261,6 +271,7 @@ def section_map(h, path=''):
                 cur = lab
                 sub = None
                 active = True
+                blank_li_seen = False
                 if first_unit_keep:
                     # 第 1 個 unit 之後就關掉 keep_first；第 1 個 unit 本身設 in_first
                     if seen_first:
