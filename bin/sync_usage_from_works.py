@@ -776,10 +776,15 @@ def main():
                 if not rec:
                     continue
                 want_parts = []
+                _seen_l = set()
                 for e2 in exp:
                     if e2['work'] == tgt:
                         l = (e2.get('lbl') or '').strip()
-                        if l and l not in want_parts:
+                        # 2026-12-27：同一曲目在同一個段落被貼兩次（例 黑蕉FUN輕鬆 EP23 兩首
+                        #   天国と地獄 中的一段相同 lbl）→ 之前 want_parts 因 lbl 不同文字去重失敗
+                        #   會出現「蘋果派啦啦隊2」這種多餘後綴 → 變成整句去重
+                        if l and l not in _seen_l:
+                            _seen_l.add(l)
                             want_parts.append(l)
                 want = '、'.join(want_parts)
                 # 括號可能有兩種寫法：正常 </span> 結尾，或舊資料漏了 </span>（「（…）</li>」）
