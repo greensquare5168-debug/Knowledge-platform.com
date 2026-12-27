@@ -323,7 +323,11 @@ def section_map(h, path=''):
     #      ② 例外：「大過關畫面」小標不成段 → 只用自己的名字、不吃前面的大標
     #      ⚠️ 只認 Korasho-Disc 路徑，不外擴到其他巧連智頁。
     _korasho = (path or '').replace(os.sep, '/')
-    is_korasho = 'Korasho-Disc' in _korasho
+    # 2026-12-27 14:49 孝瓏：「互動遊戲學習光碟的同步器要跟可樂球光碟一樣，也是大標加小標，
+    #   除了大過關畫面，像 Kid Dance 曲目頁巧連智中年級版 2014年06月號 互動遊戲學習光碟
+    #   希臘幻境歷險標記應該寫『冥界 尋找水晶開關、冥界 拼圖線索』」
+    #   → 互動遊戲學習光碟（Interactive-Game-Learning-Disc）比照可樂球光碟同一套規則
+    is_korasho = ('Korasho-Disc' in _korasho) or ('Interactive-Game-Learning-Disc' in _korasho)
     big = None
     last_lab = ''
     seen_first = False
