@@ -221,9 +221,13 @@ def build_usages(track_ids):
             else:
                 tn, ar = text, ''
             h1, artist, album = ident
+            _tn_full = tn
+            tn = re.sub(r'\s*[\(\（][^\)\）]*(?:mix|sec|sting|vocal|edit|short|long|loop|underscore|\d+\s*sec)[^\)\）]*[\)\）]\s*$', '', tn, flags=re.I).strip() or tn
             # 四項比對（連結已由 data-wl 通過；曲名/作者/專題 lbl）
             # 2026-12-27：作品頁常把「Serene Times No. 1」寫成「Serene Times」（省略編號）
             #   → 允許「曲目頁標題 = 作品頁曲名 + 編號（No. N / N）」的寫法（只允許少了編號這一段）
+            _h1_full = h1
+            h1 = re.sub(r'\s*[\(\（][^\)\）]*(?:mix|sec|sting|vocal|edit|short|long|loop|underscore|\d+\s*sec)[^\)\）]*[\)\）]\s*$', '', h1, flags=re.I).strip() or h1
             if norm_cmp(tn) != norm_cmp(h1):
                 n1 = norm_cmp(h1)
                 n2 = norm_cmp(tn)
@@ -232,12 +236,26 @@ def build_usages(track_ids):
                     tail = n1[len(n2):]
                     if re.fullmatch(r'(?:no)?\d+', tail):
                         ok = True
+
+                if not ok:
+                    # 作品頁曲名省略版本後綴（(Full Mix) / (30 Sec) / (Sting) …）
+                    t2 = re.sub(r'\s*[\(\（][^\)\）]*(?:mix|sec|sting|vocal|edit|short|long|loop|underscore|60|30|20|15|10)[^\)\）]*[\)\）]\s*$', '', tn, flags=re.I)
+                    if norm_cmp(t2) == norm_cmp(h1):
+                        ok = True
                 if not ok:
                     continue
             if norm_cmp(ar) != norm_cmp(artist):
                 continue
-            if lbl_raw and norm_album(strip_lbl(lbl_raw)) != norm_album(album):
-                continue
+            if lbl_raw:
+                # 2026-12-27：DD-1／DD-3／SCD-578 曲目頁麵包屑只寫編號（「DD-3」），
+                # 作品頁標籤寫 lib-index 全名（「DD-3 Volume 3」）→ 允許「一方是另一方前綴」
+                # 的比對（前綴短且以編號結尾才算，避免誤配）
+                na, nb = norm_album(strip_lbl(lbl_raw)), norm_album(album)
+                if na != nb:
+                    short, long_ = (na, nb) if len(na) < len(nb) else (nb, na)
+                    ok_alb = bool(short) and long_.startswith(short) and re.search(r'\d$', short)
+                    if not ok_alb:
+                        continue
             wl_key = os.path.normpath(urllib.parse.unquote(m.group(1)))
             labs = secs.get(wl_key) or []
             use[tp].append({
