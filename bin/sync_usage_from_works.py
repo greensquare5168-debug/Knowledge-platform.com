@@ -307,6 +307,13 @@ def section_map(h, path=''):
     #   標記維持原樣（含數字），不要被本次規則影響。
     # （12:34）去數字頁：巧連智（Benesse）頁 + YOYO點點名（含專輯頁／集數頁）
     is_benesse_dvd = 'Benesse' in _p or 'YOYO-Roll-Call' in _p or 'YOYOTV' in _p
+    # 2026-12-27 16:14 孝瓏：「YOYO嘻遊記 第15季 第13集 鬥臺北 不再怕輸養成班的 Baby Bossa 請移至
+    #   Turn On To 下方，曲目頁標記『唱遊麵線 分享最歡樂』也刪掉，只顯示作品」
+    #   → YOYO嘻遊記（YOYO-Fun-Travelogue）集數頁：段落標記不寫（只顯示作品名）；
+    #     曲目頁的使用作品列也不帶（段落）括號。
+    #     ⚠️ 只認 YOYO-Fun-Travelogue 路徑（其他 YOYOTV 節目照舊）。
+    no_seg_label = 'YOYO-Fun-Travelogue' in _p
+    NO_SEG_PAGE = 'YOYO-Fun-Travelogue/S15/EP13/'
     # 2026-12-27 孝瓏：「Sidekick 曲目頁…巧連智中年級版 2016年11月號 作文探險隊CD
     #   來寫日記吧！要標記來寫日記吧！，雖然標題包含，但是裡面有很多曲目」
     #   → 作文探險隊 CD 頁每集的「第 1 段」＝該集主題（標題也寫了），但它跟其他 7、8
@@ -449,6 +456,10 @@ def section_map(h, path=''):
                 continue        # 大頭小狀元／YOYO小狀元：只有白名單段落／人物段才標段落名
             out.setdefault(wl, []).append(lab)
             last_lab = lab
+    if no_seg_label and NO_SEG_PAGE in _p:
+        # 2026-12-27 16:14 孝瓏：嘻遊記 S15/EP13 只顯示作品、不標段落
+        #   ⚠️ 單頁白名單（no_seg_label 僅此一頁；其他嘻遊記集數頁照原規則有段落標記）
+        return {k: [] for k in out}
     return out
 
 
