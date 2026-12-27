@@ -126,6 +126,10 @@ def build_plan(ep_dir):
                 sm = '大過關畫面'
                 big = None
                 force_solo = True
+            elif sm in ('主畫面', '引導'):
+                # 2026-12-27 15:10 孝瓏：「引導和主畫面也是整個遊戲的，跟大過關畫面一樣」→ 只寫自己的名字
+                big = None
+                force_solo = True
             else:
                 force_solo = False
         else:  # track

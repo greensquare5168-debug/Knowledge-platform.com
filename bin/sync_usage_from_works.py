@@ -204,7 +204,7 @@ def is_shape_page(path=''):
 #     不能看內文「大頭小狀元」字樣：健康即時通頁的 CSS 註解也提到，會誤中。
 CHAMPION_WHITELIST = ('大頭', '香蕉哥哥', '人物', '香博士時間', '狀元小常識', '簡介')
 # 可樂球光碟小標例外：不成「大標＋小標」的（整個遊戲的畫面）
-KORASHO_NO_BIG = ('大過關畫面',)
+KORASHO_NO_BIG = ('大過關畫面', '主畫面', '引導')  # 2026-12-27 15:10 孝瓏：引導、主畫面也是整個遊戲的，跟大過關畫面一樣只寫自己的名字
 CHAMPION_PATH_RE = re.compile(r'(?:Bighead-Little-Champion|YOYO-Little-Champion)/')
 
 
@@ -335,6 +335,8 @@ def section_map(h, path=''):
     #   希臘幻境歷險標記應該寫『冥界 尋找水晶開關、冥界 拼圖線索』」
     #   → 互動遊戲學習光碟（Interactive-Game-Learning-Disc）比照可樂球光碟同一套規則
     is_korasho = ('Korasho-Disc' in _korasho) or ('Interactive-Game-Learning-Disc' in _korasho)
+    # 2026-12-27 15:10 孝瓏：「引導和主畫面也是整個遊戲的，跟大過關畫面一樣」
+    #   → 大標叫「引導」「主畫面」時也不吃前面的段落（只寫自己的名字）
     big = None
     last_lab = ''
     seen_first = False
@@ -378,7 +380,7 @@ def section_map(h, path=''):
                 if is_korasho and m.group(2) is not None:
                     is_big = 'sm' not in (m.group(2) or '')
                     if is_big:
-                        big = lab
+                        big = None if lab in KORASHO_NO_BIG else lab
                         cur = lab
                         sub = None
                         active = True
@@ -389,9 +391,13 @@ def section_map(h, path=''):
                         cur = big
                         active = True
                     else:
-                        _klab = (lab if lab in KORASHO_NO_BIG
-                                 else ((big + ' ' + lab)
-                                       if (big and not lab.startswith(big)) else lab))
+                        if lab in KORASHO_NO_BIG:
+                            # 2026-12-27 15:10 孝瓏：「引導和主畫面也是整個遊戲的，跟大過關畫面一樣」
+                            #   → 小標只寫自己的名字，不吃前面的大標
+                            _klab = lab
+                        else:
+                            _klab = ((big + ' ' + lab)
+                                     if (big and not lab.startswith(big)) else lab)
                         if last_lab and _klab == last_lab:
                             cur = last_lab          # 續小標 → 同一段繼續
                         else:
