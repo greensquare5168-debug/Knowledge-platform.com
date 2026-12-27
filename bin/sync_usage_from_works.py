@@ -342,6 +342,15 @@ def section_map(h, path=''):
     #   希臘幻境歷險標記應該寫『冥界 尋找水晶開關、冥界 拼圖線索』」
     #   → 互動遊戲學習光碟（Interactive-Game-Learning-Disc）比照可樂球光碟同一套規則
     is_korasho = ('Korasho-Disc' in _korasho) or ('Interactive-Game-Learning-Disc' in _korasho)
+    # 2026-12-27 20:37 孝瓏：「YOYO FUN輕鬆同步器，曲目頁標記要大標加小標，像 Royal Dessert
+    #   曲目頁要標記『小籠包VS漢堡包 臘味飯的由來』」
+    #   → YOYO FUN輕鬆 / 黑蕉FUN輕鬆 集數頁（.unit 大標 → .unit.sm 小標）標記＝大標＋小標
+    #     ① 大標（.unit，如 小籠包VS漢堡包／黑蕉急急問／YOYO FUN一下…）→ 記住 big，該段曲目只寫大標名
+    #     ② 小標（.unit.sm，如 臘味飯的由來／啦啦隊）→ 大標＋' '＋小標（除非小標自己已含大標名）
+    #     ③ 片尾曲（.unit.sm）→ 只寫自己（不吃大標）
+    #     ④ 空行後的普通段落 → 照原規則不標
+    is_fun_easy = ('/YOYO-Fun-Easy/' in _korasho) or ('/Black-Banana-Fun-Easy/' in _korasho)
+    FUN_EASY_NO_BIG = ('片尾曲', '片頭曲')
     # 2026-12-27 15:10 孝瓏：「引導和主畫面也是整個遊戲的，跟大過關畫面一樣」
     #   → 大標叫「引導」「主畫面」時也不吃前面的段落（只寫自己的名字）
     big = None
@@ -384,7 +393,34 @@ def section_map(h, path=''):
                 #     ② 例外：「大過關畫面」小標不成段 → 只用自己的名字、不吃前面的大標
                 #     ③ 續小標（命名跟上一首標記相同）→ 不重置，同一段繼續（空行不切段）
                 #   ⚠️ 只認 Korasho-Disc 路徑，不外擴到其他巧連智頁。
-                if is_korasho and m.group(2) is not None:
+                if is_fun_easy and m.group(2) is not None:
+                    is_big = 'sm' not in (m.group(2) or '')
+                    if is_big:
+                        big = None if lab in FUN_EASY_NO_BIG else lab
+                        cur = lab
+                        sub = None
+                        active = True
+                        last_lab = ''
+                    elif lab in FUN_EASY_NO_BIG:
+                        big = None
+                        cur = lab
+                        sub = None
+                        active = True
+                        last_lab = ''
+                    elif not lab:
+                        cur = big
+                        active = True
+                    else:
+                        _klab = ((big + ' ' + lab)
+                                 if (big and not lab.startswith(big)) else lab)
+                        if last_lab and _klab == last_lab:
+                            cur = last_lab
+                        else:
+                            cur = _klab
+                        active = True
+                    sub = None
+                    blank_li_seen = False
+                elif is_korasho and m.group(2) is not None:
                     is_big = 'sm' not in (m.group(2) or '')
                     if is_big:
                         big = None if lab in KORASHO_NO_BIG else lab
