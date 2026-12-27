@@ -161,8 +161,31 @@ TOKEN = re.compile(
 BLANKLI_RE = re.compile(r'class="[^"]*blankline')
 ROLE_SKIP = ('標題', '回來')
 
+# 2026-12-27 孝瓏：「大頭小狀元(包括YOYO小狀元)加個同步器，只有大頭、香蕉哥哥、人物、
+#   香博士時間、狀元小常識、簡介段落的音樂才標記」
+#   → 這兩族的集數頁「段落標記」只採白名單；其餘段落（達人／狀元／廣告後片段／片尾曲／
+#     下集預告／前集提要…）不寫段落標記（列照樣列，只是不加括號）。
+#   ⚠️ 認定範圍只看資料夾（Bighead-Little-Champion／YOYO-Little-Champion）——
+#     不能看內文「大頭小狀元」字樣：健康即時通頁的 CSS 註解也提到，會誤中。
+CHAMPION_WHITELIST = ('大頭', '香蕉哥哥', '人物', '香博士時間', '狀元小常識', '簡介')
+CHAMPION_PATH_RE = re.compile(r'(?:Bighead-Little-Champion|YOYO-Little-Champion)/')
 
-def section_map(h):
+
+def is_champion_page(h, path=''):
+    if path and CHAMPION_PATH_RE.search(path.replace(os.sep, '/')):
+        return True
+    return bool(re.search(r'<h1>(大頭小狀元|YOYO小狀元)', h or ''))
+
+
+def champion_ok(lab):
+    """白名單：完全同名，或「白名單名 + 空白 + 子題」（如「狀元小常識 蠶是完全變態的昆蟲」）"""
+    lab = (lab or '').strip()
+    if lab in CHAMPION_WHITELIST:
+        return True
+    return any(lab.startswith(w + ' ') for w in CHAMPION_WHITELIST)
+
+
+def section_map(h, path=''):
     """data-wl → 段落標記（list，照頁面順序；同一首出現多次會有 2 筆）
 
     2026-12-27 孝瓏：「不是每次都要加標記…要看空行」
@@ -197,6 +220,7 @@ def section_map(h):
             lab0 = re.sub(r'^\d+\s*', '', html.unescape(mm0.group(1)).strip()).strip()
             if lab0 and lab0 in html.unescape(title0):
                 first_unit_keep = True
+    champion = is_champion_page(h, path)
     seen_first = False
     in_first = False
     first_label = ''
@@ -250,6 +274,8 @@ def section_map(h):
                 lab = first_label
             else:
                 lab = cur + ' ' + sub if sub else cur
+            if champion and not champion_ok(cur):
+                continue        # 大頭小狀元／YOYO小狀元：只有白名單段落才標段落名
             out.setdefault(wl, []).append(lab)
     return out
 
@@ -266,7 +292,7 @@ def build_usages(track_ids):
         h = open(f, encoding='utf-8', errors='ignore').read()
         if 'data-wl="' not in h:
             continue
-        secs = section_map(h)
+        secs = section_map(h, f)
         for m in WLNAME_RE.finditer(h):
             wl = os.path.normpath(urllib.parse.unquote(m.group(1)))
             tp = wl if wl.endswith('.html') else wl + '/index.html'
