@@ -270,10 +270,14 @@ def section_map(h, path=''):
                 continue
             # 2026-12-27：作文探險隊 CD 的第 1 段（＝含片頭曲的那段）→ 標記寫段落名
             # （不寫「片頭曲」；片頭曲只在整集共用時才寫，如片尾曲那種）
+            # 孝瓏 11:53：「數字不用寫，應該是『（來寫日記吧！）』」→ 第 1 段的段落名
+            #   去掉開頭的單元編號（「1 來寫日記吧！」→「來寫日記吧！」）
             if in_first and first_label and cur in ('片頭曲',):
                 lab = first_label
             else:
                 lab = cur + ' ' + sub if sub else cur
+            if in_first and first_label:
+                lab = re.sub(r'^\d+\s*', '', lab).strip() or lab
             if champion and not champion_ok(cur):
                 continue        # 大頭小狀元／YOYO小狀元：只有白名單段落才標段落名
             out.setdefault(wl, []).append(lab)
