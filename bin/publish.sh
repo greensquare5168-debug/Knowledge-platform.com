@@ -46,6 +46,9 @@ python3 bin/sync_lib_top.py --apply | tail -1
 # ④c0a「來源網站／前往網站」一律在視窗上方（2026-12-21 孝瓏要求）
 python3 bin/sync_srccap_top.py --apply | tail -2
 
+# ④c0a2 有 YT 框 → 不要「來源網站：… 前往網站 ↗」字卡（留前往 YouTube ↗；孝瓏 2026-12-27 23:18）
+python3 bin/sync_yt_no_srccap.py --apply | tail -1
+
 # ④c0b 作品頁結構（標題 → 窗口 → 內容；2026-12-20 孝瓏要求）
 python3 bin/sync_workframe.py --apply | tail -2
 
