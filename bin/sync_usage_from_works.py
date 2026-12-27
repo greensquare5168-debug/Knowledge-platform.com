@@ -300,8 +300,10 @@ def section_map(h, path=''):
                 lab = first_label
             else:
                 lab = cur + ' ' + sub if sub else cur
-            if in_first and first_label:
-                lab = re.sub(r'^\d+\s*', '', lab).strip() or lab
+            # 2026-12-27 12:11 孝瓏（巧連智成長版截圖）：「標記裡不需要加數字」
+            #   → 段落標記一律去掉開頭的單元編號（「6 文字好好玩 手」→「文字好好玩 手」、
+            #     「2 巧虎生活日記 少數服從多數」→「巧虎生活日記 少數服從多數」）
+            lab = re.sub(r'^\d+\s*', '', lab).strip() or lab
             if champion and not champion_ok(cur) and not keep_label_track(wl):
                 continue        # 大頭小狀元／YOYO小狀元：只有白名單段落才標段落名（Techno-Kids／Jay-Bee 例外：人物標記保留）
             out.setdefault(wl, []).append(lab)
