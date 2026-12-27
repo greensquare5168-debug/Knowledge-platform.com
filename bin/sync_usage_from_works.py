@@ -174,7 +174,7 @@ SKIP_LABELS = ('哥哥姐姐', '廣告後片段', '動畫')
 SUBTAIL_LABELS = ('哥哥姐姐', '動畫')
 TOKEN = re.compile(
     r'<div class="blankline"'
-    r'|<li([^>]*)>'
+    r'|<li(\s[^>]*)?>'
     r'|<div class="unit([^>]*)data-label="([^"]*)"'
     r'|<span class="role">([^<]*)</span>'
     r'|data-wl="([^"]+)"'
@@ -182,6 +182,19 @@ TOKEN = re.compile(
 
 BLANKLI_RE = re.compile(r'class="[^"]*blankline')
 ROLE_SKIP = ('標題', '回來')
+
+# 2026-12-27 13:37 孝瓏：「Duckling March 大和 優子曲目頁 YOYO點點名 WOW(1) 要標記標題，
+#   Worms 曲目頁只顯示作品不加標記，加入同步器，但與其他作品不相通」
+#   → YOYO點點名「圖像單元」shape 頁的 <span class="role">標題</span> 也要當段落標題
+#     （其他作品的 span.role「標題」是曲目列註記 Ⓢ標題，照舊 ROLE_SKIP 不動）。
+#   ⚠️ 只認 shape 路徑（YOYO-Roll-Call/shape/）→ 與其他作品不相通，不外擴。
+SHAPE_PATH_RE = re.compile(r'/shape/[^/]+/')
+
+
+def is_shape_page(path=''):
+    p = '/' + (path or '').replace(os.sep, '/').lstrip('/')
+    return bool(SHAPE_PATH_RE.search(p))
+
 
 # 2026-12-27 孝瓏：「大頭小狀元(包括YOYO小狀元)加個同步器，只有大頭、香蕉哥哥、人物、
 #   香博士時間、狀元小常識、簡介段落的音樂才標記」
@@ -272,6 +285,8 @@ def section_map(h, path=''):
     #   被空行切掉沒標。只限 Benesse成長版dvd/ 這群頁，其他頁照原空行規則。
     _p = (path or '').replace(os.sep, '/')
     is_benesse = 'Benesse成長版dvd' in _p
+    # 圖像單元（shape）頁：<span class="role">標題</span> 當段落標題（僅限 shape 路徑）
+    shape_page = is_shape_page(path)
     # 2026-12-27 12:34 孝瓏：「巧連智dvd加入同步器段落不需標記數字，另外這個同步器是巧連智dvd，
     #   不要與其他的干擾」→ 去數字只限巧連智（Benesse）頁；其他節目（YOYO點點名專輯等）
     #   標記維持原樣（含數字），不要被本次規則影響。
@@ -339,7 +354,8 @@ def section_map(h, path=''):
         elif m.group(4) is not None:
             lab = html.unescape(m.group(4)).strip()
             # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
-            if lab and lab not in ROLE_SKIP:
+            # （例外：shape 圖像單元頁的 <span class="role">標題</span> 是段落標題）
+            if lab and (lab not in ROLE_SKIP or (shape_page and lab == '標題')):
                 cur = lab
                 sub = None
                 active = True
