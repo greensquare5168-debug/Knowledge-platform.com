@@ -126,8 +126,8 @@ def parse_episode(path):
                     cur = lab
                     after_blank = False
                 else:
-                    # 不是四大段落（例：片頭曲）→ 這段不處理
-                    cur = None
+                    # 不是四大段落（例：片頭曲）→ 不在本同步器範圍 → 標 MISSING（apply 端跳過）
+                    cur = 'MISSING'
                     after_blank = False
                 labels[wl] = cur
                 prev_was_first = True    # 小標列＝段落第一首

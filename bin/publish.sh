@@ -92,6 +92,10 @@ python3 bin/sync_qle_labels.py --apply | tail -2
 #      ※ 同樣排在 sync_usage_from_works 之後
 python3 bin/sync_wow_shape_labels.py --apply | tail -2
 
+# ④c6d 料理甜甜圈段落標記同步器（開場／材料／美味開動／回顧；空行後曲目只顯示作品不加標記；
+#      孝瓏 2026-12-27 S2、2026-12-28 S3）※ 排在 sync_usage_from_works 之後
+python3 bin/sync_cuisine_labels.py --season all --apply | tail -2
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
