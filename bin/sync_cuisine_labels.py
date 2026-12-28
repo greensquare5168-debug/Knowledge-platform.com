@@ -96,14 +96,24 @@ def parse_episode(path):
     missing_blank = []
     cur = None            # 目前段落（小標）
     after_blank = True    # 是否剛過空行／還沒進任何小標 → 之後的曲目無標記
+    # 跨 ul 的 <div class="blankline"> 也要算空行 → 依 UL/blankline 出現順序走
+    prev_end = i
     for um in UL_RE.finditer(seg):
         inner = um.group(2)
+        between = seg[prev_end:um.start()]
+        if 'class="blankline"' in between:
+            after_blank = True
+            cur = None
+        prev_end = um.end()
         lis = LI_RE.findall(inner)
         prev_was_first = False
         for k, li in enumerate(lis):
             if _is_blank_li(li):
-                # 段落內的空行（小標列之後的空行）只是排版，不是切段落 → 曲目仍屬本段落、要標記
-                # 段落外的空行（<div class="blankline"> 換到新 ul、且新 ul 沒有小標）→ 無標記
+                # 2026-12-28 孝瓏 S3：「空行後的曲目頁只顯示作品而不加標記」
+                #   → 空行之後的曲目＝無標記，直到下一個小標（.unit sm）出現。
+                #   ⚠️ 例外：小標段「第一首」後的空行只是排版
+                #     （S3 開場＝Aroony → 空行 → Top Of The Morning，兩首都標開場）
+                after_blank = True
                 prev_was_first = False
                 continue
             wl = _wl_of(li)
@@ -124,14 +134,19 @@ def parse_episode(path):
                 continue
             # 一般曲目列
             if prev_was_first:
-                # 段落第一首之後直接接第二首 → 中間要空行（孝瓏：The Whizzer 下面要空行）
-                # ⚠ 這首本身仍是同一段落（空行只是排版，不是切段落）
+                # 段落第一首之後直接接第二首 → 中間要空行（孝瓏 12-27：The Whizzer 下面要空行）
+                # ⚠ 2026-12-28 孝瓏 S3：開場段有兩首都要標（Aroony、Top Of The Morning）
+                #   → 同段第二首「也有標記」＝本來就同段，不用補空行（S3 全季不補）
+                #   只在「第二首不標（空行後無標記）」時才算缺空行 → 先記下，後頭再濾
                 missing_blank.append(wl)
                 prev_was_first = False
                 labels[wl] = cur
                 continue
             labels[wl] = None if after_blank else cur
     # 跨 ul 的「小標列之後」也視為第一首（ul 結束→blankline→下個 ul）
+    # 2026-12-28 孝瓏 S3：同段多首都標（開場 Aroony＋Top Of The Morning）→ S3 不需補空行
+    if 'S3' in path.replace(os.sep, '/'):
+        missing_blank = []
     return labels, missing_blank
 
 
