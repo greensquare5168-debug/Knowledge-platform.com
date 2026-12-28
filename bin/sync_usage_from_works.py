@@ -206,7 +206,7 @@ def is_shape_page(path=''):
 #     不能看內文「大頭小狀元」字樣：健康即時通頁的 CSS 註解也提到，會誤中。
 CHAMPION_WHITELIST = ('大頭', '香蕉哥哥', '人物', '香博士時間', '狀元小常識', '簡介')
 # 可樂球光碟小標例外：不成「大標＋小標」的（整個遊戲的畫面）
-KORASHO_NO_BIG = ('大過關畫面', '主畫面', '引導')  # 2026-12-27 15:10 孝瓏：引導、主畫面也是整個遊戲的，跟大過關畫面一樣只寫自己的名字
+KORASHO_NO_BIG = ('大過關畫面', '引導')  # 2026-12-28 孝瓏：例外只有片頭曲／引導／大過關畫面；「主畫面」要吃大標（公益任務 主畫面）
 CHAMPION_PATH_RE = re.compile(r'(?:Bighead-Little-Champion|YOYO-Little-Champion)/')
 
 
@@ -398,7 +398,12 @@ def section_map(h, path=''):
         elif m.group(1) is not None:
             if BLANKLI_RE.search(m.group(1)):
                 sub = None
-                if is_benesse and not blank_li_seen:
+                # 2026-12-28 10:44：shape 圖像單元頁（<span class="role">標題</span> 後
+                #   第一個 li.blankline）→ 標題段到空行為止，空行後只顯示作品（不吃標題）
+                #   → 空行照常重置 active（原本被 is_benesse 當段內空行不重置，會誤延續）
+                if shape_page:
+                    active = False
+                elif is_benesse and not blank_li_seen:
                     blank_li_seen = True   # 段內第一個 li.blankline（標題列後）不重置
                 else:
                     active = True if keep_first else False
@@ -474,6 +479,9 @@ def section_map(h, path=''):
                 elif is_korasho and m.group(2) is not None:
                     is_big = 'sm' not in (m.group(2) or '')
                     if is_big:
+                        # 2026-12-28 孝瓏：「除了片頭曲、引導、大過關畫面標註自己，
+                        #   其他大標加小標」→ 「主畫面」不再是例外 → big 保留
+                        # （公益任務 主畫面）
                         big = None if lab in KORASHO_NO_BIG else lab
                         cur = lab
                         sub = None
@@ -517,6 +525,10 @@ def section_map(h, path=''):
             lab = html.unescape(m.group(4)).strip()
             # 「標題」是曲目列的註記（Ⓢ標題），不是段落標題 → 忽略、不動目前段落
             # （例外：shape 圖像單元頁的 <span class="role">標題</span> 是段落標題）
+            # 2026-12-28 10:44 孝瓏：其他曲目「只要顯示作品」→ shape 頁的 span.role
+            #   沒有真正「標題」後面的曲目，空行後就不標（已有 shape_page 空行處理）
+            if shape_page:
+                _ = None
             if lab == '下段預告' and is_fun_easy:
                 # 2026-12-27 20:42 孝瓏：「不是，是要標記，但是只標自己，像片頭尾曲」
                 #   → FUN輕鬆 集數頁的 ↓段預告 要標、但不吃大標（只寫「下段預告」）
