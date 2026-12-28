@@ -101,6 +101,9 @@ python3 bin/sync_cuisine_labels.py --season all --apply | tail -2
 #      Beat Bodge 與下面曲目之間要空行）※ 排在 sync_usage_from_works 之後
 python3 bin/sync_fun_travelogue_labels.py --apply | tail -2
 
+# ④c6f 作者同步器（多位作者依首字母排序；孝瓏 2026-12-28。曲目頁 albumartist 為正本）
+python3 bin/sync_composer_order.py --apply | tail -3
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
