@@ -582,7 +582,14 @@ def section_map(h, path=''):
                 continue
             if lab and (lab not in ROLE_SKIP or ((shape_page or wow_page) and lab == '標題')
                         or (tidatu_page and lab == '說明')):
-                cur = lab
+                # 2026-12-28 21:20 孝瓏（Spectacular → 滴答兔與小勇士 海盜船）：
+                #   「不是寫三次，是作品寫一次，像：海盜船（第一關 大力水手 說明、第二關 …）」
+                #   → 滴答兔頁的 role「說明」要帶眼前那個 unit 大標（第一關 大力水手 說明），
+                #     不是光禿禿的「說明」。大標在 cur_big（單位 data-label，去數字）。
+                if tidatu_page and lab == '說明' and cur_big:
+                    cur = (html.unescape(cur_big).strip() + ' 說明')
+                else:
+                    cur = lab
                 sub = None
                 active = True
         elif m.group(5) is not None:
@@ -817,6 +824,22 @@ def main():
             dels = [t for t in dels if t not in alias_works]
         adds = sorted(exp_targets - cur_targets)
 
+        # 2026-12-28 21:20 孝瓏：「不是寫三次，是作品寫一次，像：
+        #   水果冰淇淋 滴答兔與小勇士 海盜船（第一關 大力水手 說明、第二關 彩虹島歷險 說明、第三關 登上海盜船 說明）」
+        #   → 同一作品（同一 target）在頁上只留一列；多段時把標記用「、」串起來。
+        #   舊資料（例 Spectacular 三列）→ 併成第一列、其餘刪掉，第一列標記＝全部段落串起來。
+        dup_dels = []          # [(frag, tgt)] 重複列（非第一列）
+        merged_lbl = {}        # tgt → '、'.join(全部段落)
+        if not adds:
+            seen_t = {}
+            for frag, tgt in cur:
+                seen_t.setdefault(tgt, []).append(frag)
+            for tgt, frags in seen_t.items():
+                if tgt in dels or len(frags) < 2:
+                    continue
+                for f2 in frags[1:]:
+                    dup_dels.append((f2, tgt))
+
         # 排序基準：同一個 work 只補一筆（作品頁同一首用兩次也是只列一筆）
         # 2026-12-27：C. 改標記 —— 列已存在但段落標記要重算（空行後的曲目 → 拿掉括號；
         #   多段時把各段用「、」串起來）。不改文字/連結，只改 span.lbl
@@ -825,23 +848,34 @@ def main():
             by_work = {}
             for e in exp:
                 by_work.setdefault(e['work'], e)
+            # 重複列（同 target 第 2 列以後）→ 用出現次序判斷要跳過哪幾列
+            # （三列內容一字不差時用 frag 比會全部命中 → 一列都不改）
+            _dup_skip = {}
+            for f2, t2 in dup_dels:
+                _dup_skip.setdefault(t2, []).append(f2)
             for frag, tgt in cur:
                 if tgt in dels:
+                    continue
+                if _dup_skip.get(tgt):
+                    _dup_skip[tgt].pop(0)
                     continue
                 rec = by_work.get(tgt)
                 if not rec:
                     continue
                 want_parts = []
                 _seen_l = set()
+                _seen2 = set()
                 for e2 in exp:
                     if e2['work'] == tgt:
-                        l = (e2.get('lbl') or '').strip()
-                        # 2026-12-27：同一曲目在同一個段落被貼兩次（例 黑蕉FUN輕鬆 EP23 兩首
-                        #   天国と地獄 中的一段相同 lbl）→ 之前 want_parts 因 lbl 不同文字去重失敗
-                        #   會出現「蘋果派啦啦隊2」這種多餘後綴 → 變成整句去重
-                        if l and l not in _seen_l:
-                            _seen_l.add(l)
-                            want_parts.append(l)
+                        l2 = (e2.get('lbl') or '').strip()
+                        # 2026-12-28 21:20 孝瓏：「不是寫三次，是作品寫一次，像：
+                        #   （第一關 大力水手 說明、第二關 彩虹島歷險 說明、第三關 登上海盜船 說明）」
+                        #   → 同一作品的多段（lbl 已是「A、B、C」整串）再拆開用「、」串起來去重。
+                        for l in (l2.split('、') if l2 else []):
+                            l = l.strip()
+                            if l and l not in _seen_l:
+                                _seen_l.add(l)
+                                want_parts.append(l)
                 want = '、'.join(want_parts)
                 # 括號可能有兩種寫法：正常 </span> 結尾，或舊資料漏了 </span>（「（…）</li>」）
                 gm = re.search(r'<span class="lbl">（(.*?)）(?:</span>|(?=</li>))', frag)
@@ -855,7 +889,7 @@ def main():
                     continue
                 if got_cmp != want_cmp:
                     relabel.append((frag, tgt, got, want))
-        if not adds and not dels and not relabel:
+        if not adds and not dels and not relabel and not dup_dels:
             continue
 
         changed.append((p, adds, dels, relabel))
@@ -882,6 +916,26 @@ def main():
                 if tgt in dels:
                     # 只刪一次（同 target 多列 → 只留一列；此處一律刪掉重複）
                     newh = newh.replace(frag, '', 1)
+            # A2. 同作品重複列 → 只留第一列（孝瓏 12-28：作品寫一次，多段用「、」串）
+            #    ⚠️ 三列 HTML 一字不差時 replace(frag) 會刪到第一列 →
+            #    用「依出現次序找第 n 筆」定位，跳過第一列再刪。
+            for tgt in sorted(set(t for _f, t in dup_dels)):
+                n_dup = sum(1 for _f, t in dup_dels if t == tgt)
+                frags_t = [f for f, t in cur if t == tgt]
+                if len(set(frags_t)) == 1 and frags_t:
+                    # 內容完全一樣：從第 2 筆起刪
+                    base = frags_t[0]
+                    n_total = len(frags_t)
+                    # 找到第一列的位置 → 之後的取代
+                    first_at = newh.find(base)
+                    if first_at >= 0:
+                        tail = newh[first_at + len(base):]
+                        tail = tail.replace(base, '', n_dup)
+                        newh = newh[:first_at + len(base)] + tail
+                    continue
+                for idd, (f2, t2) in enumerate(dup_dels):
+                    if t2 == tgt:
+                        newh = newh.replace(f2, '', 1)
             # C. 改段落標記（重算）→ 只碰 span.lbl
             for frag, tgt, got, want in relabel:
                 nf = frag
