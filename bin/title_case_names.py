@@ -38,8 +38,14 @@ TITLE_RE = re.compile(r'<title>([\s\S]*?)</title>')
 CRUMB_TAIL_RE = re.compile(r'(</a>\s*/\s*)([^<]+)(</div>)')
 
 
+APOS_SUFFIX_RE = re.compile(r"(['\u2019])([A-Za-z]+)$")
+
+
 def tc(s):
-    """每個英文單字首字母大寫；保留原有大寫（縮寫）與非英文字"""
+    """每個英文單字首字母大寫；保留原有大寫（縮寫）與非英文字
+    修（2026-12-28 孝瓏：「Ain'T It So 請改成 Ain't It So」）：撇號後的詞尾一律小寫
+      （Ain'T→Ain't、Don'T→Don't、Can'T→Can't），不再被「首字母大寫」誤抬。
+    """
     out = []
     for w in s.split(' '):
         if not w:
@@ -47,6 +53,7 @@ def tc(s):
             continue
         if w[0].islower() and w[0].isalpha():
             w = w[0].upper() + w[1:]
+        w = APOS_SUFFIX_RE.sub(lambda m: m.group(1) + m.group(2).lower(), w)
         out.append(w)
     return ' '.join(out)
 
