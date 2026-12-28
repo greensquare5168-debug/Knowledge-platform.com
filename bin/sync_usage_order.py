@@ -224,6 +224,31 @@ def _merge_show(show):
     return SHOW_MERGE.get(show, show)
 
 
+
+_CN = {'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10}
+
+
+def _cn_num_key(txt):
+    """同一作品多列（第一關／第二關／第三關…）→ 依中文字序排；無『第…關』者原樣。
+    2026-12-28 孝瓏（Spectacular 海盜船）：三關標記被 ASCII 序排成 一→三→二，改用中文數字序。"""
+    m = re.search(r'第\s*([一二三四五六七八九十]+)\s*關', txt or '')
+    if not m:
+        return txt or ''
+    cn = m.group(1)
+    if cn == '十':
+        n = 10
+    elif cn.startswith('十'):
+        n = 10 + _CN.get(cn[1], 0)
+    elif cn.endswith('十'):
+        n = _CN.get(cn[0], 0) * 10
+    elif '十' in cn:
+        a, b = cn.split('十')
+        n = _CN.get(a, 0) * 10 + _CN.get(b, 0)
+    else:
+        n = _CN.get(cn, 0)
+    return '第%04d關' % n + txt
+
+
 def tile_key(li):
     m = re.search(r'<a href="([^"]+)"', li)
     k = tolocal(m.group(1), CURPAGE[0]) if m else None
@@ -281,9 +306,9 @@ def tile_key(li):
         else:
             show_key = show_rank
         return (0, str(br), show_key, (show_rank if show_key == rk else _natural(show or '')),
-                rk, str(_episode_no(txt)).zfill(8), _natural(txt), txt)
+                rk, str(_episode_no(txt)).zfill(8), _cn_num_key(txt), _natural(txt), txt)
     # 完全認不出 → 最後
-    return (1, '99', '', '9' * 8, '9' * 8, _natural(txt), txt)
+    return (1, '99', '', '9' * 8, '9' * 8, _cn_num_key(txt), _natural(txt), txt)
 
 
 UL = re.compile(r'(<ul class="entries">)((?:(?!</ul>).)*)(</ul>)', re.S)
