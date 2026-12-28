@@ -22,6 +22,9 @@ CAP_RE = re.compile(r'\n?<div class="srccap">[\s\S]*?</div>')
 # 2026-12-28 09:37 孝瓏：「「前往 YouTube ↗」也不要了，因為窗口就有前往功能了」→ 連 YouTube 那張也刪
 SRC_CAP_RE = re.compile(r'\n?<div class="srccap">(?:(?!</div>)[\s\S])*?前往網站[\s\S]*?</div>')
 YT_CAP_RE = re.compile(r'\n?<div class="srccap">\s*YouTube[\s\S]*?</div>')
+# 2026-12-28 12:10 孝瓏：「有了YT視窗就不用官網視窗了」
+#   → 有 .ytframe 的頁面，官網視窗 srcframe/srcwin 整個移除（連 frame 本身）
+SRCFRAME_RE = re.compile(r'\n?<div class="(?:srcframe|srcwin)"[^>]*?(?:data-src|src)="[^"]*"[^>]*>\s*</div>')
 
 
 def main():
@@ -34,7 +37,8 @@ def main():
             continue
         new, n1 = SRC_CAP_RE.subn('', h, count=1)
         new, n2 = YT_CAP_RE.subn('', new, count=1)
-        n = n1 + n2
+        new, n3 = SRCFRAME_RE.subn('', new, count=1)
+        n = n1 + n2 + n3
         if n:
             tot += n
             files += 1
