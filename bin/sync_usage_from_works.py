@@ -514,6 +514,34 @@ def section_map(h, path=''):
                         active = True
                     sub = None
                     blank_li_seen = False
+                elif tidatu_page and m.group(2) is not None:
+                    # 2026-12-28 18:30 孝瓏：「滴答兔與小勇士同步器，標記要大標加小標，
+                    #   除了引導和大過關畫面只標註自己」
+                    #   → 滴答兔與小勇士各關（div.unit 大標，如 第一關 DOREMI音樂田）
+                    #     ＋ 小標（div.unit.sm，如 遊戲）→ 標記＝「大標 小標」
+                    #   例外（只寫自己、不吃大標）：引導／大過關畫面
+                    #   （片頭曲等 role 標記在另一分支處理）
+                    is_big = 'sm' not in (m.group(2) or '')
+                    if is_big:
+                        big = None if lab in KORASHO_NO_BIG else lab
+                        cur = lab
+                        active = True
+                    elif not lab:
+                        cur = big
+                        active = True
+                    else:
+                        if lab in KORASHO_NO_BIG:
+                            _klab = lab
+                        else:
+                            _klab = ((big + ' ' + lab)
+                                     if (big and not lab.startswith(big)) else lab)
+                        if last_lab and _klab == last_lab:
+                            cur = last_lab
+                        else:
+                            cur = _klab
+                        active = True
+                    sub = None
+                    blank_li_seen = False
                 else:
                     cur = lab
                     sub = None
