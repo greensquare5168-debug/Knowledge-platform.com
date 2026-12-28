@@ -96,6 +96,12 @@ def main():
             head=name.split(' - ')[0].strip()
             if head and head.lower()==h1.lower() and head!=h1:
                 name=h1+(' - '+ar if ar else '')
+        # 2026-12-28 孝瓏：「曲目的作者如有多位，應按照開頭字母排序，加入網站同步器」
+        #   曲目頁 albumartist 是作者寫法／順序的正本 → 作品頁寫的若是多位作者（& 連接）且順序不同 → 用曲目頁寫法
+        if h1 and ar and ' - ' in name:
+            head, tail = name.split(' - ', 1)
+            if head.strip().lower() == h1.lower() and '&' in tail and tail.strip() != ar.strip():
+                name = h1 + ' - ' + ar
         out[tgt]=[w, name, lbl]
     # 2026-12-19 補：作品頁沒寫名稱（或 only 空）→ 用曲目頁 h1 + albumartist 當名稱
     for tgt,rec in info.items():
