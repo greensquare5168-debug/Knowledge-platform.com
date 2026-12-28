@@ -282,6 +282,7 @@ def section_map(h, path=''):
     cur = None
     sub = None
     active = False
+    cur_big = ''      # 巧連智學習版 DVD：目前單位大標（data-label，去數字）｜2026-12-28 11:23
     # 巧連智（Benesse）成長版 DVD 頁：單元第 1 列（<li class="u4-after-unit">）後面那個
     # <li class="blankline"> 不重置 active（段內還有曲目 → 算同一段落）。
     # 孝瓏 2026-12-27 12:09：「Hat & Cane 曲目頁裡的巧連智成長版 2010年03月號 DVD
@@ -289,6 +290,12 @@ def section_map(h, path=''):
     #   被空行切掉沒標。只限 Benesse成長版dvd/ 這群頁，其他頁照原空行規則。
     _p = (path or '').replace(os.sep, '/')
     is_benesse = 'Benesse成長版dvd' in _p
+    # 2026-12-28 11:23 孝瓏：「Unicycle Show 曲目頁的巧連智學習版 2011年04月號 DVD 要標記
+    #   『數的樂園 立體形狀變變變 標題、英語好好玩 How do you get there? 標題』」
+    #   → 巧連智學習版 DVD（Benesse/Learn/DVD/…）頁的 <span class="role">標題</span>
+    #     也要當段落標題（該列就是「標題曲」＝Unicycle Show）。
+    #     ⚠️ 只認 Benesse/Learn/DVD/ 路徑；其他 Benesse 頁的 span.role「標題」照舊忽略。
+    learn_dvd_page = '/Benesse/Learn/DVD/' in ((path or '').replace(os.sep, '/') + '/')
     # 圖像單元（shape）頁：<span class="role">標題</span> 當段落標題（僅限 shape 路徑）
     shape_page = is_shape_page(path)
     # 2026-12-27 14:41 孝瓏：「wow信箱同步器，除了 Belly Laughs 曲目頁要標記標題，
@@ -512,6 +519,7 @@ def section_map(h, path=''):
                     sub = None
                     active = True
                     blank_li_seen = False
+                cur_big = re.sub(r'^\d+\s*', '', lab).strip()
                 if first_unit_keep:
                     # 第 1 個 unit 之後就關掉 keep_first；第 1 個 unit 本身設 in_first
                     if seen_first:
@@ -529,6 +537,14 @@ def section_map(h, path=''):
             #   沒有真正「標題」後面的曲目，空行後就不標（已有 shape_page 空行處理）
             if shape_page:
                 _ = None
+            if lab == '標題' and learn_dvd_page:
+                # 2026-12-28 11:23 孝瓏：巧連智學習版 DVD 頁的 role 標題 是「標題曲」本身
+                #   → 標記＝單位大標（data-label，去數字）＋「 標題」，例
+                #     「數的樂園 立體形狀變變變 標題」；多個單元用「、」串（section_map 已併）
+                cur = ((html.unescape(cur_big).strip() + ' 標題') if cur_big else '標題')
+                sub = None
+                active = True
+                continue
             if lab == '下段預告' and is_fun_easy:
                 # 2026-12-27 20:42 孝瓏：「不是，是要標記，但是只標自己，像片頭尾曲」
                 #   → FUN輕鬆 集數頁的 ↓段預告 要標、但不吃大標（只寫「下段預告」）
