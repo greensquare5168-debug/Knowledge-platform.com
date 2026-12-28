@@ -96,6 +96,11 @@ python3 bin/sync_wow_shape_labels.py --apply | tail -2
 #      孝瓏 2026-12-27 S2、2026-12-28 S3）※ 排在 sync_usage_from_works 之後
 python3 bin/sync_cuisine_labels.py --season all --apply | tail -2
 
+# ④c6e YOYO嘻遊記 第05季 段落標記同步器（片頭曲／片尾曲／下段預告；
+#      孝瓏 2026-12-28：Beat Bodge 標片頭曲、Caribbean Cocktail 標片尾曲、Luv Conga 標下段預告，
+#      Beat Bodge 與下面曲目之間要空行）※ 排在 sync_usage_from_works 之後
+python3 bin/sync_fun_travelogue_labels.py --apply | tail -2
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
