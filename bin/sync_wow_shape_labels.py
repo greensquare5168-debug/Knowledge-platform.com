@@ -39,13 +39,25 @@ ROLE_HEAD = re.compile(r'<span class="role">\s*標題\s*</span>.*?class="wlname"
 
 
 def parse_work_page(ep_dir):
-    """作品頁 → {曲名lower: '標題'}（只有 role 標題那首有標記；其他回傳 None=不加）"""
+    """作品頁 → {曲名lower: '標題'}（role 標題 段內、空行前的曲目才算標題；空行後只顯示作品）"""
     h = open(os.path.join(ep_dir, 'index.html'), encoding='utf-8').read()
     out = {}
     for m in ROLE_HEAD.finditer(h):
         name = html.unescape(m.group(1)).split(' - ')[0].strip().lower()
         if name:
             out[name] = '標題'
+    # 空行（blankline）之後的曲目再抓到的標題要去掉
+    seg = h
+    for mm in re.finditer(r'<li[^>]*class="[^"]*blankline', h):
+        pass
+    # 逐段：以 blankline li 為界，只有第一段（空行前）的 role 標題有效
+    parts = re.split(r'<li[^>]*class="[^"]*blankline[^>]*>.*?</li>', h, flags=re.S)
+    out = {}
+    if parts:
+        for m in ROLE_HEAD.finditer(parts[0]):
+            name = html.unescape(m.group(1)).split(' - ')[0].strip().lower()
+            if name:
+                out[name] = '標題'
     return out
 
 
