@@ -55,8 +55,11 @@ TOKEN = re.compile(
 SEQ_PREFIX = re.compile(r'^\d+\s+')
 LI_RE = re.compile(r'<li[^>]*>(?:(?!</li>).)*?</li>', re.S)
 # 2026-12-27 只處理光碟類（可樂球光碟／互動遊戲學習光碟）；其他 Benesse（雜誌、DVD、ABC Bubbles…）不動
+# 2026-12-29 孝瓏：「Making Dough Figures 曲目頁 巧連智幼幼版 2008年02月號 巧虎歡樂城DVD 沒加標記」
+# → 解除只處理光碟類的限制，整個 Benesse（含幼幼版DVD、低年級讀本、中年級寫作探險隊、ABC Bubbles…）
+#   一律依作品頁 div.unit[data-label] 自動加段落標記（預設關閉 DISC_ONLY）
 DISC_ONLY = ('Korasho-Disc', 'Interactive-Game-Learning-Disc')
-ALLOW_DISC_ONLY = True
+ALLOW_DISC_ONLY = False
 LBL_RE = re.compile(r'<span class="lbl">（[^<）]*）(?:</span>)?')
 LBL_TXT = re.compile(r'(<span class="lbl">)（[^<）]*）(?:</span>)?')
 # 曲名正規化：全形/半形括號統一後再比（避免「來學注音嘍！（一」這種截斷）
