@@ -109,6 +109,9 @@ python3 bin/sync_composer_order.py --apply | tail -3
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
+# ④d2 空行重疊同步器（孝瓏 2026-12-29：空行只出現一次，不准兩個重疊）
+python3 bin/sync_no_double_blank.py --apply | tail -2
+
 echo "⑤ 連結健檢…"
 OUT=$(python3 bin/linkcheck_site.py | head -1)
 echo "$OUT"
