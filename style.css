@@ -8756,3 +8756,8 @@ html body .album-card > ul.entries:has(> li > .unit.sm) + div.blankline:has(+ ul
 body[data-show="黑蕉fun輕鬆"] .album-card .unit,
 body[data-show="黑蕉fun輕鬆"] .album-card .unit *{font-weight:700 !important;color:#111111 !important;font-style:normal !important;-webkit-text-stroke:0 !important;text-shadow:none !important;background:none !important;border:0 !important;box-shadow:none !important;animation:none !important}
 /* v559 END */
+
+/* 2026-12-30 孝瓏：只有「專輯頁／曲目頁／使用公司作品頁」保留白色區域（.album-card 白底框）；
+   品牌頁與 /music/library/ 等清單頁（頁面內有 .albumlist.cards 專輯卡片牆）白底外框拿掉，
+   卡片直接放在灰底上（像音韶文化的卡片），一行仍維持五個（.albumlist.cards 既有規則） */
+body:has(.albumlist.cards) .album-card{background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin-bottom:0 !important}
