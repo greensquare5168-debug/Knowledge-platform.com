@@ -8764,7 +8764,7 @@ body:has(.albumlist.cards) .album-card{background:transparent !important;border:
 
 /* 2026-12-30 孝瓏：品牌頁／圖書館首頁的卡片牆放大（像音韶文化：版面接近滿版、左右各留一些空間），
    跟頁首 .site-head>.wrap 同寬 1420px；仍維持一行五個（.albumlist.cards 的 grid 規則不變） */
-body:has(.albumlist.cards) .wrap{max-width:1420px !important;margin-left:auto !important;margin-right:auto !important;padding-left:24px !important;padding-right:24px !important}
+body:has(.albumlist.cards) .wrap{max-width:1200px !important;margin-left:auto !important;margin-right:auto !important;padding-left:24px !important;padding-right:24px !important}
 @media(max-width:760px){body:has(.albumlist.cards) .wrap{padding-left:10px !important;padding-right:10px !important}}
 
 /* 2026-12-30 孝瓏：音樂圖書館首頁（/music/library/）標題「音樂圖書館」置中 */
