@@ -8761,3 +8761,8 @@ body[data-show="黑蕉fun輕鬆"] .album-card .unit *{font-weight:700 !important
    品牌頁與 /music/library/ 等清單頁（頁面內有 .albumlist.cards 專輯卡片牆）白底外框拿掉，
    卡片直接放在灰底上（像音韶文化的卡片），一行仍維持五個（.albumlist.cards 既有規則） */
 body:has(.albumlist.cards) .album-card{background:transparent !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;padding:0 !important;margin-bottom:0 !important}
+
+/* 2026-12-30 孝瓏：品牌頁／圖書館首頁的卡片牆放大（像音韶文化：版面接近滿版、左右各留一些空間），
+   跟頁首 .site-head>.wrap 同寬 1420px；仍維持一行五個（.albumlist.cards 的 grid 規則不變） */
+body:has(.albumlist.cards) .wrap{max-width:1420px !important;margin-left:auto !important;margin-right:auto !important;padding-left:24px !important;padding-right:24px !important}
+@media(max-width:760px){body:has(.albumlist.cards) .wrap{padding-left:10px !important;padding-right:10px !important}}
