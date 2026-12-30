@@ -8769,3 +8769,8 @@ body:has(.albumlist.cards) .wrap{max-width:1200px !important;margin-left:auto !i
 
 /* 2026-12-30 孝瓏：音樂圖書館首頁（/music/library/）標題「音樂圖書館」置中 */
 body.libhome .album-card>h1{text-align:center}
+
+/* 2026-12-30 孝瓏：品牌頁（含音樂圖書館首頁）標題置中；品牌頁標題上方放品牌 logo（與音樂圖書館卡片同一張圖，裡外同步） */
+body:has(.albumlist.cards) .album-card>h1{text-align:center}
+.brandlogo{display:flex;justify-content:center;align-items:center;margin:4px 0 12px}
+.brandlogo img{max-width:300px;max-height:130px;width:auto;height:auto;object-fit:contain;display:block}

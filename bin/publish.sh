@@ -84,6 +84,9 @@ python3 bin/sync_brand_filter.py --apply | tail -3
 # ④c3a 專輯卡片名稱去編號（孝瓏 2026-12-30：編號只能出現在卡片左上角 codechip，卡片名稱不出現）
 python3 bin/sync_card_names.py --apply | tail -2
 
+# ④c3b 品牌頁 logo 同步器（孝瓏 2026-12-30：品牌頁標題上方 logo＝音樂圖書館卡片同一張圖）
+python3 bin/sync_brand_logo.py --apply | tail -2
+
 # ④c4 專輯頁頁眉同步器（封面→專輯名→編號；不寫風格；2026-12-20 孝瓏要求）
 python3 bin/sync_album_header.py --apply | tail -2
 
