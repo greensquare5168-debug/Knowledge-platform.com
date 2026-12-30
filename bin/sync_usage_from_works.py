@@ -289,7 +289,8 @@ def section_map(h, path=''):
     #   要標記文字好好玩 手」→ 該段（6 文字好好玩 手）的標題列→li.blankline→3 首
     #   被空行切掉沒標。只限 Benesse成長版dvd/ 這群頁，其他頁照原空行規則。
     _p = (path or '').replace(os.sep, '/')
-    is_benesse = 'Benesse成長版dvd' in _p
+    # 2026-12-30 目錄改名：Benesse/Grow/Benesse成長版dvd → Benesse/Grow/DVD（新舊都認）
+    is_benesse = ('Benesse成長版dvd' in _p) or ('/Benesse/Grow/DVD/' in (_p + '/'))
     # 2026-12-28 11:23 孝瓏：「Unicycle Show 曲目頁的巧連智學習版 2011年04月號 DVD 要標記
     #   『數的樂園 立體形狀變變變 標題、英語好好玩 How do you get there? 標題』」
     #   → 巧連智學習版 DVD（Benesse/Learn/DVD/…）頁的 <span class="role">標題</span>
