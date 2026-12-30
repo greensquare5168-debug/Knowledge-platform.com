@@ -653,6 +653,9 @@ def build_usages(track_ids):
             else:
                 tn, ar = text, ''
             h1, artist, album = ident
+            # 曲名本身含 ' - '（例：Silent Running - Chase）→ 整串直接比「曲名 - 作者」
+            if norm_cmp(text) == norm_cmp(h1 + ' - ' + artist):
+                tn, ar = h1, artist
             _tn_full = tn
             tn = re.sub(r'\s*[\(\（][^\)\）]*(?:mix|sec|sting|vocal|edit|short|long|loop|underscore|\d+\s*sec)[^\)\）]*[\)\）]\s*$', '', tn, flags=re.I).strip() or tn
             # 四項比對（連結已由 data-wl 通過；曲名/作者/專題 lbl）
