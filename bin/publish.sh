@@ -121,6 +121,9 @@ python3 bin/sync_composer_order.py --apply | tail -3
 # ④c6g 作者筆名→本全名 全站同步器（孝瓏 2026-12-31：作品頁列／search-index／tree.json／worklinks 對齊曲目頁）
 python3 bin/sync_author_fullname.py --apply | tail -2
 
+# ④c6h 曲目頁標記文字←作品頁段落顯示文字（孝瓏 2027-01-01：data-label 與顯示文字不一致時對齊）
+python3 bin/sync_usage_label_text.py --apply | tail -2
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
