@@ -118,6 +118,9 @@ python3 bin/sync_fun_travelogue_labels.py --apply | tail -2
 # ④c6f 作者同步器（多位作者依首字母排序；孝瓏 2026-12-28。曲目頁 albumartist 為正本）
 python3 bin/sync_composer_order.py --apply | tail -3
 
+# ④c6g 作者筆名→本全名 全站同步器（孝瓏 2026-12-31：作品頁列／search-index／tree.json／worklinks 對齊曲目頁）
+python3 bin/sync_author_fullname.py --apply | tail -2
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
