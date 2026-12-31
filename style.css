@@ -8780,7 +8780,7 @@ body:has(.albumlist.cards) .album-card>h1{text-align:center}
 .brandlogo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 
 /* ==== 2026-12-31 孝瓏：「背景全白了，請修正」→ 大頭／YOYO小狀元 頁面底色改回站台淺灰（v566） ==== */
-html body[data-show="大頭小狀元"],
-html body[data-show="YOYO小狀元"]{background:var(--bg) !important}
-html body[data-show="大頭小狀元"] main.wrap .content,
-html body[data-show="YOYO小狀元"] main.wrap .content{background:transparent !important}
+html body[data-show="大頭小狀元"]:not(#v566):not(#v566):not(#v566),
+html body[data-show="YOYO小狀元"]:not(#v566):not(#v566):not(#v566){background:var(--bg) !important}
+html body[data-show="大頭小狀元"] main.wrap .content:not(#v566):not(#v566):not(#v566),
+html body[data-show="YOYO小狀元"] main.wrap .content:not(#v566):not(#v566):not(#v566){background:transparent !important}
