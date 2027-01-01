@@ -8,11 +8,14 @@
 自動去抓封面存進 assets/covers/，這樣新專輯不必等使用者上傳圖片。
 
 抓圖順序（都失敗才放棄，並印出來）：
-  ① 頁面上已是遠端圖（http…）→ 直接沿用，抓回來存本機（避免熱鏈失效）
-  ② APM Music 官方 CD 圖：https://static.prod.apmmusic.com/images/cd/<SIZE>/<CODE>_<CODE>_<NUM>.jpg
-     （KOS／PML 等 APM 品牌可用；SIZE 試 500x500 → 228x228 → 115x115）
-  ③ YouTube：該專輯第一首曲目頁的 ytframe 影片 → maxresdefault 縮圖（16:9，專輯圖置中）
-     → 取正中央正方形（自動偵測左右補邊），存 740x740
+  ① 品牌官網封面（孝瓏 2027-01-01 22:33 提供的三個站，畫質最好）
+     · Intervox（IVOX）：https://storage.googleapis.com/rsm-intervox-staging/uploads/album/<code>/<code>.jpg
+     · Point Music（PML／PCPM）：web-api.pointmusic.com.tw GraphQL searchAlbum → artworkInfo
+     · Universal Production Music：站台擋爬（Incapsula 403）→ 略過
+  ② YouTube：該專輯第一首曲目頁的 ytframe 影片 → maxresdefault 縮圖（16:9，專輯圖置中）
+     → 取正中央正方形，存 740x740
+  ③ APM Music 官方 CD 圖：https://static.prod.apmmusic.com/images/cd/<SIZE>/<CODE>_<CODE>_<NUM>.jpg
+     （只有 115x115 公開；SIZE 試 500x500 → 228x228 → 115x115）
 用法
 ----
   python3 bin/sync_covers.py --check          # 只列出缺封面／壞連結的頁
@@ -22,6 +25,7 @@
 import argparse
 import glob
 import io
+import json
 import os
 import re
 import sys
@@ -96,9 +100,71 @@ def center_square(img_bytes):
     return buf.getvalue()
 
 
-def grab(page, code, num):
+POINT_GRAPHQL = 'https://web-api.pointmusic.com.tw/graphql'
+POINT_Q = ('query searchAlbum($in: SearchAlbumWithPaginationInput!) { searchAlbum(in: $in) '
+           '{ data { albumCode albumTitleDisplay albumUid artworkInfo } } }')
+POINT_BRANDS = ('PML', 'PCPM', 'POINT', 'PT')
+
+
+def fetch_bytes(url, data=None, headers=None, timeout=25):
+    h = {'User-Agent': UA}
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, data=data, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read(), r.headers.get('Content-Type', '')
+
+
+def brand_site_cover(rel, code):
+    """品牌官網封面（Intervox／Point）→ (bytes, 說明) 或 (None, 說明)"""
+    brand = rel.split('/')[2] if rel.count('/') >= 3 else ''
+    nums = re.sub(r'[^0-9A-Za-z]', '', code)          # IVOX-051 → IVOX051
+    # ① Intervox
+    if brand.upper() == 'IVOX' or code.upper().startswith('IVOX'):
+        k = nums.lower()                              # ivox051
+        for suffix in ('.jpg', '.png'):
+            u = 'https://storage.googleapis.com/rsm-intervox-staging/uploads/album/%s/%s%s' % (k, k, suffix)
+            try:
+                data, _ = fetch_bytes(u)
+            except Exception:
+                continue
+            if data[:2] == b'\xff\xd8' or data[:4] == b'\x89PNG':
+                return data, 'Intervox 官網原圖（%d KB）' % (len(data) // 1024)
+        return None, 'Intervox 官網無此封面'
+    # ② Point Music
+    if brand.upper() in POINT_BRANDS or code.upper().startswith(POINT_BRANDS):
+        body = json.dumps({'query': POINT_Q, 'variables': {'in': {
+            'keyword': nums, 'includeTags': [], 'excludeTags': [], 'includeTagGroups': [],
+            'excludeTagGroups': [], 'includeLabels': [], 'excludeLabels': [],
+            'paginationInfo': {'currentPage': 1, 'pageSize': 10}, 'accountUid': ''}}}).encode()
+        try:
+            raw, _ = fetch_bytes(POINT_GRAPHQL, data=body, headers={
+                'Content-Type': 'application/json', 'Origin': 'https://www.pointmusic.com.tw',
+                'Referer': 'https://www.pointmusic.com.tw/'})
+            d = json.loads(raw)
+            for a in (d.get('data', {}).get('searchAlbum', {}).get('data') or []):
+                if re.sub(r'[^0-9A-Za-z]', '', a.get('albumCode', '')).upper() == nums.upper():
+                    art = a.get('artworkInfo') or ''
+                    if art:
+                        u = art if art.startswith('http') else 'https://storage.googleapis.com/' + art.lstrip('/')
+                        data, _ = fetch_bytes(u)
+                        if data[:2] == b'\xff\xd8' or data[:4] == b'\x89PNG':
+                            return data, 'Point Music 官網原圖（%d KB）' % (len(data) // 1024)
+        except Exception as e:
+            return None, 'Point 官網查詢失敗：%s' % type(e).__name__
+        return None, 'Point 官網查無此專輯'
+    return None, ''
+
+
+def grab(page, code, num, rel=''):
     """回傳 (bytes, 來源說明) 或 (None, 原因)"""
     notes = []
+    # ⓪ 品牌官網原圖（畫質最好）
+    data, note = brand_site_cover(rel, code)
+    if data:
+        return data, note
+    if note:
+        notes.append(note)
     # ① YouTube maxres（1280x720 → 中央 720 正方形，畫質比 APM 115 好）
     vid = first_yt(page)
     if vid:
@@ -156,7 +222,7 @@ def main():
         if not a.apply:
             print('  %-12s %s  [%s]' % (kind, rel, code))
             continue
-        data, src = grab(os.path.join(ROOT, rel), code, num)
+        data, src = grab(os.path.join(ROOT, rel), code, num, rel)
         if not data:
             print('  ✗ %s（%s）%s' % (rel, code, src))
             continue
