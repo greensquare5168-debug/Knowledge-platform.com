@@ -772,10 +772,19 @@ def build_usages(track_ids):
             if '/狗狗週記/' in f.replace(os.sep, '/'):
                 _l = use[tp][-1]['lbl']
                 _parts = _l.split('、') if _l else []
-                if '片頭曲' in _parts:
-                    use[tp][-1]['lbl'] = '片頭曲'
-                elif '片尾曲' in _parts:
-                    use[tp][-1]['lbl'] = '片尾曲'
+                # 2027-01-01 22:00 孝瓏：「Toccata Singers 曲目頁狗狗週記要標記
+                #   『片頭曲、狗狗WHY WHY 標題』」→ 片頭曲／片尾曲只擠掉「同類的
+                #   其他段落名」（整集共用那段），同曲另有單曲級的標記（如 狗狗WHY WHY 標題）
+                #   要留著一起列，例：「片頭曲、狗狗WHY WHY 標題」。
+                _keep = []
+                for _x in _parts:
+                    if _x in ('片頭曲', '片尾曲'):
+                        if _x not in _keep:
+                            _keep.append(_x)
+                    elif _x not in _keep:
+                        _keep.append(_x)
+                if _keep:
+                    use[tp][-1]['lbl'] = '、'.join(_keep)
     return use
 
 
