@@ -424,7 +424,7 @@ def section_map(h, path=''):
                 active = True
                 cur = big
         elif m.group(1) is not None:
-            if BLANKLI_RE.search(m.group(1)):
+            if BLANKLI_RE.search(m.group(1)) or (is_krb and 'u4-pre-unit-blank' in (m.group(1) or '')):
                 sub = None
                 if is_dog and big in ('狗狗WHY WHY', '狗狗從軍記'):
                     active = True
