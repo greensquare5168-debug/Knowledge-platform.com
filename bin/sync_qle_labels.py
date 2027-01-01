@@ -60,8 +60,8 @@ LI_RE = re.compile(r'<li[^>]*>(?:(?!</li>).)*?</li>', re.S)
 #   一律依作品頁 div.unit[data-label] 自動加段落標記（預設關閉 DISC_ONLY）
 DISC_ONLY = ('Korasho-Disc', 'Interactive-Game-Learning-Disc')
 ALLOW_DISC_ONLY = False
-LBL_RE = re.compile(r'<span class="lbl">（[^<）]*）(?:</span>)?')
-LBL_TXT = re.compile(r'(<span class="lbl">)（[^<）]*）(?:</span>)?')
+LBL_RE = re.compile(r'<span class="lbl">（[^<]*）(?:</span>)?')
+LBL_TXT = re.compile(r'(<span class="lbl">)（[^<]*）(?:</span>)?')
 # 曲名正規化：全形/半形括號統一後再比（避免「來學注音嘍！（一」這種截斷）
 def _norm_name(x):
     # 全形括號 → 半形括號後再比、空白收斂、小寫
