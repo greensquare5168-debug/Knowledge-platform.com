@@ -8828,7 +8828,8 @@ html body[data-season="巧連智低年級版cd"] .album-card ul.entries:has(> li
   min-height:0 !important;height:auto !important;line-height:1.45 !important;
   container-type:inline-size !important}
 .albumlist.cards .rn .rnm{display:inline-block !important;white-space:nowrap !important}
-.albumlist.cards a.row:hover .rn .rnm{animation:cardmq var(--mqdur, 1s) linear infinite alternate}
+/* 2027-01-01 23:19 孝瓏：走馬燈速度要固定（不隨長度變快）→ 動畫交給 header-loader.js 的 WAAPI（等速 70px/s），CSS 這條關掉避免搶） */
+.albumlist.cards a.row:hover .rn .rnm{animation:none !important}
 @keyframes cardmq{from{transform:translateX(0)}to{transform:translateX(min(0px, calc(100cqw - 100%)))}}
 .albumlist.cards .cfoot:not(#v574c){display:flex !important;align-items:center !important;justify-content:space-between !important;gap:6px !important;
   margin-top:0 !important;padding-top:0 !important;min-height:0 !important;flex:0 0 auto !important}
