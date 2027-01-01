@@ -180,7 +180,7 @@ def build_plans(only=None):
             continue
         # 2027-01-01 孝瓏：知識閱讀本CD（Knowledge-Reading-Book）有自己的同步規則（大標＋小標／標題／空行後只大標／
         #   片尾曲帶大標），由 sync_usage_from_works 的 is_krb 分支處理 → 本同步器不碰，否則會互相蓋掉。
-        if 'Knowledge-Reading-Book' in p.replace(os.sep, '/'):
+        if 'Knowledge-Reading-Book' in p.replace(os.sep, '/') or 'Writing-Adventure-Team' in p.replace(os.sep, '/'):
             continue
         plans['music/' + os.path.relpath(p, SITE)] = build_plan(os.path.dirname(p))
     return plans

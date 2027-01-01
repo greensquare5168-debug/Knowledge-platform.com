@@ -372,7 +372,8 @@ def section_map(h, path=''):
     #   大標（div.unit，去開頭數字）＋小標（div.unit.sm）；標題 role → 大標＋' 標題'；
     #   空行後 → 只寫大標名（所在曲目名稱）；片尾曲小標也是大標＋' 片尾曲'。
     #   ⚠️ 只認 Knowledge-Reading-Book 路徑（CD），不與其他節目混。
-    is_krb = '/Benesse/Lower-Grade/Knowledge-Reading-Book/' in (_p + '/')
+    is_krb = ('/Benesse/Lower-Grade/Knowledge-Reading-Book/' in (_p + '/') or
+              '/Benesse/Middle-Grade/Writing-Adventure-Team/' in (_p + '/'))
     # 2026-12-27 20:40 孝瓏：「是『小籠包VS漢堡包 刈包的特色』」
     #   → FUN輕鬆 集數頁：第一圓大標（每集固定那個，如 小籠包VS漢堡包／小籠包與漢堡包）
     #     之後的圓大標（後寫的 刈包的特色／三明治的特色／珍珠奶茶的特色…）也是小標之分
