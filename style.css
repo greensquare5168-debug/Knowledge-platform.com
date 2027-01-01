@@ -8784,3 +8784,11 @@ html body[data-show="大頭小狀元"]:not(#v566):not(#v566):not(#v566),
 html body[data-show="YOYO小狀元"]:not(#v566):not(#v566):not(#v566){background:var(--bg) !important}
 html body[data-show="大頭小狀元"] main.wrap .content:not(#v566):not(#v566):not(#v566),
 html body[data-show="YOYO小狀元"] main.wrap .content:not(#v566):not(#v566):not(#v566){background:transparent !important}
+
+/* ===== 2027-01-01 孝瓏：小標題框（.unit.sm）後面的曲目連結碰到游標也要有底線 =====
+   原因：上面的「框下曲目貼齊框」規則把 .unit.sm + a / ~ a 的 text-decoration 設 none，
+   導致 Cat & Mouse（標題）、Pom Pom Girls（大過關畫面）這類列 hover 沒底線。 */
+html body main.wrap .album-card .entries li .unit.sm + a.wlname:hover,
+html body main.wrap .album-card .entries li .unit.sm ~ a.wlname:hover{
+  text-decoration:underline !important;
+}
