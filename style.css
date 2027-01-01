@@ -8792,3 +8792,19 @@ html body main.wrap .album-card .entries li .unit.sm + a.wlname:hover,
 html body main.wrap .album-card .entries li .unit.sm ~ a.wlname:hover{
   text-decoration:underline !important;
 }
+
+/* ==== 全站白色內容區外觀統一（sync_white_card.py 產生；勿手改） ==== */
+body[data-show="大頭小狀元"][data-season] .album-card:not(#v570):not(#v570):not(#v570),
+html body[data-show="大頭小狀元"] .album-card:not(#v414):not(#v570):not(#v570):not(#v570),
+html body[data-show="大頭小狀元"][data-season] .album-card:not(#v414):not(#v570):not(#v570):not(#v570),
+html body[data-show="YOYO小狀元"] .album-card:not(#v414):not(#v570):not(#v570):not(#v570),
+html body[data-show="YOYO小狀元"][data-season] .album-card:not(#v414):not(#v570):not(#v570):not(#v570),
+html body[data-show="大頭小狀元"] .album-card:not(#v415):not(#v570):not(#v570):not(#v570),
+html body[data-show="大頭小狀元"][data-season] .album-card:not(#v415):not(#v570):not(#v570):not(#v570),
+html body[data-show="YOYO小狀元"] .album-card:not(#v415):not(#v570):not(#v570):not(#v570),
+html body[data-show="YOYO小狀元"][data-season] .album-card:not(#v415):not(#v570):not(#v570):not(#v570){background:var(--card) !important;border:1px solid var(--line) !important;border-radius:14px !important;padding:20px 22px !important;margin:0 0 18px !important;box-shadow:none !important;}
+html body[data-show="大頭小狀元"] main.wrap .content:not(#v415):not(#v570):not(#v570):not(#v570),
+html body[data-show="YOYO小狀元"] main.wrap .content:not(#v415):not(#v570):not(#v570):not(#v570),
+html body[data-show="大頭小狀元"] main.wrap .content:not(#v566):not(#v566):not(#v566):not(#v570):not(#v570):not(#v570),
+html body[data-show="YOYO小狀元"] main.wrap .content:not(#v566):not(#v566):not(#v566):not(#v570):not(#v570):not(#v570){background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 !important;box-shadow:none !important;}
+/* ==== 全站白色內容區外觀統一 END ==== */

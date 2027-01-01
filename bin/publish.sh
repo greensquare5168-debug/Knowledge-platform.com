@@ -87,6 +87,10 @@ python3 bin/sort_albums_by_code.py --apply | tail -2
 #      結構固定 h1 品牌名 → 篩選器 → 專輯列表）
 python3 bin/sync_brand_filter.py --apply | tail -3
 
+# ④c3b2 全站白色內容區外觀同步器（孝瓏 2027-01-01：大頭小狀元白色區域邊角與其他頁不同 →
+#        節目限定規則改到 .album-card 外觀一律拉回站台標準：圓角 14px／padding 20px 22px／1px 邊框）
+python3 bin/sync_white_card.py --apply | tail -2
+
 # ④c3a 專輯卡片名稱去編號（孝瓏 2026-12-30：編號只能出現在卡片左上角 codechip，卡片名稱不出現）
 python3 bin/sync_card_names.py --apply | tail -2
 
