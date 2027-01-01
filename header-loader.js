@@ -748,6 +748,55 @@
     }catch(e){}
   }
   window.addEventListener('resize', function(){ try{ cardMarqueeSpeed(); }catch(e){} });
+
+  /* 2027-01-01 22:41 孝瓏：「應該要走到尾停頓一下，再繼續，走到頭停頓一下，再繼續，這樣循環」
+     → 游標停在卡片上時：走到尾 → 停 0.7s → 走回頭 → 停 0.7s → 再走（無限循環）
+     用 Web Animations API 才能依「超出量」算早停頓比例（純 CSS keyframes 沒辦法） */
+  var MQ = (function(){
+    var anims = (typeof WeakMap === 'function') ? new WeakMap() : null;
+    function stop(row){
+      try{ var a = anims && anims.get(row); if(a){ a.cancel(); anims.delete(row); } }catch(e){}
+    }
+    function start(row){
+      try{
+        var rn = row.querySelector('.albumlist.cards .rn') || row.querySelector('.rn');
+        var sp = rn && rn.querySelector('.rnm');
+        if(!sp) return;
+        var over = sp.scrollWidth - rn.clientWidth;
+        if(over <= 2) return;
+        stop(row);
+        var travel = Math.max(0.5, over / 70);   /* ≈70px/秒 */
+        var hold = 0.7;                          /* 兩端各停 0.7 秒 */
+        var total = travel * 2 + hold * 2;
+        var p1 = hold / total;
+        var p2 = (hold + travel) / total;
+        var p3 = (hold + travel + hold) / total;
+        var frames = [
+          {transform: 'translateX(0)', offset: 0},
+          {transform: 'translateX(0)', offset: p1},
+          {transform: 'translateX(-' + over + 'px)', offset: p2},
+          {transform: 'translateX(-' + over + 'px)', offset: p3},
+          {transform: 'translateX(0)', offset: 1}
+        ];
+        var a = sp.animate(frames, {duration: total * 1000, iterations: Infinity, easing: 'linear'});
+        if(anims) anims.set(row, a);
+      }catch(e){}
+    }
+    document.addEventListener('mouseover', function(ev){
+      var t = ev.target;
+      var row = t && t.closest ? t.closest('.albumlist.cards a.row') : null;
+      if(row) start(row);
+    });
+    document.addEventListener('mouseout', function(ev){
+      var t = ev.target;
+      var row = t && t.closest ? t.closest('.albumlist.cards a.row') : null;
+      if(!row) return;
+      var to = ev.relatedTarget;
+      if(to && row.contains(to)) return;
+      stop(row);
+    });
+    return {stop: stop, start: start};
+  })();
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', initCardMarquee); }
   else { initCardMarquee(); }
 })();
