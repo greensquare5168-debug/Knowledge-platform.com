@@ -102,11 +102,21 @@ def fix_page(src):
 
     new = src
 
-    # 1) <style> 補 .afstat 規則（缺就補在 </style> 前）
+    # 1) <style> 補篩選器樣式（2027-01-01 孝瓏：NSP 頁完全沒有 <style> → 篩選器沒樣式）
     m = re.search(r'<style>(.*?)</style>', new, re.S)
-    if m and '.afstat' not in m.group(1):
-        new = new[:m.end() - len('</style>')] + FILTER_CSS_TAIL + new[m.end() - len('</style>'):]
-        notes.append('css')
+    if m:
+        css = m.group(1)
+        if '.albumfilter .aftoggle' not in css:
+            new = new[:m.end() - len('</style>')] + FILTER_CSS_FULL + new[m.end() - len('</style>'):]
+            notes.append('css_full')
+        elif '.afstat' not in css:
+            new = new[:m.end() - len('</style>')] + FILTER_CSS_TAIL + new[m.end() - len('</style>'):]
+            notes.append('css')
+    elif '</head>' in new:
+        new = new.replace('</head>', '<style>' + FILTER_CSS_FULL + '</style>\n</head>', 1)
+        notes.append('css_block')
+    else:
+        return src, 'no_head', notes
 
     # 2) 篩選器 HTML 統一成新版（.aftoggle 下拉）
     if 'aftoggle' not in new:
