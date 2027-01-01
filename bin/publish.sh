@@ -136,6 +136,9 @@ python3 bin/sync_author_fullname.py --apply | tail -2
 # ④c6h 曲目頁標記文字←作品頁段落顯示文字（孝瓏 2027-01-01：data-label 與顯示文字不一致時對齊）
 python3 bin/sync_usage_label_text.py --apply | tail -2
 
+# ④c6i 專輯封面自動補（孝瓏 2027-01-01 22:26：封面同步器，不用她再上傳圖）
+python3 bin/sync_covers.py --apply | tail -3
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 
