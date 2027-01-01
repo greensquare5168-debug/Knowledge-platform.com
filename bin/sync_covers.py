@@ -11,7 +11,9 @@
   ① 品牌官網封面（孝瓏 2027-01-01 22:33 提供的三個站，畫質最好）
      · Intervox（IVOX）：https://storage.googleapis.com/rsm-intervox-staging/uploads/album/<code>/<code>.jpg
      · Point Music（PML／PCPM）：web-api.pointmusic.com.tw GraphQL searchAlbum → artworkInfo
-     · Universal Production Music：站台擋爬（Incapsula 403）→ 略過
+     · Universal Production Music（UPM）：站台擋爬（Incapsula 403）→ 走 r.jina.ai 代理讀專輯頁 HTML
+       （x-respond-with: html），取 dams.cdn.unippm.com/AlbumImages/740x740/<hash>.webp
+       專輯網址從本頁或首曲目頁裡的 universalproductionmusic.com/.../albums/<id>/<slug> 找
   ② YouTube：該專輯第一首曲目頁的 ytframe 影片 → maxresdefault 縮圖（16:9，專輯圖置中）
      → 取正中央正方形，存 740x740
   ③ APM Music 官方 CD 圖：https://static.prod.apmmusic.com/images/cd/<SIZE>/<CODE>_<CODE>_<NUM>.jpg
@@ -106,8 +108,8 @@ POINT_Q = ('query searchAlbum($in: SearchAlbumWithPaginationInput!) { searchAlbu
 POINT_BRANDS = ('PML', 'PCPM', 'POINT', 'PT')
 
 
-def fetch_bytes(url, data=None, headers=None, timeout=25):
-    h = {'User-Agent': UA}
+def fetch_bytes(url, data=None, headers=None, timeout=25, ua=True):
+    h = {'User-Agent': UA} if ua else {}
     if headers:
         h.update(headers)
     req = urllib.request.Request(url, data=data, headers=h)
@@ -115,8 +117,8 @@ def fetch_bytes(url, data=None, headers=None, timeout=25):
         return r.read(), r.headers.get('Content-Type', '')
 
 
-def brand_site_cover(rel, code):
-    """品牌官網封面（Intervox／Point）→ (bytes, 說明) 或 (None, 說明)"""
+def brand_site_cover(rel, code, page=None):
+    """品牌官網封面（Intervox／Point／UPM）→ (bytes, 說明) 或 (None, 說明)"""
     brand = rel.split('/')[2] if rel.count('/') >= 3 else ''
     nums = re.sub(r'[^0-9A-Za-z]', '', code)          # IVOX-051 → IVOX051
     # ① Intervox
@@ -131,6 +133,11 @@ def brand_site_cover(rel, code):
             if data[:2] == b'\xff\xd8' or data[:4] == b'\x89PNG':
                 return data, 'Intervox 官網原圖（%d KB）' % (len(data) // 1024)
         return None, 'Intervox 官網無此封面'
+    # ③ Universal Production Music（多品牌都用 UPM：Atmosphere 等）→ 看頁面有沒有 UPM 專輯連結
+    if page:
+        data, note = upm_cover(page, rel)
+        if data:
+            return data, note
     # ② Point Music
     if brand.upper() in POINT_BRANDS or code.upper().startswith(POINT_BRANDS):
         body = json.dumps({'query': POINT_Q, 'variables': {'in': {
@@ -156,11 +163,62 @@ def brand_site_cover(rel, code):
     return None, ''
 
 
+UPM_URL_RE = re.compile(r'(?:https?://)?(?:www\.)?universalproductionmusic\.com/[a-z-]+/discover/albums/\d+/[A-Za-z0-9-]+')
+
+
+def upm_album_url(page, rel):
+    """找這張專輯的 UPM 頁面網址（本頁或首曲目頁裡的連結）"""
+    s = open(page, encoding='utf-8', errors='ignore').read()
+    m = UPM_URL_RE.search(s)
+    if m:
+        return 'https://' + m.group(0).replace('https://', '')
+    # 首曲目頁
+    mm = re.search(r'<a class="row" href="([^"]+)"', s)
+    if mm:
+        href = mm.group(1)
+        relp = (href[len('/Knowledge-platform.com/'):] if href.startswith('/Knowledge-platform.com/')
+                else os.path.relpath(os.path.join(os.path.dirname(page), href + '/index.html'), ROOT))
+        tp = os.path.join(ROOT, relp.rstrip('/'), 'index.html')
+        if os.path.exists(tp):
+            t = open(tp, encoding='utf-8', errors='ignore').read()
+            u = UPM_URL_RE.search(t)
+            if u:
+                return 'https://' + u.group(0).replace('https://', '')
+    return None
+
+
+def upm_cover(page, rel):
+    url = upm_album_url(page, rel)
+    if not url:
+        return None, ''
+    try:
+        # 註：r.jina.ai 會擋自訂 User-Agent（403）→ 這裡不帶 UA 才過
+        raw, _ = fetch_bytes('https://r.jina.ai/' + url.split('#')[0], headers={'x-respond-with': 'html'},
+                             timeout=90, ua=False)
+        html = raw.decode('utf-8', 'ignore')
+        m = re.search(r'AlbumImages/740x740/([^"\'()\s]+)', html) or re.search(r'AlbumImages/370x370/([^"\'()\s]+)', html)
+        if not m:
+            return None, 'UPM 頁面找不到封面'
+        cu = 'https://dams.cdn.unippm.com/AlbumImages/740x740/' + m.group(1)
+        data, _ = fetch_bytes(cu, timeout=40)
+        if data[:4] == b'RIFF' or data[:4] == b'\x89PNG' or data[:2] == b'\xff\xd8':
+            try:
+                from PIL import Image
+                im = Image.open(io.BytesIO(data)).convert('RGB')
+                buf = io.BytesIO(); im.save(buf, 'JPEG', quality=92); data = buf.getvalue()
+            except Exception:
+                pass
+            return data, 'UPM 官網原圖（%d KB）' % (len(data) // 1024)
+    except Exception as e:
+        return None, 'UPM 抓取失敗：%s' % type(e).__name__
+    return None, ''
+
+
 def grab(page, code, num, rel=''):
     """回傳 (bytes, 來源說明) 或 (None, 原因)"""
     notes = []
     # ⓪ 品牌官網原圖（畫質最好）
-    data, note = brand_site_cover(rel, code)
+    data, note = brand_site_cover(rel, code, page)
     if data:
         return data, note
     if note:
