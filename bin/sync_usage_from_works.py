@@ -747,7 +747,14 @@ def build_usages(track_ids):
                 if not ok:
                     continue
             if norm_cmp(ar) != norm_cmp(artist):
-                continue
+                # 2027-01-01 22:50 孝瓏：大頭小狀元 S1 EP02「Dancing Dianne - Joey Johnson」
+                #   要連 SCD/578/Dancing-Dianne，但曲目頁 albumartist 是整張的作曲群
+                #   （Craig Jacquart & Joey Johnson & … 6 人）→ 作品頁只寫其中一位
+                #   → 允許「作品頁作者 = 曲目頁作者群裡的其中一位（或子集）」才算同一首
+                _as = set(x.strip() for x in re.split(r'\s*(?:&|,|、|／|/)\s*', artist) if x.strip())
+                _ar = set(x.strip() for x in re.split(r'\s*(?:&|,|、|／|/)\s*', ar) if x.strip())
+                if not (_ar and _ar <= _as):
+                    continue
             if lbl_raw:
                 # 2026-12-27：DD-1／DD-3／SCD-578 曲目頁麵包屑只寫編號（「DD-3」），
                 # 作品頁標籤寫 lib-index 全名（「DD-3 Volume 3」）→ 允許「一方是另一方前綴」
