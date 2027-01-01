@@ -709,4 +709,24 @@
     menu.insertBefore(d1, menu.firstChild);
   }
   [400,1500,3000].forEach(function(t){ setTimeout(fillUser,t); });
+
+  /* ── 2027-01-01 22:07 孝瓏：品牌／專輯卡片標題一行，過長時游標移上去走馬燈 ──
+     把 .albumlist.cards .rn 的內容包成一層 <span class="rnm">，配合 style.css 的
+     container query 動畫（translateX(min(0px, 100cqw - 100%))）左右移動看完整。
+     JS 只負責包一層，距離交給 CSS → 沒有量測時機問題。 */
+  function initCardMarquee(){
+    try{
+      var list=document.querySelectorAll('.albumlist.cards .rn');
+      for(var i=0;i<list.length;i++){
+        var rn=list[i];
+        if(rn.getAttribute('data-mq') || rn.querySelector('.rnm')) continue;
+        var sp=document.createElement('span'); sp.className='rnm';
+        while(rn.firstChild) sp.appendChild(rn.firstChild);
+        rn.appendChild(sp);
+        rn.setAttribute('data-mq','1');
+      }
+    }catch(e){}
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', initCardMarquee); }
+  else { initCardMarquee(); }
 })();
