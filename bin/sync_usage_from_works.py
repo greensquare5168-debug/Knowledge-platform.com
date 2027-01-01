@@ -363,6 +363,11 @@ def section_map(h, path=''):
     #     ③ 片尾曲（.unit.sm）→ 只寫自己（不吃大標）
     #     ④ 空行後的普通段落 → 照原規則不標
     is_fun_easy = ('/YOYO-Fun-Easy/' in _korasho) or ('/Black-Banana-Fun-Easy/' in _korasho)
+    # 2027-01-01 孝瓏：狗狗週記（Momokids/狗狗週記）段落標記：
+    #   片頭曲／簡介 role → 標記自己；狗狗WHY WHY（標題段）／狗狗從軍記／案發現場 → 大標名；
+    #   名單（unit sm）→ 大標＋' 名單'（如 狗狗WHY WHY 名單）；片尾曲（unit sm）→ 片尾曲；
+    #   空行後的曲目 → 不標（只顯示作品）。
+    is_dog = '/Momokids/狗狗週記/' in (_p + '/')
     # 2026-12-27 20:40 孝瓏：「是『小籠包VS漢堡包 刈包的特色』」
     #   → FUN輕鬆 集數頁：第一圓大標（每集固定那個，如 小籠包VS漢堡包／小籠包與漢堡包）
     #     之後的圓大標（後寫的 刈包的特色／三明治的特色／珍珠奶茶的特色…）也是小標之分
@@ -545,6 +550,21 @@ def section_map(h, path=''):
                             cur = _klab
                         active = True
                     sub = None
+                    blank_li_seen = False
+                elif is_dog and m.group(2) is not None:
+                    is_big = 'sm' not in (m.group(2) or '')
+                    if is_big:
+                        big = lab
+                        cur = lab
+                    else:
+                        if lab == '片尾曲':
+                            cur = '片尾曲'
+                        elif lab == '名單':
+                            cur = ((big + ' ' + lab) if (big and not lab.startswith(big)) else lab)
+                        else:
+                            cur = lab
+                    sub = None
+                    active = True
                     blank_li_seen = False
                 else:
                     cur = lab
