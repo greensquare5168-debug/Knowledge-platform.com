@@ -305,6 +305,9 @@ def section_map(h, path=''):
     #   → WOW信箱集數頁（unit/WOW-Mailbox/）的 <span class="role">標題</span> 也要當段落標題
     #     （那一列就是「標題曲」＝Belly Laughs）。其他作品頁的 span.role「標題」照舊忽略。
     wow_page = bool(re.search(r'/unit/WOW-Mailbox/', (path or '').replace(os.sep, '/')))
+    # 2027-01-01 孝瓏：「海苔小食堂…只有 London Bridge Is Falling Down 曲目頁要標記標題，
+    #   之後空行後的曲目只顯示作品」（同 WOW 規則）→ 只認 unit/Seaweed-Little-Canteen 路徑
+    seaweed_page = bool(re.search(r'/unit/Seaweed-Little-Canteen/', (path or '').replace(os.sep, '/')))
     # 2026-12-27 15:02 孝瓏：「滴答兔與小勇士的三個『標題』改成說明，
     #   像下面空行曲目也要加『遊戲』小標」
     #   → 滴答兔與小勇士（PTS/Fruity-Pie/Fruity-Pie-滴答兔與小勇士/）頁：
@@ -581,7 +584,7 @@ def section_map(h, path=''):
                 sub = None
                 active = True
                 continue
-            if lab and (lab not in ROLE_SKIP or ((shape_page or wow_page) and lab == '標題')
+            if lab and (lab not in ROLE_SKIP or ((shape_page or wow_page or seaweed_page) and lab == '標題')
                         or (tidatu_page and lab == '說明')):
                 # 2026-12-28 21:20 孝瓏（Spectacular → 滴答兔與小勇士 海盜船）：
                 #   「不是寫三次，是作品寫一次，像：海盜船（第一關 大力水手 說明、第二關 …）」
