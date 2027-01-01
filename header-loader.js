@@ -739,7 +739,7 @@
         if(!sp) continue;
         var over=sp.scrollWidth - rn.clientWidth;
         if(over>2){
-          var sec=Math.max(0.6, over/60);
+          var sec=Math.max(0.03, over/70);
           rn.style.setProperty('--mqdur', sec.toFixed(2)+'s');
         } else {
           rn.style.removeProperty('--mqdur');
@@ -765,7 +765,7 @@
         var over = sp.scrollWidth - rn.clientWidth;
         if(over <= 2) return;
         stop(row);
-        var travel = Math.max(0.5, over / 70);   /* ≈70px/秒 */
+        var travel = Math.max(0.03, over / 70);  /* 固定 70px/秒：距離越長就走越久（2027-01-01 22:53 孝瓏：速度要一樣，不要固定時間） */
         var hold = 0.7;                          /* 兩端各停 0.7 秒 */
         var total = travel * 2 + hold * 2;
         var p1 = hold / total;
