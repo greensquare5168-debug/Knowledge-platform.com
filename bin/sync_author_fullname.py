@@ -111,6 +111,16 @@ def collect_tracks(aliases, apply):
     return info, changed
 
 
+def _names(t):
+    return set(x.strip() for x in re.split(r'\s*(?:&|,|、|／|/)\s*', t) if x.strip())
+
+
+def _subset(a, b):
+    """a 的每位作者都在 b 裡（作品頁只寫部分作者）"""
+    sa, sb = _names(a), _names(b)
+    return bool(sa) and sa <= sb
+
+
 def fix_work_rows(aliases, info, apply):
     """作品頁列 wlname 的作者段 → 曲目頁 albumartist。回傳 (修改列數, 樣本)。"""
     fixed = 0
@@ -142,6 +152,11 @@ def fix_work_rows(aliases, info, apply):
             if nt != tail:
                 newtext = head + ' - ' + nt
             elif nt == artist:
+                newtext = head + ' - ' + artist
+            elif _subset(nt, artist):
+                # 2027-01-01 23:04 孝瓏：「作品頁的作者也要寫一樣」
+                #   → 作品頁只寫其中一位（Dancing Dianne - Joey Johnson）
+                #     曲目頁 albumartist 是整張作曲群 → 作品頁列改成跟曲目頁一樣
                 newtext = head + ' - ' + artist
             else:
                 return m.group(0)
