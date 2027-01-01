@@ -40,6 +40,8 @@ echo "④c 名稱同步（頁面改名 → 曲目頁使用作品連結文字跟�
 python3 bin/sync_names.py --apply
 # ④c-0 曲名 Title Case 同步（孝瓏 2026-12-24；2026-12-28 修撇號：Ain'T→Ain't）
 python3 bin/title_case_names.py --apply | tail -2
+# ④c-0b 曲目頁麵包屑末段曲名 = 頁面 <h1>（孝瓏 2027-01-01）
+python3 bin/sync_crumb_track_name.py --apply | tail -1
 python3 bin/sync_track_layout.py --apply | head -3
 
 # ④c0a0 曲目頁頂端結構（曲名→作者→窗口→使用作品；孝瓏 2026-12-21 22:33「窗口蓋到作品了」）
