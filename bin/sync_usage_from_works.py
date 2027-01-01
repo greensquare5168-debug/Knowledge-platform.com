@@ -368,6 +368,11 @@ def section_map(h, path=''):
     #   名單（unit sm）→ 大標＋' 名單'（如 狗狗WHY WHY 名單）；片尾曲（unit sm）→ 片尾曲；
     #   空行後的曲目 → 不標（只顯示作品）。
     is_dog = '/Momokids/狗狗週記/' in (_p + '/')
+    # 2027-01-01 孝瓏：知識閱讀本CD（Benesse/Lower-Grade/Knowledge-Reading-Book）規則
+    #   大標（div.unit，去開頭數字）＋小標（div.unit.sm）；標題 role → 大標＋' 標題'；
+    #   空行後 → 只寫大標名（所在曲目名稱）；片尾曲小標也是大標＋' 片尾曲'。
+    #   ⚠️ 只認 Knowledge-Reading-Book 路徑（CD），不與其他節目混。
+    is_krb = '/Benesse/Lower-Grade/Knowledge-Reading-Book/' in (_p + '/')
     # 2026-12-27 20:40 孝瓏：「是『小籠包VS漢堡包 刈包的特色』」
     #   → FUN輕鬆 集數頁：第一圓大標（每集固定那個，如 小籠包VS漢堡包／小籠包與漢堡包）
     #     之後的圓大標（後寫的 刈包的特色／三明治的特色／珍珠奶茶的特色…）也是小標之分
@@ -415,10 +420,16 @@ def section_map(h, path=''):
             if is_dog and big in ('狗狗WHY WHY', '狗狗從軍記'):
                 active = True
                 cur = big
+            if is_krb and big:
+                active = True
+                cur = big
         elif m.group(1) is not None:
             if BLANKLI_RE.search(m.group(1)):
                 sub = None
                 if is_dog and big in ('狗狗WHY WHY', '狗狗從軍記'):
+                    active = True
+                    cur = big
+                if is_krb and big:
                     active = True
                     cur = big
                 # 2026-12-28 10:44：shape 圖像單元頁（<span class="role">標題</span> 後
@@ -431,6 +442,9 @@ def section_map(h, path=''):
                 else:
                     active = True if keep_first else False
                     blank_li_seen = False
+                if is_krb and big:
+                    active = True
+                    cur = big
         elif m.group(3) is not None:
             lab = html.unescape(m.group(3)).strip()
             if lab in SUBTAIL_LABELS:
@@ -573,6 +587,17 @@ def section_map(h, path=''):
                     sub = None
                     active = True
                     blank_li_seen = False
+                elif is_krb and m.group(2) is not None:
+                    is_big = 'sm' not in (m.group(2) or '')
+                    _base = re.sub(r'^\d+\s*', '', lab).strip() or lab
+                    if is_big:
+                        big = _base
+                        cur = _base
+                    else:
+                        cur = ((big + ' ' + _base) if (big and not _base.startswith(big)) else _base)
+                    sub = None
+                    active = True
+                    blank_li_seen = False
                 else:
                     cur = lab
                     sub = None
@@ -596,6 +621,11 @@ def section_map(h, path=''):
             #   沒有真正「標題」後面的曲目，空行後就不標（已有 shape_page 空行處理）
             if shape_page:
                 _ = None
+            if is_krb and lab == '標題' and big:
+                cur = big + ' 標題'
+                sub = None
+                active = True
+                continue
             if is_dog and lab == '標題' and big in ('狗狗WHY WHY', '狗狗從軍記'):
                 # 2027-01-01 孝瓏：狗狗週記的「標題」曲 → 大標＋' 標題'（狗狗從軍記 標題／狗狗WHY WHY 標題）
                 cur = big + ' 標題'
