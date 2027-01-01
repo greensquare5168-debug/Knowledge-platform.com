@@ -411,9 +411,16 @@ def section_map(h, path=''):
             blank_li_seen = False
             if is_korasho:
                 last_lab = ''   # 空行切断「續小標」判斷
+            # 2027-01-01 孝瓏：狗狗週記的 狗狗WHY WHY／狗狗從軍記 段，空行後仍只標單元名
+            if is_dog and big in ('狗狗WHY WHY', '狗狗從軍記'):
+                active = True
+                cur = big
         elif m.group(1) is not None:
             if BLANKLI_RE.search(m.group(1)):
                 sub = None
+                if is_dog and big in ('狗狗WHY WHY', '狗狗從軍記'):
+                    active = True
+                    cur = big
                 # 2026-12-28 10:44：shape 圖像單元頁（<span class="role">標題</span> 後
                 #   第一個 li.blankline）→ 標題段到空行為止，空行後只顯示作品（不吃標題）
                 #   → 空行照常重置 active（原本被 is_benesse 當段內空行不重置，會誤延續）
@@ -559,7 +566,7 @@ def section_map(h, path=''):
                     else:
                         if lab == '片尾曲':
                             cur = '片尾曲'
-                        elif lab == '名單':
+                        elif lab in ('名單', '案發現場'):
                             cur = ((big + ' ' + lab) if (big and not lab.startswith(big)) else lab)
                         else:
                             cur = lab
@@ -589,6 +596,12 @@ def section_map(h, path=''):
             #   沒有真正「標題」後面的曲目，空行後就不標（已有 shape_page 空行處理）
             if shape_page:
                 _ = None
+            if is_dog and lab == '標題' and big in ('狗狗WHY WHY', '狗狗從軍記'):
+                # 2027-01-01 孝瓏：狗狗週記的「標題」曲 → 大標＋' 標題'（狗狗從軍記 標題／狗狗WHY WHY 標題）
+                cur = big + ' 標題'
+                sub = None
+                active = True
+                continue
             if lab == '標題' and learn_dvd_page:
                 # 2026-12-28 11:23 孝瓏：巧連智學習版 DVD 頁的 role 標題 是「標題曲」本身
                 #   → 標記＝單位大標（data-label，去數字）＋「 標題」，例
@@ -725,6 +738,13 @@ def build_usages(track_ids):
                 # 同一首在該頁出現多次（例：片頭曲＋片尾曲）→ 用「、」串起來（去重、照頁面順序）
                 'lbl': '、'.join([x for i2, x in enumerate(labs) if x not in labs[:i2]]),
             })
+            if '/狗狗週記/' in f.replace(os.sep, '/'):
+                _l = use[tp][-1]['lbl']
+                _parts = _l.split('、') if _l else []
+                if '片頭曲' in _parts:
+                    use[tp][-1]['lbl'] = '片頭曲'
+                elif '片尾曲' in _parts:
+                    use[tp][-1]['lbl'] = '片尾曲'
     return use
 
 
