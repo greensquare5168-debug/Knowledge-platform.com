@@ -8817,13 +8817,12 @@ html body[data-season="巧連智低年級版cd"] .album-card ul.entries:has(> li
   margin:0 !important;padding:0 !important;border:0 !important;overflow:hidden !important;
 }
 
-/* ── 2027-01-01 22:07 孝瓏：品牌／專輯卡片（.albumlist.cards）
-   ① 封面下的文字區只留「一行文字」的高度（原本 3 行高＋大片空白）
-   ② YouTube 徽章與勾／叉留在文字行的右下（右端）
-   ③ 標題一行放不下 → 游標移上去像走馬燈左右移動看完整
-      （header-loader.js 會把 .rn 內容包進 .rnm；走多遠用 cqw 量） */
-.albumlist.cards .cbody:not(#v573a){display:flex !important;flex-direction:row !important;align-items:center !important;gap:8px !important;flex:0 0 auto !important;padding:7px 10px 8px !important;overflow:hidden !important}
-.albumlist.cards .rn:not(#v573b){display:block !important;flex:1 1 auto !important;min-width:0 !important;width:auto !important;
+/* ── 2027-01-01 22:15 孝瓏：品牌／專輯卡片（.albumlist.cards）
+   封面下＝「兩行文字」的高度：① 第一行專輯名（單行）② 第二行 YouTube 徽章＋勾／叉
+   標題一行放不下 → 游標移上去像走馬燈左右移動看完整
+     （header-loader.js 會把 .rn 內容包進 .rnm；走多遠用 cqw 量） */
+.albumlist.cards .cbody:not(#v574a){display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:4px !important;flex:0 0 auto !important;padding:6px 10px 7px !important;overflow:hidden !important}
+.albumlist.cards .rn:not(#v574b){display:block !important;flex:0 0 auto !important;min-width:0 !important;width:auto !important;
   white-space:nowrap !important;overflow:hidden !important;text-overflow:clip !important;
   -webkit-line-clamp:unset !important;-webkit-box-orient:horizontal !important;
   min-height:0 !important;height:auto !important;line-height:1.45 !important;
@@ -8831,7 +8830,5 @@ html body[data-season="巧連智低年級版cd"] .album-card ul.entries:has(> li
 .albumlist.cards .rn .rnm{display:inline-block !important;white-space:nowrap !important}
 .albumlist.cards a.row:hover .rn .rnm{animation:cardmq 5s linear infinite alternate}
 @keyframes cardmq{from{transform:translateX(0)}to{transform:translateX(min(0px, calc(100cqw - 100%)))}}
-.albumlist.cards .cfoot:not(#v573c){display:flex !important;align-items:center !important;justify-content:flex-end !important;gap:6px !important;
+.albumlist.cards .cfoot:not(#v574c){display:flex !important;align-items:center !important;justify-content:space-between !important;gap:6px !important;
   margin-top:0 !important;padding-top:0 !important;min-height:0 !important;flex:0 0 auto !important}
-.albumlist.cards .cfoot:not(#v573c)>.srcb:first-child{margin-right:0 !important}
-.albumlist.cards .cfoot:not(#v573c)>.mark:last-child{margin-left:0 !important}
