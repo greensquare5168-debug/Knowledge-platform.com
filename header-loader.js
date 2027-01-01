@@ -719,14 +719,35 @@
       var list=document.querySelectorAll('.albumlist.cards .rn');
       for(var i=0;i<list.length;i++){
         var rn=list[i];
-        if(rn.getAttribute('data-mq') || rn.querySelector('.rnm')) continue;
-        var sp=document.createElement('span'); sp.className='rnm';
-        while(rn.firstChild) sp.appendChild(rn.firstChild);
-        rn.appendChild(sp);
-        rn.setAttribute('data-mq','1');
+        if(!rn.getAttribute('data-mq') && !rn.querySelector('.rnm')){
+          var sp=document.createElement('span'); sp.className='rnm';
+          while(rn.firstChild) sp.appendChild(rn.firstChild);
+          rn.appendChild(sp);
+          rn.setAttribute('data-mq','1');
+        }
+      }
+      cardMarqueeSpeed();
+    }catch(e){}
+  }
+  /* 2027-01-01 22:20 孝瓏：「文字左右移動的速度太慢了」→ 依超出量給時間（約 60px/秒，
+     最少 0.6 秒），寫進 --mqdur 讓 CSS 動畫用 */
+  function cardMarqueeSpeed(){
+    try{
+      var list=document.querySelectorAll('.albumlist.cards .rn');
+      for(var i=0;i<list.length;i++){
+        var rn=list[i], sp=rn.querySelector('.rnm');
+        if(!sp) continue;
+        var over=sp.scrollWidth - rn.clientWidth;
+        if(over>2){
+          var sec=Math.max(0.6, over/60);
+          rn.style.setProperty('--mqdur', sec.toFixed(2)+'s');
+        } else {
+          rn.style.removeProperty('--mqdur');
+        }
       }
     }catch(e){}
   }
+  window.addEventListener('resize', function(){ try{ cardMarqueeSpeed(); }catch(e){} });
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', initCardMarquee); }
   else { initCardMarquee(); }
 })();
