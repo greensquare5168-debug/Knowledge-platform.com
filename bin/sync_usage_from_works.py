@@ -315,6 +315,12 @@ def section_map(h, path=''):
     #      ② 空行後的曲目 → 段落標題是「遊戲」小標（Page 上 unit sm data-label="遊戲"）
     #      ⚠️ 只認滴答兔這群頁。
     tidatu_page = '/Fruity-Pie/Fruity-Pie-滴答兔與小勇士/' in ((path or '').replace(os.sep, '/') + '/')
+    # 2027-01-02 13:0x 孝瓏：「流言追追追同步器：要大標加小標，片頭尾曲除外」
+    #   → 公視 流言追追追（PTS/Buzz-Go-Go-Go）集數頁：標記＝大標（div.unit）＋小標（div.unit.sm），
+    #     如「大標 小標」；片頭曲／片尾曲例外 → 只寫自己、不吃大標（片尾曲是 unit sm、片頭曲是 span.role）
+    #   ⚠️ 只認 PTS/Buzz-Go-Go-Go 路徑，不外擴到其他節目。
+    is_buzz = '/PTS/Buzz-Go-Go-Go/' in ((path or '').replace(os.sep, '/') + '/')
+    BUZZ_NO_BIG = ('片頭曲', '片尾曲')
     # 2026-12-27 12:34 孝瓏：「巧連智dvd加入同步器段落不需標記數字，另外這個同步器是巧連智dvd，
     #   不要與其他的干擾」→ 去數字只限巧連智（Benesse）頁；其他節目（YOYO點點名專輯等）
     #   標記維持原樣（含數字），不要被本次規則影響。
@@ -606,6 +612,21 @@ def section_map(h, path=''):
                         cur = _base
                     else:
                         cur = ((big + ' ' + _base) if (big and not _base.startswith(big)) else _base)
+                    sub = None
+                    active = True
+                    blank_li_seen = False
+                elif is_buzz and m.group(2) is not None:
+                    is_big = 'sm' not in (m.group(2) or '')
+                    if is_big:
+                        big = lab
+                        cur = lab
+                    elif not lab:
+                        cur = big
+                    elif lab in BUZZ_NO_BIG:
+                        cur = lab
+                    else:
+                        cur = ((big + ' ' + lab)
+                               if (big and not lab.startswith(big)) else lab)
                     sub = None
                     active = True
                     blank_li_seen = False
