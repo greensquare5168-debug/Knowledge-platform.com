@@ -676,6 +676,15 @@ def section_map(h, path=''):
                 continue
             # 2027-01-02 10:45 孝瓏：巧連智低年級版 DVD 的「標題」小標拿掉（曲目與可樂球時間小標保留）
             #   → 不再有「段名 標題」這種標記，DVD 的曲子一律標段名（大標＋小標）
+            if is_buzz and lab == '標題':
+                # 2027-01-02 12:5x 孝瓏：「Capers & Mayhem 曲目頁，像流言追追追 第01季 第02集（002） 致命可樂
+                #   要標記『可樂溶解牙齒？ 實驗 Part I 標題、可樂加曼陀珠=可樂噴泉？ 標題、
+                #   可樂溶解牙齒？ 實驗 Part II 標題』」
+                #   → 流言追追追的 role「標題」曲 → 標記＝眼前大標（cur_big）＋「 標題」
+                cur = ((html.unescape(cur_big).strip() + ' 標題') if cur_big else '標題')
+                sub = None
+                active = True
+                continue
             if is_dog and lab == '標題' and big in ('狗狗WHY WHY', '狗狗從軍記'):
                 # 2027-01-01 孝瓏：狗狗週記的「標題」曲 → 大標＋' 標題'（狗狗從軍記 標題／狗狗WHY WHY 標題）
                 cur = big + ' 標題'
