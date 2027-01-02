@@ -374,6 +374,12 @@ def section_map(h, path=''):
     #   ⚠️ 只認 Knowledge-Reading-Book 路徑（CD），不與其他節目混。
     is_krb = ('/Benesse/Lower-Grade/Knowledge-Reading-Book/' in (_p + '/') or
               '/Benesse/Middle-Grade/Writing-Adventure-Team/' in (_p + '/'))
+    # 2027-01-02 10:39 孝瓏：巧連智低年級版 DVD 頁（Benesse/Lower-Grade/DVD）
+    #   「It's A Xmas Song 曲目頁要標記『人體科學遊戲(一) 小紅帽力氣大 可樂球時間 標題』，
+    #     Mais Ou Est Donc Ornicar 要標記『人體科學遊戲(一) 小紅帽力氣大 可樂球時間』」
+    #   → 大標（unit，去開頭數字）＋ 小標（unit sm，如 可樂球時間）＝一段；
+    #     該段裡的「標題」曲再加「 標題」；空行不切段
+    is_lgdvd = '/Benesse/Lower-Grade/DVD/' in (_p + '/')
     # 2026-12-27 20:40 孝瓏：「是『小籠包VS漢堡包 刈包的特色』」
     #   → FUN輕鬆 集數頁：第一圓大標（每集固定那個，如 小籠包VS漢堡包／小籠包與漢堡包）
     #     之後的圓大標（後寫的 刈包的特色／三明治的特色／珍珠奶茶的特色…）也是小標之分
@@ -402,6 +408,7 @@ def section_map(h, path=''):
     # 2026-12-27 15:10 孝瓏：「引導和主畫面也是整個遊戲的，跟大過關畫面一樣」
     #   → 大標叫「引導」「主畫面」時也不吃前面的段落（只寫自己的名字）
     big = None
+    lgdvd_base = ''          # 巧連智低年級版 DVD：不含「標題」的段名（big [sm]）
     last_lab = ''
     seen_first = False
     in_first = False
@@ -446,6 +453,9 @@ def section_map(h, path=''):
                 if is_krb and big:
                     active = True
                     cur = big
+                if is_lgdvd and lgdvd_base:
+                    active = True
+                    cur = lgdvd_base
         elif m.group(3) is not None:
             lab = html.unescape(m.group(3)).strip()
             if lab in SUBTAIL_LABELS:
@@ -599,6 +609,22 @@ def section_map(h, path=''):
                     sub = None
                     active = True
                     blank_li_seen = False
+                elif is_lgdvd and m.group(2) is not None:
+                    is_big = 'sm' not in (m.group(2) or '')
+                    _base = re.sub(r'^\d+\s*', '', lab).strip() or lab
+                    if is_big:
+                        big = _base
+                        cur = _base
+                        lgdvd_base = _base
+                    elif _base == '片尾曲':
+                        cur = '片尾曲'
+                        lgdvd_base = '片尾曲'
+                    else:
+                        cur = ((big + ' ' + _base) if (big and not _base.startswith(big)) else _base)
+                        lgdvd_base = cur
+                    sub = None
+                    active = True
+                    blank_li_seen = False
                 else:
                     cur = lab
                     sub = None
@@ -624,6 +650,12 @@ def section_map(h, path=''):
                 _ = None
             if is_krb and lab == '標題' and big:
                 cur = big + ' 標題'
+                sub = None
+                active = True
+                continue
+            if is_lgdvd and lab == '標題':
+                # 巧連智低年級版 DVD：「標題」曲 → 段名 + ' 標題'（只有這一首，空行後回到段名）
+                cur = (((lgdvd_base or big or '') + ' 標題')).strip()
                 sub = None
                 active = True
                 continue
