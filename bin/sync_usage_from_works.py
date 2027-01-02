@@ -653,12 +653,8 @@ def section_map(h, path=''):
                 sub = None
                 active = True
                 continue
-            if is_lgdvd and lab == '標題':
-                # 巧連智低年級版 DVD：「標題」曲 → 段名 + ' 標題'（只有這一首，空行後回到段名）
-                cur = (((lgdvd_base or big or '') + ' 標題')).strip()
-                sub = None
-                active = True
-                continue
+            # 2027-01-02 10:45 孝瓏：巧連智低年級版 DVD 的「標題」小標拿掉（曲目與可樂球時間小標保留）
+            #   → 不再有「段名 標題」這種標記，DVD 的曲子一律標段名（大標＋小標）
             if is_dog and lab == '標題' and big in ('狗狗WHY WHY', '狗狗從軍記'):
                 # 2027-01-01 孝瓏：狗狗週記的「標題」曲 → 大標＋' 標題'（狗狗從軍記 標題／狗狗WHY WHY 標題）
                 cur = big + ' 標題'
