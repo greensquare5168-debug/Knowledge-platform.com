@@ -8856,6 +8856,6 @@ html body[data-season="巧連智低年級版cd"] .album-card ul.entries:has(> li
 /* ── 2027-01-02 12:19 孝瓏：「還是要留白，但是文字不要太靠邊」
    → 使用公司（music/company）卡片＝ albumlist cards ccards：
       封面照樣四周留白（沿用本檔上面的 .cover 規則）＋ 文字左右留 14px 不要貼邊 */
-.albumlist.cards.ccards .rn:not(#v580b){margin:0 !important;padding:6px 14px 13px !important;font-size:13px !important;
+.albumlist.cards.ccards .rn:not(#v580b){margin:0 !important;padding:6px 0 13px !important;font-size:13px !important;
   line-height:1.45 !important}
 .albumlist.cards.ccards .go{display:none !important}
