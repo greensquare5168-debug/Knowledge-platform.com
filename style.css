@@ -8846,5 +8846,9 @@ html body[data-season="巧連智低年級版cd"] .album-card ul.entries:has(> li
   line-height:1.35 !important;color:#8b97a8 !important;letter-spacing:.3px !important;
   margin:0 0 2px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
 .albumlist.cards .cbody:not(#v577c){padding:9px 12px 10px !important;gap:0 !important}
-.albumlist.cards .rn:not(#v577d){margin:0 0 1px !important}
+/* 2027-01-02 10:04 孝瓏：「文字與封面圖間距太大，要跟封面圖上緣到卡片邊緣的間距一樣」
+   → cbody 上內距 0，文字與圖之間的距離＝封面自己的 padding（＝上面留的白），兩邊就一樣 */
+.albumlist.cards .cbody:not(#v578a){padding-top:0 !important}
+/* 2027-01-02 10:04：文字的 line-height 上半留白約 3px → 上移 3px，讓「圖下緣→字」＝「卡片上緣→圖」 */
+.albumlist.cards .rn:not(#v577d){margin:-3px 0 1px !important}
 .albumlist.cards .cfoot:not(#v577e){margin-top:6px !important}
