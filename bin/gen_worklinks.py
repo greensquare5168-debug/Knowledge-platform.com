@@ -30,7 +30,12 @@ def window(tp):
     k,u=m.groups(); u=html.unescape(u)
     if k=='ytframe':
         v=re.search(r'/embed/([A-Za-z0-9_-]+)',u)
-        return 'https://www.youtube.com/watch?v='+v.group(1) if v else u
+        if not v: return u
+        st=re.search(r'[?&]start=(\d+)',u)
+        if st:
+            # 2027-01-02 孝瓏：曲目頁 yt 有定位時間 → 作品頁外部連結也要帶時間（youtu.be/ID?t=秒）
+            return 'https://youtu.be/%s?t=%s'%(v.group(1),st.group(1))
+        return 'https://www.youtube.com/watch?v='+v.group(1)
     return u
 def main():
     info={}
