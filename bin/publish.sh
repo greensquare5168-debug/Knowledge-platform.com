@@ -142,6 +142,9 @@ python3 bin/sync_usage_label_text.py --apply | tail -2
 # ④c6i 專輯封面自動補（孝瓏 2027-01-01 22:26：封面同步器，不用她再上傳圖）
 python3 bin/sync_covers.py --apply | tail -3
 
+# ④c6j 卡片編號位置（孝瓏 2027-01-02 09:58：編號放專輯名下面，不放封面角落）
+python3 bin/sync_card_code.py --apply | tail -2
+
 # ④d 使用作品排序同步器（曲目頁作品順序＝網站排法；2026-12-11 孝瓏要求，先前漏接）
 ( cd music && python3 ../bin/sync_usage_order.py --apply | tail -3 )
 

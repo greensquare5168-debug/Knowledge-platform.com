@@ -8833,3 +8833,18 @@ html body[data-season="巧連智低年級版cd"] .album-card ul.entries:has(> li
 @keyframes cardmq{from{transform:translateX(0)}to{transform:translateX(min(0px, calc(100cqw - 100%)))}}
 .albumlist.cards .cfoot:not(#v574c){display:flex !important;align-items:center !important;justify-content:space-between !important;gap:6px !important;
   margin-top:0 !important;padding-top:0 !important;min-height:0 !important;flex:0 0 auto !important}
+
+/* ── 2027-01-02 09:58 孝瓏：卡片版面改（像音韶）
+   ① 封面不要填滿上部分 → 留白（白底 + contain + padding）
+   ② 編號寫在專輯名下面（.cardcode，靠左小灰字），不要角落 chip
+   ③ 徽章＋勾叉還是在底部，但不與編號同行 */
+.albumlist.cards .cover:not(.logo):not(#v577a){background-color:#fff !important;background-repeat:no-repeat !important;
+  background-position:center center !important;background-size:contain !important;
+  background-origin:content-box !important;background-clip:content-box !important;padding:12px !important}
+.albumlist.cards .codechip{display:none !important}
+.albumlist.cards .cardcode:not(#v577b){display:block !important;font-size:11px !important;font-weight:600 !important;
+  line-height:1.35 !important;color:#8b97a8 !important;letter-spacing:.3px !important;
+  margin:0 0 2px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
+.albumlist.cards .cbody:not(#v577c){padding:9px 12px 10px !important;gap:0 !important}
+.albumlist.cards .rn:not(#v577d){margin:0 0 1px !important}
+.albumlist.cards .cfoot:not(#v577e){margin-top:6px !important}
