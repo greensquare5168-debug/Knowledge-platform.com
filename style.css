@@ -8853,12 +8853,9 @@ html body[data-season="巧連智低年級版cd"] .album-card ul.entries:has(> li
 .albumlist.cards .rn:not(#v577d){margin:-3px 0 1px !important}
 .albumlist.cards .cfoot:not(#v577e){margin-top:6px !important}
 
-/* ── 2027-01-02 12:15 孝瓏：「使用公司的卡片和音樂圖書館的文字卡片類型要分開」
-   → 使用公司（music/company）卡片的 albumlist 多一個 ccards class，
-      獨立一套「封面滿版 + 標題一行」樣式，不吃音樂圖書館卡片的留白/編號間距 */
-.albumlist.cards.ccards .cover:not(.logo):not(#v580a){padding:0 !important;background-color:#eef2f8 !important;
-  background-size:cover !important;background-position:center center !important;
-  background-origin:border-box !important;background-clip:border-box !important}
-.albumlist.cards.ccards .rn:not(#v580b){margin:0 !important;padding:9px 12px 12px !important;font-size:13px !important;
-  line-height:1.4 !important}
+/* ── 2027-01-02 12:19 孝瓏：「還是要留白，但是文字不要太靠邊」
+   → 使用公司（music/company）卡片＝ albumlist cards ccards：
+      封面照樣四周留白（沿用本檔上面的 .cover 規則）＋ 文字左右留 14px 不要貼邊 */
+.albumlist.cards.ccards .rn:not(#v580b){margin:0 !important;padding:6px 14px 13px !important;font-size:13px !important;
+  line-height:1.45 !important}
 .albumlist.cards.ccards .go{display:none !important}
