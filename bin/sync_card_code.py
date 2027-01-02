@@ -27,7 +27,7 @@ except Exception:  # noqa: BLE001
     safe_write = None
 
 ROOT = '/home/jasonlin/clawd/projects/罐頭音樂/網站demo2'
-LI_RE = re.compile(r'<li><a class="row".*?</a></li>', re.S)
+LI_RE = re.compile(r'<li>\s*<a class="row".*?</a></li>', re.S)
 CHIP_RE = re.compile(r'<span class="codechip">([^<]*)</span>')
 
 
@@ -74,7 +74,7 @@ def main():
         if '/.aside-backup/' in p:
             continue
         s = open(p, encoding='utf-8', errors='ignore').read()
-        if 'albumlist cards' not in s or 'codechip' not in s:
+        if 'albumlist cards' not in s:
             continue
         pages += 1
         cnt = [0]
