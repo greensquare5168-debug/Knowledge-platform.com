@@ -453,9 +453,9 @@ def section_map(h, path=''):
                 if is_krb and big:
                     active = True
                     cur = big
-                if is_lgdvd and lgdvd_base:
+                if is_lgdvd and big:
                     active = True
-                    cur = lgdvd_base
+                    cur = big
         elif m.group(3) is not None:
             lab = html.unescape(m.group(3)).strip()
             if lab in SUBTAIL_LABELS:
