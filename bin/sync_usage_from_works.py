@@ -437,6 +437,11 @@ def section_map(h, path=''):
             if is_krb and big:
                 active = True
                 cur = big
+            # 2027-01-02 13:33 孝瓏：「像 Bender 曲目頁要標記『可樂溶解牙齒？ 實驗 Part I』」
+            #   → 流言追追追段內的空行不切段：空行後的曲目仍吃眼前的大標
+            if is_buzz and big:
+                active = True
+                cur = big
         elif m.group(1) is not None:
             if BLANKLI_RE.search(m.group(1)) or (is_krb and 'u4-pre-unit-blank' in (m.group(1) or '')):
                 sub = None
@@ -460,6 +465,9 @@ def section_map(h, path=''):
                     active = True
                     cur = big
                 if is_lgdvd and big:
+                    active = True
+                    cur = big
+                if is_buzz and big:
                     active = True
                     cur = big
         elif m.group(3) is not None:
